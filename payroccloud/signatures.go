@@ -99,6 +99,9 @@ func (r *RetrieveSignaturesResponse) GetSignature() *string {
 }
 
 func (r *RetrieveSignaturesResponse) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -180,6 +183,9 @@ func (r *RetrieveSignaturesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrieveSignaturesResponse) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value

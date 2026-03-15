@@ -238,6 +238,9 @@ func (l *ListFundingInstructionsResponse) GetData() []*ListFundingInstructionsRe
 }
 
 func (l *ListFundingInstructionsResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -311,6 +314,9 @@ func (l *ListFundingInstructionsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListFundingInstructionsResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -407,6 +413,9 @@ func (l *ListFundingInstructionsResponseDataItem) GetLink() *papisdkgo.Link {
 }
 
 func (l *ListFundingInstructionsResponseDataItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -494,6 +503,9 @@ func (l *ListFundingInstructionsResponseDataItem) MarshalJSON() ([]byte, error) 
 }
 
 func (l *ListFundingInstructionsResponseDataItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value

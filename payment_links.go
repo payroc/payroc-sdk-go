@@ -344,6 +344,9 @@ func (c *CredentialOnFile) GetMitAgreement() *CredentialOnFileMitAgreement {
 }
 
 func (c *CredentialOnFile) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -396,6 +399,9 @@ func (c *CredentialOnFile) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CredentialOnFile) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -473,6 +479,9 @@ func (c *CustomLabel) GetLabel() *string {
 }
 
 func (c *CustomLabel) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -525,6 +534,9 @@ func (c *CustomLabel) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CustomLabel) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -683,6 +695,9 @@ func (m *MultiUsePaymentLink) GetCredentialOnFile() *CredentialOnFile {
 }
 
 func (m *MultiUsePaymentLink) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -810,6 +825,9 @@ func (m *MultiUsePaymentLink) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MultiUsePaymentLink) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -882,6 +900,9 @@ func (m *MultiUsePaymentLinkOrder) GetCharge() *MultiUsePaymentLinkOrderCharge {
 }
 
 func (m *MultiUsePaymentLinkOrder) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -934,6 +955,9 @@ func (m *MultiUsePaymentLinkOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MultiUsePaymentLinkOrder) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -1156,6 +1180,9 @@ func (p *PaymentLinkAssets) GetPaymentButton() string {
 }
 
 func (p *PaymentLinkAssets) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -1208,6 +1235,9 @@ func (p *PaymentLinkAssets) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentLinkAssets) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -1243,7 +1273,7 @@ type PaymentLinkPaginatedList struct {
 	// The value of the type parameter determines which variant you should use:
 	// -	'multiUse' - Create a link that the merchant can use to take multiple payments.
 	// -	'singleUse' - Create a link that the merchant can use for only one payment.
-	Data []*PaymentLinkPaginatedListDataItem `json:"data,omitempty" url:"data,omitempty"`
+	Data []*PaymentLinkPaginatedListDataItem `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1288,6 +1318,9 @@ func (p *PaymentLinkPaginatedList) GetData() []*PaymentLinkPaginatedListDataItem
 }
 
 func (p *PaymentLinkPaginatedList) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -1361,6 +1394,9 @@ func (p *PaymentLinkPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentLinkPaginatedList) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -1522,6 +1558,9 @@ func (p *PresetPaymentLinkCharge) GetCurrency() Currency {
 }
 
 func (p *PresetPaymentLinkCharge) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -1574,6 +1613,9 @@ func (p *PresetPaymentLinkCharge) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PresetPaymentLinkCharge) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -1608,6 +1650,9 @@ func (p *PromptPaymentLinkCharge) GetCurrency() Currency {
 }
 
 func (p *PromptPaymentLinkCharge) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -1653,6 +1698,9 @@ func (p *PromptPaymentLinkCharge) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PromptPaymentLinkCharge) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -1791,6 +1839,9 @@ func (s *SingleUsePaymentLink) GetCredentialOnFile() *CredentialOnFile {
 }
 
 func (s *SingleUsePaymentLink) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -1918,6 +1969,9 @@ func (s *SingleUsePaymentLink) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SingleUsePaymentLink) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -2000,6 +2054,9 @@ func (s *SingleUsePaymentLinkOrder) GetCharge() *SingleUsePaymentLinkOrderCharge
 }
 
 func (s *SingleUsePaymentLinkOrder) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -2059,6 +2116,9 @@ func (s *SingleUsePaymentLinkOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SingleUsePaymentLinkOrder) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value

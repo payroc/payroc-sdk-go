@@ -98,16 +98,32 @@ This starts WireMock on `http://localhost:8080` with the API mappings configured
 
 ### Running Tests
 
-In a separate terminal, execute all tests:
+> [!IMPORTANT]
+> WireMock's request journal accumulates across `go test ./...` invocations. The tests assert exact request counts, so the journal **must be reset** before each test run. Use the provided scripts instead of calling `go test` directly:
 
+**Windows (PowerShell):**
+```powershell
+.\scripts\run-tests.ps1
+```
+
+**macOS/Linux (Bash):**
 ```bash
+bash scripts/run-tests.sh
+```
+
+These scripts call `POST /__admin/reset` on WireMock before running `go test ./...`, ensuring a clean state.
+
+Alternatively, reset manually before each run:
+```bash
+# macOS/Linux
+curl -s -X POST http://localhost:8080/__admin/reset
 go test ./...
 ```
 
-Run tests with verbose output:
+To run tests with verbose output:
 
 ```bash
-go test -v ./...
+bash scripts/run-tests.sh -v
 ```
 
 Run tests with code coverage:
@@ -136,6 +152,14 @@ When done testing, stop the WireMock container:
 ```bash
 docker-compose -f wiremock/docker-compose.test.yml down
 ```
+
+> [!NOTE]
+> **After SDK regeneration:** The Fern generator resets `wiremock/docker-compose.test.yml` to use a random host port (`"0:8080"`). This causes local test failures because tests connect to `localhost:8080`. After each regeneration, manually update the port mapping back to a fixed value:
+> ```yaml
+> ports:
+>   - "8080:8080"  # was "0:8080" after regeneration
+> ```
+> The random-port behaviour is intentional for CI (where `WIREMOCK_URL` is set dynamically), but for local development a fixed port is required.
 
 ## Code Quality
 

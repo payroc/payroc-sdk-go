@@ -678,6 +678,9 @@ func (c *CreateTerminalOrderShipping) GetAddress() *CreateTerminalOrderShippingA
 }
 
 func (c *CreateTerminalOrderShipping) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -730,6 +733,9 @@ func (c *CreateTerminalOrderShipping) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateTerminalOrderShipping) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -845,6 +851,9 @@ func (c *CreateTerminalOrderShippingAddress) GetPhone() *string {
 }
 
 func (c *CreateTerminalOrderShippingAddress) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -946,6 +955,9 @@ func (c *CreateTerminalOrderShippingAddress) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateTerminalOrderShippingAddress) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -993,6 +1005,9 @@ func (c *CreateTerminalOrderShippingPreferences) GetSaturdayDelivery() *bool {
 }
 
 func (c *CreateTerminalOrderShippingPreferences) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -1045,6 +1060,9 @@ func (c *CreateTerminalOrderShippingPreferences) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateTerminalOrderShippingPreferences) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value

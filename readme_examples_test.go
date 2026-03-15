@@ -35,16 +35,12 @@ func TestReadmeExample_BasicUsage(t *testing.T) {
 			"Jane",
 		),
 		Order: &payroc.PaymentOrderRequest{
-			OrderId: payroc.String(
-				"OrderRef6543",
-			),
+			OrderId: "OrderRef6543",
 			Description: payroc.String(
 				"Large Pepperoni Pizza",
 			),
-			Amount: payroc.Int64(
-				4999,
-			),
-			Currency: payroc.CurrencyUsd.Ptr(),
+			Amount: 4999,
+			Currency: payroc.CurrencyUsd,
 		},
 		Customer: &payroc.Customer{
 			FirstName: payroc.String(

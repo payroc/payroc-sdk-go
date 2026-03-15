@@ -151,6 +151,9 @@ func (h *HostedFieldsCreateSessionResponse) GetExpiresAt() *time.Time {
 }
 
 func (h *HostedFieldsCreateSessionResponse) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
 	return h.extraProperties
 }
 
@@ -218,6 +221,9 @@ func (h *HostedFieldsCreateSessionResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (h *HostedFieldsCreateSessionResponse) String() string {
+	if h == nil {
+		return "<nil>"
+	}
 	if len(h.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
 			return value

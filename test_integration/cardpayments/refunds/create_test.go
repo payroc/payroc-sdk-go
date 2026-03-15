@@ -21,10 +21,14 @@ import (
 // TestCreateRefund tests creating a refund against the Payroc UAT environment.
 // This test mirrors the functionality of CreateTests.cs from papi-sdk-dotnet.
 func TestCreateRefund(t *testing.T) {
-	// Load API key from environment variable (same pattern as .NET SDK)
+	// Card payments requires a payments-scoped API key.
+	// Fall back to PAYROC_API_KEY if the specific key is not set.
 	apiKey := os.Getenv("PAYROC_API_KEY_PAYMENTS")
 	if apiKey == "" {
-		t.Skip("PAYROC_API_KEY_PAYMENTS environment variable not set")
+		apiKey = os.Getenv("PAYROC_API_KEY")
+	}
+	if apiKey == "" {
+		t.Skip("Neither PAYROC_API_KEY_PAYMENTS nor PAYROC_API_KEY environment variable is set")
 	}
 
 	// Load processing terminal ID from environment
@@ -52,10 +56,10 @@ func TestCreateRefund(t *testing.T) {
 		ProcessingTerminalId: processingTerminalId,
 		Operator:             payroc.String("IntegrationTest"),
 		Order: &payroc.PaymentOrderRequest{
-			OrderId:     payroc.String("TEST-" + time.Now().Format("20060102150405")),
+			OrderId:     "TEST-" + time.Now().Format("20060102150405"),
 			Description: payroc.String("Integration test payment for refund"),
-			Amount:      payroc.Int64(1000), // $10.00
-			Currency:    payroc.CurrencyUsd.Ptr(),
+			Amount:      1000, // $10.00
+			Currency:    payroc.CurrencyUsd,
 		},
 		Customer: &payroc.Customer{
 			FirstName: payroc.String("Test"),
