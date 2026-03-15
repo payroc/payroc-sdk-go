@@ -153,6 +153,9 @@ func (a *Attachment) GetMetadata() map[string]string {
 }
 
 func (a *Attachment) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -273,6 +276,9 @@ func (a *Attachment) MarshalJSON() ([]byte, error) {
 }
 
 func (a *Attachment) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -318,6 +324,9 @@ func (a *AttachmentEntity) GetId() string {
 }
 
 func (a *AttachmentEntity) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -370,6 +379,9 @@ func (a *AttachmentEntity) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AttachmentEntity) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -518,6 +530,9 @@ func (u *UploadToProcessingAccountAttachmentsRequestAttachment) GetMetadata() ma
 }
 
 func (u *UploadToProcessingAccountAttachmentsRequestAttachment) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
 	return u.extraProperties
 }
 
@@ -577,6 +592,9 @@ func (u *UploadToProcessingAccountAttachmentsRequestAttachment) MarshalJSON() ([
 }
 
 func (u *UploadToProcessingAccountAttachmentsRequestAttachment) String() string {
+	if u == nil {
+		return "<nil>"
+	}
 	if len(u.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
 			return value

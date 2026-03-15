@@ -101,6 +101,9 @@ func (a *ApplePayResponseSession) GetStartSessionResponse() string {
 }
 
 func (a *ApplePayResponseSession) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -146,6 +149,9 @@ func (a *ApplePayResponseSession) MarshalJSON() ([]byte, error) {
 }
 
 func (a *ApplePayResponseSession) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value

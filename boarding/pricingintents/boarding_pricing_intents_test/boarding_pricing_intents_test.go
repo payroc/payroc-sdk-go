@@ -24,11 +24,11 @@ func VerifyRequestCount(
 	queryParams map[string]string,
 	expected int,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	wiremockURL := os.Getenv("WIREMOCK_URL")
+	if wiremockURL == "" {
+		wiremockURL = "http://localhost:8080"
 	}
-	WiremockAdminURL := "http://localhost:" + wiremockPort + "/__admin"
+	WiremockAdminURL := wiremockURL + "/__admin"
 	var reqBody bytes.Buffer
 	reqBody.WriteString(`{"method":"`)
 	reqBody.WriteString(method)
@@ -66,11 +66,10 @@ func VerifyRequestCount(
 func TestBoardingPricingIntentsListWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -100,19 +99,18 @@ func TestBoardingPricingIntentsListWithWireMock(
 func TestBoardingPricingIntentsCreateWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &boarding.CreatePricingIntentsRequest{
 		IdempotencyKey: "8e03978e-40d5-43e8-bc93-6894a57f9324",
-		Body: &payroc.PricingIntent50{
-			Country: payroc.PricingAgreementUs50CountryUs,
-			Version: payroc.PricingAgreementUs50VersionFive0,
+		Body: &payroc.PricingIntent52{
+			Country: payroc.PricingAgreementUs52CountryUs,
+			Version: payroc.PricingAgreementUs52VersionFive2,
 			Base: &payroc.BaseUs{
 				AddressVerification: payroc.Int(
 					5,
@@ -131,7 +129,7 @@ func TestBoardingPricingIntentsCreateWithWireMock(
 					10,
 				),
 				PlatinumSecurity: &payroc.BaseUsPlatinumSecurity{
-					Monthly: &payroc.BaseUsMonthly{},
+					Monthly: &payroc.PlatinumSecurityMonthly{},
 				},
 				Maintenance: 500,
 				Minimum:     100,
@@ -149,10 +147,10 @@ func TestBoardingPricingIntentsCreateWithWireMock(
 					57500,
 				),
 			},
-			Processor: &payroc.PricingAgreementUs50Processor{
-				Card: &payroc.PricingAgreementUs50ProcessorCard{
-					InterchangePlus: &payroc.InterchangePlus{
-						Fees: &payroc.InterchangePlusFees{
+			Processor: &payroc.PricingAgreementUs52Processor{
+				Card: &payroc.PricingAgreementUs52ProcessorCard{
+					InterchangePlus: &payroc.InterchangePlusUs52{
+						Fees: &payroc.InterchangePlusUs52Fees{
 							MastercardVisaDiscover: &payroc.ProcessorFee{},
 						},
 					},
@@ -186,11 +184,10 @@ func TestBoardingPricingIntentsCreateWithWireMock(
 func TestBoardingPricingIntentsRetrieveWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -212,19 +209,18 @@ func TestBoardingPricingIntentsRetrieveWithWireMock(
 func TestBoardingPricingIntentsUpdateWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &boarding.UpdatePricingIntentsRequest{
 		PricingIntentId: "5",
-		Body: &payroc.PricingIntent50{
-			Country: payroc.PricingAgreementUs50CountryUs,
-			Version: payroc.PricingAgreementUs50VersionFive0,
+		Body: &payroc.PricingIntent52{
+			Country: payroc.PricingAgreementUs52CountryUs,
+			Version: payroc.PricingAgreementUs52VersionFive2,
 			Base: &payroc.BaseUs{
 				AddressVerification: payroc.Int(
 					5,
@@ -243,7 +239,7 @@ func TestBoardingPricingIntentsUpdateWithWireMock(
 					10,
 				),
 				PlatinumSecurity: &payroc.BaseUsPlatinumSecurity{
-					Monthly: &payroc.BaseUsMonthly{},
+					Monthly: &payroc.PlatinumSecurityMonthly{},
 				},
 				Maintenance: 500,
 				Minimum:     100,
@@ -261,10 +257,10 @@ func TestBoardingPricingIntentsUpdateWithWireMock(
 					57500,
 				),
 			},
-			Processor: &payroc.PricingAgreementUs50Processor{
-				Card: &payroc.PricingAgreementUs50ProcessorCard{
-					InterchangePlus: &payroc.InterchangePlus{
-						Fees: &payroc.InterchangePlusFees{
+			Processor: &payroc.PricingAgreementUs52Processor{
+				Card: &payroc.PricingAgreementUs52ProcessorCard{
+					InterchangePlus: &payroc.InterchangePlusUs52{
+						Fees: &payroc.InterchangePlusUs52Fees{
 							MastercardVisaDiscover: &payroc.ProcessorFee{},
 						},
 					},
@@ -283,8 +279,8 @@ func TestBoardingPricingIntentsUpdateWithWireMock(
 					},
 				},
 			},
-			Gateway: &payroc.GatewayUs50{
-				Fees: &payroc.GatewayUs50Fees{
+			Gateway: &payroc.GatewayUs52{
+				Fees: &payroc.GatewayUs52Fees{
 					Monthly:          2000,
 					Setup:            5000,
 					PerTransaction:   2000,
@@ -319,11 +315,10 @@ func TestBoardingPricingIntentsUpdateWithWireMock(
 func TestBoardingPricingIntentsDeleteWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -345,11 +340,10 @@ func TestBoardingPricingIntentsDeleteWithWireMock(
 func TestBoardingPricingIntentsPartiallyUpdateWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)

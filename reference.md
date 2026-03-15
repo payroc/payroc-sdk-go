@@ -1254,16 +1254,12 @@ request := &banktransferpayments.BankTransferPaymentRequest{
         IdempotencyKey: "8e03978e-40d5-43e8-bc93-6894a57f9324",
         ProcessingTerminalId: "1234001",
         Order: &payroc.BankTransferPaymentRequestOrder{
-            OrderId: payroc.String(
-                "OrderRef6543",
-            ),
+            OrderId: "OrderRef6543",
             Description: payroc.String(
                 "Large Pepperoni Pizza",
             ),
-            Amount: payroc.Int64(
-                int64(4999),
-            ),
-            Currency: payroc.CurrencyUsd.Ptr(),
+            Amount: int64(4999),
+            Currency: payroc.CurrencyUsd,
             Breakdown: &payroc.BankTransferRequestBreakdown{
                 Subtotal: int64(4347),
                 Tip: &payroc.Tip{
@@ -1996,16 +1992,10 @@ request := &banktransferpayments.BankTransferUnreferencedRefund{
         IdempotencyKey: "8e03978e-40d5-43e8-bc93-6894a57f9324",
         ProcessingTerminalId: "1234001",
         Order: &payroc.BankTransferRefundOrder{
-            OrderId: payroc.String(
-                "OrderRef6543",
-            ),
-            Description: payroc.String(
-                "Refund for order OrderRef6543",
-            ),
-            Amount: payroc.Int64(
-                int64(4999),
-            ),
-            Currency: payroc.CurrencyUsd.Ptr(),
+            OrderId: "OrderRef6543",
+            Description: "Refund for order OrderRef6543",
+            Amount: int64(4999),
+            Currency: payroc.CurrencyUsd,
         },
         Customer: &payroc.BankTransferCustomer{
             NotificationLanguage: payroc.BankTransferCustomerNotificationLanguageEn.Ptr(),
@@ -2669,9 +2659,9 @@ In the response, our gateway returns information about the pricing intent and th
 ```go
 request := &boarding.CreatePricingIntentsRequest{
         IdempotencyKey: "8e03978e-40d5-43e8-bc93-6894a57f9324",
-        Body: &payroc.PricingIntent50{
-            Country: payroc.PricingAgreementUs50CountryUs,
-            Version: payroc.PricingAgreementUs50VersionFive0,
+        Body: &payroc.PricingIntent52{
+            Country: payroc.PricingAgreementUs52CountryUs,
+            Version: payroc.PricingAgreementUs52VersionFive2,
             Base: &payroc.BaseUs{
                 AddressVerification: payroc.Int(
                     5,
@@ -2690,7 +2680,7 @@ request := &boarding.CreatePricingIntentsRequest{
                     10,
                 ),
                 PlatinumSecurity: &payroc.BaseUsPlatinumSecurity{
-                    Monthly: &payroc.BaseUsMonthly{},
+                    Monthly: &payroc.PlatinumSecurityMonthly{},
                 },
                 Maintenance: 500,
                 Minimum: 100,
@@ -2708,10 +2698,10 @@ request := &boarding.CreatePricingIntentsRequest{
                     57500,
                 ),
             },
-            Processor: &payroc.PricingAgreementUs50Processor{
-                Card: &payroc.PricingAgreementUs50ProcessorCard{
-                    InterchangePlus: &payroc.InterchangePlus{
-                        Fees: &payroc.InterchangePlusFees{
+            Processor: &payroc.PricingAgreementUs52Processor{
+                Card: &payroc.PricingAgreementUs52ProcessorCard{
+                    InterchangePlus: &payroc.InterchangePlusUs52{
+                        Fees: &payroc.InterchangePlusUs52Fees{
                             MastercardVisaDiscover: &payroc.ProcessorFee{},
                         },
                     },
@@ -2878,9 +2868,9 @@ You can update the following details about a pricing intent:
 ```go
 request := &boarding.UpdatePricingIntentsRequest{
         PricingIntentId: "5",
-        Body: &payroc.PricingIntent50{
-            Country: payroc.PricingAgreementUs50CountryUs,
-            Version: payroc.PricingAgreementUs50VersionFive0,
+        Body: &payroc.PricingIntent52{
+            Country: payroc.PricingAgreementUs52CountryUs,
+            Version: payroc.PricingAgreementUs52VersionFive2,
             Base: &payroc.BaseUs{
                 AddressVerification: payroc.Int(
                     5,
@@ -2899,7 +2889,7 @@ request := &boarding.UpdatePricingIntentsRequest{
                     10,
                 ),
                 PlatinumSecurity: &payroc.BaseUsPlatinumSecurity{
-                    Monthly: &payroc.BaseUsMonthly{},
+                    Monthly: &payroc.PlatinumSecurityMonthly{},
                 },
                 Maintenance: 500,
                 Minimum: 100,
@@ -2917,10 +2907,10 @@ request := &boarding.UpdatePricingIntentsRequest{
                     57500,
                 ),
             },
-            Processor: &payroc.PricingAgreementUs50Processor{
-                Card: &payroc.PricingAgreementUs50ProcessorCard{
-                    InterchangePlus: &payroc.InterchangePlus{
-                        Fees: &payroc.InterchangePlusFees{
+            Processor: &payroc.PricingAgreementUs52Processor{
+                Card: &payroc.PricingAgreementUs52ProcessorCard{
+                    InterchangePlus: &payroc.InterchangePlusUs52{
+                        Fees: &payroc.InterchangePlusUs52Fees{
                             MastercardVisaDiscover: &payroc.ProcessorFee{},
                         },
                     },
@@ -2939,8 +2929,8 @@ request := &boarding.UpdatePricingIntentsRequest{
                     },
                 },
             },
-            Gateway: &payroc.GatewayUs50{
-                Fees: &payroc.GatewayUs50Fees{
+            Gateway: &payroc.GatewayUs52{
+                Fees: &payroc.GatewayUs52Fees{
                     Monthly: 2000,
                     Setup: 5000,
                     PerTransaction: 2000,
@@ -5897,16 +5887,12 @@ request := &cardpayments.PaymentRequest{
             "Jane",
         ),
         Order: &payroc.PaymentOrderRequest{
-            OrderId: payroc.String(
-                "OrderRef6543",
-            ),
+            OrderId: "OrderRef6543",
             Description: payroc.String(
                 "Large Pepperoni Pizza",
             ),
-            Amount: payroc.Int64(
-                int64(4999),
-            ),
-            Currency: payroc.CurrencyUsd.Ptr(),
+            Amount: int64(4999),
+            Currency: payroc.CurrencyUsd,
         },
         Customer: &payroc.Customer{
             FirstName: payroc.String(
@@ -6940,16 +6926,10 @@ request := &cardpayments.UnreferencedRefund{
         Channel: cardpayments.UnreferencedRefundChannelPos,
         ProcessingTerminalId: "1234001",
         Order: &payroc.RefundOrder{
-            OrderId: payroc.String(
-                "OrderRef6543",
-            ),
-            Description: payroc.String(
-                "Refund for order OrderRef6543",
-            ),
-            Amount: payroc.Int64(
-                int64(4999),
-            ),
-            Currency: payroc.CurrencyUsd.Ptr(),
+            OrderId: "OrderRef6543",
+            Description: "Refund for order OrderRef6543",
+            Amount: int64(4999),
+            Currency: payroc.CurrencyUsd,
         },
         RefundMethod: &cardpayments.UnreferencedRefundRefundMethod{
             Card: &payroc.CardPayload{
@@ -15163,3 +15143,4 @@ The value of the type parameter determines which variant you should use:
 </dd>
 </dl>
 </details>
+

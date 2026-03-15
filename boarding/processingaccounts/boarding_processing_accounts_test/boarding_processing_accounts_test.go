@@ -24,11 +24,11 @@ func VerifyRequestCount(
 	queryParams map[string]string,
 	expected int,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	wiremockURL := os.Getenv("WIREMOCK_URL")
+	if wiremockURL == "" {
+		wiremockURL = "http://localhost:8080"
 	}
-	WiremockAdminURL := "http://localhost:" + wiremockPort + "/__admin"
+	WiremockAdminURL := wiremockURL + "/__admin"
 	var reqBody bytes.Buffer
 	reqBody.WriteString(`{"method":"`)
 	reqBody.WriteString(method)
@@ -66,11 +66,10 @@ func VerifyRequestCount(
 func TestBoardingProcessingAccountsRetrieveWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -92,11 +91,10 @@ func TestBoardingProcessingAccountsRetrieveWithWireMock(
 func TestBoardingProcessingAccountsListProcessingAccountFundingAccountsWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -118,11 +116,10 @@ func TestBoardingProcessingAccountsListProcessingAccountFundingAccountsWithWireM
 func TestBoardingProcessingAccountsListContactsWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -153,11 +150,10 @@ func TestBoardingProcessingAccountsListContactsWithWireMock(
 func TestBoardingProcessingAccountsGetProcessingAccountPricingAgreementWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -179,11 +175,10 @@ func TestBoardingProcessingAccountsGetProcessingAccountPricingAgreementWithWireM
 func TestBoardingProcessingAccountsListOwnersWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -214,11 +209,10 @@ func TestBoardingProcessingAccountsListOwnersWithWireMock(
 func TestBoardingProcessingAccountsCreateReminderWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -244,11 +238,10 @@ func TestBoardingProcessingAccountsCreateReminderWithWireMock(
 func TestBoardingProcessingAccountsListTerminalOrdersWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -275,17 +268,16 @@ func TestBoardingProcessingAccountsListTerminalOrdersWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestBoardingProcessingAccountsListTerminalOrdersWithWireMock", "GET", "/processing-accounts/38765/terminal-orders", map[string]string{"status": "open", "fromDateTime": "2024-09-08T12:00:00Z", "toDateTime": "2024-12-08T11:00:00Z"}, 1)
+	VerifyRequestCount(t, "TestBoardingProcessingAccountsListTerminalOrdersWithWireMock", "GET", "/processing-accounts/38765/terminal-orders", map[string]string{"status": "open", "fromDateTime": "2024-09-08T12:00:00.000Z", "toDateTime": "2024-12-08T11:00:00.000Z"}, 1)
 }
 
 func TestBoardingProcessingAccountsCreateTerminalOrderWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -411,11 +403,10 @@ func TestBoardingProcessingAccountsCreateTerminalOrderWithWireMock(
 func TestBoardingProcessingAccountsListProcessingTerminalsWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)

@@ -125,6 +125,9 @@ func (g *GetTokenResponse) GetScope() *string {
 }
 
 func (g *GetTokenResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -191,6 +194,9 @@ func (g *GetTokenResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GetTokenResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value

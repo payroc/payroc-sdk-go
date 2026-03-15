@@ -128,6 +128,9 @@ func (a *Ach) GetFees() *AchFees {
 }
 
 func (a *Ach) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -173,6 +176,9 @@ func (a *Ach) MarshalJSON() ([]byte, error) {
 }
 
 func (a *Ach) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -256,6 +262,9 @@ func (a *AchBankAccount) GetSecureToken() *SecureTokenSummary {
 }
 
 func (a *AchBankAccount) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -329,6 +338,9 @@ func (a *AchBankAccount) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchBankAccount) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -538,6 +550,9 @@ func (a *AchDeposit) GetLinks() []*Link {
 }
 
 func (a *AchDeposit) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -697,6 +712,9 @@ func (a *AchDeposit) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchDeposit) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -780,6 +798,9 @@ func (a *AchDepositFee) GetAchDeposit() *AchDepositSummary {
 }
 
 func (a *AchDepositFee) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -872,6 +893,9 @@ func (a *AchDepositFee) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchDepositFee) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -916,6 +940,9 @@ func (a *AchDepositSummary) GetLink() *Link {
 }
 
 func (a *AchDepositSummary) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -968,6 +995,9 @@ func (a *AchDepositSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchDepositSummary) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1083,6 +1113,9 @@ func (a *AchFees) GetDiscountRateAbove10000() Percentage {
 }
 
 func (a *AchFees) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -1184,6 +1217,9 @@ func (a *AchFees) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchFees) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1267,6 +1303,9 @@ func (a *AchPayload) GetRoutingNumber() string {
 }
 
 func (a *AchPayload) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -1340,6 +1379,9 @@ func (a *AchPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchPayload) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1454,6 +1496,9 @@ func (a *AchSource) GetRoutingNumber() string {
 }
 
 func (a *AchSource) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -1513,6 +1558,9 @@ func (a *AchSource) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchSource) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1577,6 +1625,9 @@ func (a *AchSourceWithAccountType) GetAccountType() *AchSourceWithAccountTypeAcc
 }
 
 func (a *AchSourceWithAccountType) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -1643,6 +1694,9 @@ func (a *AchSourceWithAccountType) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AchSourceWithAccountType) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1775,6 +1829,9 @@ func (a *ActivityRecord) GetCurrency() string {
 }
 
 func (a *ActivityRecord) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -1869,6 +1926,9 @@ func (a *ActivityRecord) MarshalJSON() ([]byte, error) {
 }
 
 func (a *ActivityRecord) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -1989,6 +2049,9 @@ func (a *Address) GetPostalCode() string {
 }
 
 func (a *Address) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -2076,6 +2139,9 @@ func (a *Address) MarshalJSON() ([]byte, error) {
 }
 
 func (a *Address) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -2111,6 +2177,9 @@ func (a *AddressType) GetType() AddressTypeType {
 }
 
 func (a *AddressType) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -2156,6 +2225,9 @@ func (a *AddressType) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AddressType) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -2299,6 +2371,9 @@ func (a *Authorization) GetTransaction() *TransactionSummary {
 }
 
 func (a *Authorization) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -2419,6 +2494,9 @@ func (a *Authorization) MarshalJSON() ([]byte, error) {
 }
 
 func (a *Authorization) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -2785,6 +2863,9 @@ func (a *AuthorizationSummary) GetLink() *Link {
 }
 
 func (a *AuthorizationSummary) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -2858,6 +2939,9 @@ func (a *AuthorizationSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AuthorizationSummary) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -2893,6 +2977,9 @@ func (a *AutomaticBatchClose) GetBatchCloseTime() *string {
 }
 
 func (a *AutomaticBatchClose) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
 	return a.extraProperties
 }
 
@@ -2938,6 +3025,9 @@ func (a *AutomaticBatchClose) MarshalJSON() ([]byte, error) {
 }
 
 func (a *AutomaticBatchClose) String() string {
+	if a == nil {
+		return "<nil>"
+	}
 	if len(a.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
 			return value
@@ -3017,6 +3107,9 @@ func (b *Balance) GetResponseMessage() *string {
 }
 
 func (b *Balance) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3090,6 +3183,9 @@ func (b *Balance) MarshalJSON() ([]byte, error) {
 }
 
 func (b *Balance) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3177,6 +3273,9 @@ func (b *BankAccountVerificationResult) GetVerified() bool {
 }
 
 func (b *BankAccountVerificationResult) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3229,6 +3328,9 @@ func (b *BankAccountVerificationResult) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankAccountVerificationResult) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3284,6 +3386,9 @@ func (b *BankTransferBreakdown) GetTaxes() []*RetrievedTax {
 }
 
 func (b *BankTransferBreakdown) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3343,6 +3448,9 @@ func (b *BankTransferBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferBreakdown) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3388,6 +3496,9 @@ func (b *BankTransferBreakdownBase) GetTip() *Tip {
 }
 
 func (b *BankTransferBreakdownBase) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3440,6 +3551,9 @@ func (b *BankTransferBreakdownBase) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferBreakdownBase) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3491,6 +3605,9 @@ func (b *BankTransferCustomer) GetContactMethods() []*ContactMethod {
 }
 
 func (b *BankTransferCustomer) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3543,6 +3660,9 @@ func (b *BankTransferCustomer) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferCustomer) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3609,7 +3729,7 @@ type BankTransferPayment struct {
 	Returns []*BankTransferReturnSummary `json:"returns,omitempty" url:"returns,omitempty"`
 	// List of re-presented payments linked to the return.
 	Representment     *PaymentSummary     `json:"representment,omitempty" url:"representment,omitempty"`
-	TransactionResult *BankTransferResult `json:"transactionResult" url:"transactionResult"`
+	TransactionResult *BankTransferResult `json:"transactionResult,omitempty" url:"transactionResult,omitempty"`
 	// Array of customField objects.
 	CustomFields []*CustomField `json:"customFields,omitempty" url:"customFields,omitempty"`
 
@@ -3691,6 +3811,9 @@ func (b *BankTransferPayment) GetCustomFields() []*CustomField {
 }
 
 func (b *BankTransferPayment) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -3799,6 +3922,9 @@ func (b *BankTransferPayment) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferPayment) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -3943,14 +4069,14 @@ var (
 
 type BankTransferPaymentOrder struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// The processing date and time of the transaction represented as per [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// A brief description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// The total amount in the currency's lowest denomination. For example, cents.
-	Amount    *int64                 `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency  *Currency              `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount    int64                  `json:"amount" url:"amount"`
+	Currency  Currency               `json:"currency" url:"currency"`
 	Breakdown *BankTransferBreakdown `json:"breakdown,omitempty" url:"breakdown,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3960,9 +4086,9 @@ type BankTransferPaymentOrder struct {
 	rawJSON         json.RawMessage
 }
 
-func (b *BankTransferPaymentOrder) GetOrderId() *string {
+func (b *BankTransferPaymentOrder) GetOrderId() string {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.OrderId
 }
@@ -3981,16 +4107,16 @@ func (b *BankTransferPaymentOrder) GetDescription() *string {
 	return b.Description
 }
 
-func (b *BankTransferPaymentOrder) GetAmount() *int64 {
+func (b *BankTransferPaymentOrder) GetAmount() int64 {
 	if b == nil {
-		return nil
+		return 0
 	}
 	return b.Amount
 }
 
-func (b *BankTransferPaymentOrder) GetCurrency() *Currency {
+func (b *BankTransferPaymentOrder) GetCurrency() Currency {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.Currency
 }
@@ -4003,6 +4129,9 @@ func (b *BankTransferPaymentOrder) GetBreakdown() *BankTransferBreakdown {
 }
 
 func (b *BankTransferPaymentOrder) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4015,7 +4144,7 @@ func (b *BankTransferPaymentOrder) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrder) SetOrderId(orderId *string) {
+func (b *BankTransferPaymentOrder) SetOrderId(orderId string) {
 	b.OrderId = orderId
 	b.require(bankTransferPaymentOrderFieldOrderId)
 }
@@ -4036,14 +4165,14 @@ func (b *BankTransferPaymentOrder) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrder) SetAmount(amount *int64) {
+func (b *BankTransferPaymentOrder) SetAmount(amount int64) {
 	b.Amount = amount
 	b.require(bankTransferPaymentOrderFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrder) SetCurrency(currency *Currency) {
+func (b *BankTransferPaymentOrder) SetCurrency(currency Currency) {
 	b.Currency = currency
 	b.require(bankTransferPaymentOrderFieldCurrency)
 }
@@ -4091,6 +4220,9 @@ func (b *BankTransferPaymentOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferPaymentOrder) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -4113,14 +4245,14 @@ var (
 
 type BankTransferPaymentOrderBase struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// The processing date and time of the transaction represented as per [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// A brief description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// The total amount in the currency's lowest denomination. For example, cents.
-	Amount   *int64    `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency *Currency `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount   int64    `json:"amount" url:"amount"`
+	Currency Currency `json:"currency" url:"currency"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4129,9 +4261,9 @@ type BankTransferPaymentOrderBase struct {
 	rawJSON         json.RawMessage
 }
 
-func (b *BankTransferPaymentOrderBase) GetOrderId() *string {
+func (b *BankTransferPaymentOrderBase) GetOrderId() string {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.OrderId
 }
@@ -4150,21 +4282,24 @@ func (b *BankTransferPaymentOrderBase) GetDescription() *string {
 	return b.Description
 }
 
-func (b *BankTransferPaymentOrderBase) GetAmount() *int64 {
+func (b *BankTransferPaymentOrderBase) GetAmount() int64 {
 	if b == nil {
-		return nil
+		return 0
 	}
 	return b.Amount
 }
 
-func (b *BankTransferPaymentOrderBase) GetCurrency() *Currency {
+func (b *BankTransferPaymentOrderBase) GetCurrency() Currency {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.Currency
 }
 
 func (b *BankTransferPaymentOrderBase) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4177,7 +4312,7 @@ func (b *BankTransferPaymentOrderBase) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrderBase) SetOrderId(orderId *string) {
+func (b *BankTransferPaymentOrderBase) SetOrderId(orderId string) {
 	b.OrderId = orderId
 	b.require(bankTransferPaymentOrderBaseFieldOrderId)
 }
@@ -4198,14 +4333,14 @@ func (b *BankTransferPaymentOrderBase) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrderBase) SetAmount(amount *int64) {
+func (b *BankTransferPaymentOrderBase) SetAmount(amount int64) {
 	b.Amount = amount
 	b.require(bankTransferPaymentOrderBaseFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentOrderBase) SetCurrency(currency *Currency) {
+func (b *BankTransferPaymentOrderBase) SetCurrency(currency Currency) {
 	b.Currency = currency
 	b.require(bankTransferPaymentOrderBaseFieldCurrency)
 }
@@ -4246,6 +4381,9 @@ func (b *BankTransferPaymentOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferPaymentOrderBase) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -4277,7 +4415,7 @@ type BankTransferPaymentPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of payments.
-	Data []*BankTransferPayment `json:"data,omitempty" url:"data,omitempty"`
+	Data []*BankTransferPayment `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4322,6 +4460,9 @@ func (b *BankTransferPaymentPaginatedList) GetData() []*BankTransferPayment {
 }
 
 func (b *BankTransferPaymentPaginatedList) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4395,6 +4536,9 @@ func (b *BankTransferPaymentPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferPaymentPaginatedList) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -4418,14 +4562,14 @@ var (
 
 type BankTransferPaymentRequestOrder struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// The processing date and time of the transaction represented as per [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// A brief description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// The total amount in the currency's lowest denomination. For example, cents.
-	Amount    *int64                        `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency  *Currency                     `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount    int64                         `json:"amount" url:"amount"`
+	Currency  Currency                      `json:"currency" url:"currency"`
 	Breakdown *BankTransferRequestBreakdown `json:"breakdown,omitempty" url:"breakdown,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -4435,9 +4579,9 @@ type BankTransferPaymentRequestOrder struct {
 	rawJSON         json.RawMessage
 }
 
-func (b *BankTransferPaymentRequestOrder) GetOrderId() *string {
+func (b *BankTransferPaymentRequestOrder) GetOrderId() string {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.OrderId
 }
@@ -4456,16 +4600,16 @@ func (b *BankTransferPaymentRequestOrder) GetDescription() *string {
 	return b.Description
 }
 
-func (b *BankTransferPaymentRequestOrder) GetAmount() *int64 {
+func (b *BankTransferPaymentRequestOrder) GetAmount() int64 {
 	if b == nil {
-		return nil
+		return 0
 	}
 	return b.Amount
 }
 
-func (b *BankTransferPaymentRequestOrder) GetCurrency() *Currency {
+func (b *BankTransferPaymentRequestOrder) GetCurrency() Currency {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.Currency
 }
@@ -4478,6 +4622,9 @@ func (b *BankTransferPaymentRequestOrder) GetBreakdown() *BankTransferRequestBre
 }
 
 func (b *BankTransferPaymentRequestOrder) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4490,7 +4637,7 @@ func (b *BankTransferPaymentRequestOrder) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentRequestOrder) SetOrderId(orderId *string) {
+func (b *BankTransferPaymentRequestOrder) SetOrderId(orderId string) {
 	b.OrderId = orderId
 	b.require(bankTransferPaymentRequestOrderFieldOrderId)
 }
@@ -4511,14 +4658,14 @@ func (b *BankTransferPaymentRequestOrder) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentRequestOrder) SetAmount(amount *int64) {
+func (b *BankTransferPaymentRequestOrder) SetAmount(amount int64) {
 	b.Amount = amount
 	b.require(bankTransferPaymentRequestOrderFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferPaymentRequestOrder) SetCurrency(currency *Currency) {
+func (b *BankTransferPaymentRequestOrder) SetCurrency(currency Currency) {
 	b.Currency = currency
 	b.require(bankTransferPaymentRequestOrderFieldCurrency)
 }
@@ -4566,6 +4713,9 @@ func (b *BankTransferPaymentRequestOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferPaymentRequestOrder) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -4602,7 +4752,7 @@ type BankTransferRefund struct {
 	// -	`pad` - Pre-authorized debit (PAD) details
 	BankAccount       *BankTransferRefundBankAccount `json:"bankAccount" url:"bankAccount"`
 	Payment           *PaymentSummary                `json:"payment,omitempty" url:"payment,omitempty"`
-	TransactionResult *BankTransferResult            `json:"transactionResult" url:"transactionResult"`
+	TransactionResult *BankTransferResult            `json:"transactionResult,omitempty" url:"transactionResult,omitempty"`
 	// Array of customField objects.
 	CustomFields []*CustomField `json:"customFields,omitempty" url:"customFields,omitempty"`
 
@@ -4670,6 +4820,9 @@ func (b *BankTransferRefund) GetCustomFields() []*CustomField {
 }
 
 func (b *BankTransferRefund) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4764,6 +4917,9 @@ func (b *BankTransferRefund) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferRefund) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -4908,14 +5064,14 @@ var (
 
 type BankTransferRefundOrder struct {
 	// Unique identifier that the merchant assigned to the transaction.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// Date and time that we processed the transaction. We return this value in the ISO 8601 format.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// Description of the refund.
-	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	Description string `json:"description" url:"description"`
 	// Total amount of the transaction. The value is in the currency's lowest denomination, for example, cents.
-	Amount   *int64    `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency *Currency `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount   int64    `json:"amount" url:"amount"`
+	Currency Currency `json:"currency" url:"currency"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -4924,9 +5080,9 @@ type BankTransferRefundOrder struct {
 	rawJSON         json.RawMessage
 }
 
-func (b *BankTransferRefundOrder) GetOrderId() *string {
+func (b *BankTransferRefundOrder) GetOrderId() string {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.OrderId
 }
@@ -4938,28 +5094,31 @@ func (b *BankTransferRefundOrder) GetDateTime() *time.Time {
 	return b.DateTime
 }
 
-func (b *BankTransferRefundOrder) GetDescription() *string {
+func (b *BankTransferRefundOrder) GetDescription() string {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.Description
 }
 
-func (b *BankTransferRefundOrder) GetAmount() *int64 {
+func (b *BankTransferRefundOrder) GetAmount() int64 {
 	if b == nil {
-		return nil
+		return 0
 	}
 	return b.Amount
 }
 
-func (b *BankTransferRefundOrder) GetCurrency() *Currency {
+func (b *BankTransferRefundOrder) GetCurrency() Currency {
 	if b == nil {
-		return nil
+		return ""
 	}
 	return b.Currency
 }
 
 func (b *BankTransferRefundOrder) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -4972,7 +5131,7 @@ func (b *BankTransferRefundOrder) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferRefundOrder) SetOrderId(orderId *string) {
+func (b *BankTransferRefundOrder) SetOrderId(orderId string) {
 	b.OrderId = orderId
 	b.require(bankTransferRefundOrderFieldOrderId)
 }
@@ -4986,21 +5145,21 @@ func (b *BankTransferRefundOrder) SetDateTime(dateTime *time.Time) {
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferRefundOrder) SetDescription(description *string) {
+func (b *BankTransferRefundOrder) SetDescription(description string) {
 	b.Description = description
 	b.require(bankTransferRefundOrderFieldDescription)
 }
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferRefundOrder) SetAmount(amount *int64) {
+func (b *BankTransferRefundOrder) SetAmount(amount int64) {
 	b.Amount = amount
 	b.require(bankTransferRefundOrderFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferRefundOrder) SetCurrency(currency *Currency) {
+func (b *BankTransferRefundOrder) SetCurrency(currency Currency) {
 	b.Currency = currency
 	b.require(bankTransferRefundOrderFieldCurrency)
 }
@@ -5041,6 +5200,9 @@ func (b *BankTransferRefundOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferRefundOrder) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -5072,7 +5234,7 @@ type BankTransferRefundPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of refund transactions.
-	Data []*BankTransferRefund `json:"data,omitempty" url:"data,omitempty"`
+	Data []*BankTransferRefund `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5117,6 +5279,9 @@ func (b *BankTransferRefundPaginatedList) GetData() []*BankTransferRefund {
 }
 
 func (b *BankTransferRefundPaginatedList) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -5190,6 +5355,9 @@ func (b *BankTransferRefundPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferRefundPaginatedList) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -5245,6 +5413,9 @@ func (b *BankTransferRequestBreakdown) GetTaxes() []*TaxRate {
 }
 
 func (b *BankTransferRequestBreakdown) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -5304,6 +5475,9 @@ func (b *BankTransferRequestBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferRequestBreakdown) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -5333,8 +5507,8 @@ type BankTransferResult struct {
 	Status BankTransferResultStatus `json:"status" url:"status"`
 	// Amount of the transaction.
 	// **Note:** The amount is negative for a refund.
-	AuthorizedAmount *int64   `json:"authorizedAmount,omitempty" url:"authorizedAmount,omitempty"`
-	Currency         Currency `json:"currency" url:"currency"`
+	AuthorizedAmount *int64    `json:"authorizedAmount,omitempty" url:"authorizedAmount,omitempty"`
+	Currency         *Currency `json:"currency,omitempty" url:"currency,omitempty"`
 	// Response from the processor.
 	// - `A` - The processor approved the transaction.
 	// - `D` - The processor declined the transaction.
@@ -5372,9 +5546,9 @@ func (b *BankTransferResult) GetAuthorizedAmount() *int64 {
 	return b.AuthorizedAmount
 }
 
-func (b *BankTransferResult) GetCurrency() Currency {
+func (b *BankTransferResult) GetCurrency() *Currency {
 	if b == nil {
-		return ""
+		return nil
 	}
 	return b.Currency
 }
@@ -5401,6 +5575,9 @@ func (b *BankTransferResult) GetProcessorResponseCode() *string {
 }
 
 func (b *BankTransferResult) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -5434,7 +5611,7 @@ func (b *BankTransferResult) SetAuthorizedAmount(authorizedAmount *int64) {
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BankTransferResult) SetCurrency(currency Currency) {
+func (b *BankTransferResult) SetCurrency(currency *Currency) {
 	b.Currency = currency
 	b.require(bankTransferResultFieldCurrency)
 }
@@ -5488,6 +5665,9 @@ func (b *BankTransferResult) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferResult) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -5639,6 +5819,9 @@ func (b *BankTransferReturnSummary) GetLink() *Link {
 }
 
 func (b *BankTransferReturnSummary) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -5727,6 +5910,9 @@ func (b *BankTransferReturnSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BankTransferReturnSummary) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -5815,6 +6001,9 @@ func (b *BaseIntent) GetMetadata() map[string]string {
 }
 
 func (b *BaseIntent) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -5907,6 +6096,9 @@ func (b *BaseIntent) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BaseIntent) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -6095,6 +6287,9 @@ func (b *BaseUs) GetEarlyTermination() *int {
 }
 
 func (b *BaseUs) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -6224,85 +6419,9 @@ func (b *BaseUs) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BaseUs) String() string {
-	if len(b.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(b); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", b)
-}
-
-var (
-	baseUsAnnualFieldAmount = big.NewInt(1 << 0)
-)
-
-type BaseUsAnnual struct {
-	// Fee for the Platinum Security, this is returned in the lowest unit of currency. For example, cents.
-	Amount *int `json:"amount,omitempty" url:"amount,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (b *BaseUsAnnual) GetAmount() *int {
 	if b == nil {
-		return nil
+		return "<nil>"
 	}
-	return b.Amount
-}
-
-func (b *BaseUsAnnual) GetExtraProperties() map[string]interface{} {
-	return b.extraProperties
-}
-
-func (b *BaseUsAnnual) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
-	}
-	b.explicitFields.Or(b.explicitFields, field)
-}
-
-// SetAmount sets the Amount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BaseUsAnnual) SetAmount(amount *int) {
-	b.Amount = amount
-	b.require(baseUsAnnualFieldAmount)
-}
-
-func (b *BaseUsAnnual) UnmarshalJSON(data []byte) error {
-	type unmarshaler BaseUsAnnual
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*b = BaseUsAnnual(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *b)
-	if err != nil {
-		return err
-	}
-	b.extraProperties = extraProperties
-	b.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (b *BaseUsAnnual) MarshalJSON() ([]byte, error) {
-	type embed BaseUsAnnual
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*b),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (b *BaseUsAnnual) String() string {
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -6348,6 +6467,9 @@ func (b *BaseUsAnnualFee) GetAmount() int {
 }
 
 func (b *BaseUsAnnualFee) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -6400,6 +6522,9 @@ func (b *BaseUsAnnualFee) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BaseUsAnnualFee) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -6434,85 +6559,6 @@ func (b BaseUsAnnualFeeBillInMonth) Ptr() *BaseUsAnnualFeeBillInMonth {
 	return &b
 }
 
-var (
-	baseUsMonthlyFieldAmount = big.NewInt(1 << 0)
-)
-
-type BaseUsMonthly struct {
-	// Fee for Platinum Security. The value is in the currency's lowest denomination, for example, cents.
-	Amount *int `json:"amount,omitempty" url:"amount,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (b *BaseUsMonthly) GetAmount() *int {
-	if b == nil {
-		return nil
-	}
-	return b.Amount
-}
-
-func (b *BaseUsMonthly) GetExtraProperties() map[string]interface{} {
-	return b.extraProperties
-}
-
-func (b *BaseUsMonthly) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
-	}
-	b.explicitFields.Or(b.explicitFields, field)
-}
-
-// SetAmount sets the Amount field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BaseUsMonthly) SetAmount(amount *int) {
-	b.Amount = amount
-	b.require(baseUsMonthlyFieldAmount)
-}
-
-func (b *BaseUsMonthly) UnmarshalJSON(data []byte) error {
-	type unmarshaler BaseUsMonthly
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*b = BaseUsMonthly(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *b)
-	if err != nil {
-		return err
-	}
-	b.extraProperties = extraProperties
-	b.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (b *BaseUsMonthly) MarshalJSON() ([]byte, error) {
-	type embed BaseUsMonthly
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*b),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (b *BaseUsMonthly) String() string {
-	if len(b.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(b); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", b)
-}
-
 // Polymorphic object that contains billing details for Platinum Security.
 //
 // The value of the billingFrequency field determines which variant you should use:
@@ -6520,8 +6566,8 @@ func (b *BaseUsMonthly) String() string {
 // -	`annual` - We collect the fee for Platinum Security each year.
 type BaseUsPlatinumSecurity struct {
 	BillingFrequency string
-	Monthly          *BaseUsMonthly
-	Annual           *BaseUsAnnual
+	Monthly          *PlatinumSecurityMonthly
+	Annual           *PlatinumSecurityAnnual
 }
 
 func (b *BaseUsPlatinumSecurity) GetBillingFrequency() string {
@@ -6531,14 +6577,14 @@ func (b *BaseUsPlatinumSecurity) GetBillingFrequency() string {
 	return b.BillingFrequency
 }
 
-func (b *BaseUsPlatinumSecurity) GetMonthly() *BaseUsMonthly {
+func (b *BaseUsPlatinumSecurity) GetMonthly() *PlatinumSecurityMonthly {
 	if b == nil {
 		return nil
 	}
 	return b.Monthly
 }
 
-func (b *BaseUsPlatinumSecurity) GetAnnual() *BaseUsAnnual {
+func (b *BaseUsPlatinumSecurity) GetAnnual() *PlatinumSecurityAnnual {
 	if b == nil {
 		return nil
 	}
@@ -6558,13 +6604,13 @@ func (b *BaseUsPlatinumSecurity) UnmarshalJSON(data []byte) error {
 	}
 	switch unmarshaler.BillingFrequency {
 	case "monthly":
-		value := new(BaseUsMonthly)
+		value := new(PlatinumSecurityMonthly)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		b.Monthly = value
 	case "annual":
-		value := new(BaseUsAnnual)
+		value := new(PlatinumSecurityAnnual)
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
@@ -6587,8 +6633,8 @@ func (b BaseUsPlatinumSecurity) MarshalJSON() ([]byte, error) {
 }
 
 type BaseUsPlatinumSecurityVisitor interface {
-	VisitMonthly(*BaseUsMonthly) error
-	VisitAnnual(*BaseUsAnnual) error
+	VisitMonthly(*PlatinumSecurityMonthly) error
+	VisitAnnual(*PlatinumSecurityAnnual) error
 }
 
 func (b *BaseUsPlatinumSecurity) Accept(visitor BaseUsPlatinumSecurityVisitor) error {
@@ -6756,6 +6802,9 @@ func (b *Batch) GetLinks() []*Link {
 }
 
 func (b *Batch) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -6887,6 +6936,9 @@ func (b *Batch) MarshalJSON() ([]byte, error) {
 }
 
 func (b *Batch) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -6951,6 +7003,9 @@ func (b *BatchSummary) GetLink() *Link {
 }
 
 func (b *BatchSummary) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7025,6 +7080,9 @@ func (b *BatchSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BatchSummary) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7109,6 +7167,9 @@ func (b *Breakdown) GetTaxes() []*RetrievedTax {
 }
 
 func (b *Breakdown) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7189,6 +7250,9 @@ func (b *Breakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (b *Breakdown) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7223,6 +7287,9 @@ func (b *BreakdownAdjustment) GetTip() *Tip {
 }
 
 func (b *BreakdownAdjustment) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7268,6 +7335,9 @@ func (b *BreakdownAdjustment) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BreakdownAdjustment) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7343,6 +7413,9 @@ func (b *BreakdownBase) GetDualPricing() *DualPricing {
 }
 
 func (b *BreakdownBase) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7416,6 +7489,9 @@ func (b *BreakdownBase) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BreakdownBase) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7500,6 +7576,9 @@ func (b *BreakdownForPaymentInstructions) GetTaxes() []*TaxRate {
 }
 
 func (b *BreakdownForPaymentInstructions) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7580,6 +7659,9 @@ func (b *BreakdownForPaymentInstructions) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BreakdownForPaymentInstructions) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7668,6 +7750,9 @@ func (b *BreakdownRequest) GetTaxes() []*Tax {
 }
 
 func (b *BreakdownRequest) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7748,6 +7833,9 @@ func (b *BreakdownRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (b *BreakdownRequest) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -7841,6 +7929,9 @@ func (b *Business) GetContactMethods() []*ContactMethod {
 }
 
 func (b *Business) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
 	return b.extraProperties
 }
 
@@ -7921,6 +8012,9 @@ func (b *Business) MarshalJSON() ([]byte, error) {
 }
 
 func (b *Business) String() string {
+	if b == nil {
+		return "<nil>"
+	}
 	if len(b.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
 			return value
@@ -8105,6 +8199,9 @@ func (c *Card) GetBalances() []*CardBalance {
 }
 
 func (c *Card) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -8213,6 +8310,9 @@ func (c *Card) MarshalJSON() ([]byte, error) {
 }
 
 func (c *Card) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -8269,6 +8369,9 @@ func (c *CardBalance) GetCurrency() Currency {
 }
 
 func (c *CardBalance) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -8328,6 +8431,9 @@ func (c *CardBalance) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardBalance) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -8387,6 +8493,9 @@ func (c *CardBinPayload) GetBin() string {
 }
 
 func (c *CardBinPayload) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -8432,6 +8541,9 @@ func (c *CardBinPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardBinPayload) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -8550,6 +8662,9 @@ func (c *CardInfo) GetSurcharging() *Surcharging {
 }
 
 func (c *CardInfo) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -8630,6 +8745,9 @@ func (c *CardInfo) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardInfo) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -8683,6 +8801,9 @@ func (c *CardPayload) GetCardDetails() *CardPayloadCardDetails {
 }
 
 func (c *CardPayload) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -8735,6 +8856,9 @@ func (c *CardPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardPayload) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9025,6 +9149,9 @@ func (c *CardSource) GetSurcharging() *Surcharging {
 }
 
 func (c *CardSource) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9112,6 +9239,9 @@ func (c *CardSource) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardSource) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9189,6 +9319,9 @@ func (c *CardSummary) GetAvsResponse() *string {
 }
 
 func (c *CardSummary) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9262,6 +9395,9 @@ func (c *CardSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardSummary) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9404,6 +9540,9 @@ func (c *CardVerificationResult) GetTransactionResult() *TransactionResult {
 }
 
 func (c *CardVerificationResult) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9477,6 +9616,9 @@ func (c *CardVerificationResult) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CardVerificationResult) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9536,6 +9678,9 @@ func (c *ChoiceRate) GetAmount() int64 {
 }
 
 func (c *ChoiceRate) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9595,6 +9740,9 @@ func (c *ChoiceRate) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ChoiceRate) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9665,6 +9813,9 @@ func (c *CommonFunding) GetDailyDiscount() *bool {
 }
 
 func (c *CommonFunding) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9731,6 +9882,9 @@ func (c *CommonFunding) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CommonFunding) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9848,6 +10002,9 @@ func (c *ConsumerChoice) GetFees() *ConsumerChoiceFees {
 }
 
 func (c *ConsumerChoice) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -9893,6 +10050,9 @@ func (c *ConsumerChoice) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConsumerChoice) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -9911,6 +10071,7 @@ var (
 	consumerChoiceFeesFieldPinDebit                   = big.NewInt(1 << 2)
 	consumerChoiceFeesFieldElectronicBenefitsTransfer = big.NewInt(1 << 3)
 	consumerChoiceFeesFieldSpecialityCards            = big.NewInt(1 << 4)
+	consumerChoiceFeesFieldMerchantChargePercentage   = big.NewInt(1 << 5)
 )
 
 type ConsumerChoiceFees struct {
@@ -9921,6 +10082,8 @@ type ConsumerChoiceFees struct {
 	PinDebit                   *PinDebit                   `json:"pinDebit,omitempty" url:"pinDebit,omitempty"`
 	ElectronicBenefitsTransfer *ElectronicBenefitsTransfer `json:"electronicBenefitsTransfer,omitempty" url:"electronicBenefitsTransfer,omitempty"`
 	SpecialityCards            *SpecialityCards            `json:"specialityCards,omitempty" url:"specialityCards,omitempty"`
+	// Percentage of the total transaction amount that the processor charges the merchant.
+	MerchantChargePercentage *float64 `json:"merchantChargePercentage,omitempty" url:"merchantChargePercentage,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -9964,7 +10127,17 @@ func (c *ConsumerChoiceFees) GetSpecialityCards() *SpecialityCards {
 	return c.SpecialityCards
 }
 
+func (c *ConsumerChoiceFees) GetMerchantChargePercentage() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.MerchantChargePercentage
+}
+
 func (c *ConsumerChoiceFees) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10010,6 +10183,13 @@ func (c *ConsumerChoiceFees) SetSpecialityCards(specialityCards *SpecialityCards
 	c.require(consumerChoiceFeesFieldSpecialityCards)
 }
 
+// SetMerchantChargePercentage sets the MerchantChargePercentage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConsumerChoiceFees) SetMerchantChargePercentage(merchantChargePercentage *float64) {
+	c.MerchantChargePercentage = merchantChargePercentage
+	c.require(consumerChoiceFeesFieldMerchantChargePercentage)
+}
+
 func (c *ConsumerChoiceFees) UnmarshalJSON(data []byte) error {
 	type unmarshaler ConsumerChoiceFees
 	var value unmarshaler
@@ -10038,6 +10218,9 @@ func (c *ConsumerChoiceFees) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConsumerChoiceFees) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10140,6 +10323,9 @@ func (c *Contact) GetContactMethods() []*ContactMethod {
 }
 
 func (c *Contact) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10227,6 +10413,9 @@ func (c *Contact) MarshalJSON() ([]byte, error) {
 }
 
 func (c *Contact) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10426,6 +10615,9 @@ func (c *ContactMethodEmail) GetValue() string {
 }
 
 func (c *ContactMethodEmail) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10471,6 +10663,9 @@ func (c *ContactMethodEmail) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ContactMethodEmail) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10505,6 +10700,9 @@ func (c *ContactMethodFax) GetValue() string {
 }
 
 func (c *ContactMethodFax) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10550,6 +10748,9 @@ func (c *ContactMethodFax) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ContactMethodFax) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10584,6 +10785,9 @@ func (c *ContactMethodMobile) GetValue() string {
 }
 
 func (c *ContactMethodMobile) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10629,6 +10833,9 @@ func (c *ContactMethodMobile) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ContactMethodMobile) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10663,6 +10870,9 @@ func (c *ContactMethodPhone) GetValue() string {
 }
 
 func (c *ContactMethodPhone) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10708,6 +10918,9 @@ func (c *ContactMethodPhone) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ContactMethodPhone) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10770,6 +10983,9 @@ func (c *ConvenienceFee) GetAmount() int64 {
 }
 
 func (c *ConvenienceFee) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10815,6 +11031,9 @@ func (c *ConvenienceFee) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConvenienceFee) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -10896,6 +11115,9 @@ func (c *CreateFunding) GetFundingAccounts() []*FundingAccount {
 }
 
 func (c *CreateFunding) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -10969,6 +11191,9 @@ func (c *CreateFunding) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateFunding) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -11169,6 +11394,9 @@ func (c *CreateProcessingAccount) GetMetadata() map[string]string {
 }
 
 func (c *CreateProcessingAccount) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -11334,6 +11562,9 @@ func (c *CreateProcessingAccount) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateProcessingAccount) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -11943,6 +12174,9 @@ func (c *CustomField) GetValue() string {
 }
 
 func (c *CustomField) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -11995,6 +12229,9 @@ func (c *CustomField) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CustomField) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -12107,6 +12344,9 @@ func (c *Customer) GetNotificationLanguage() *CustomerNotificationLanguage {
 }
 
 func (c *Customer) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -12209,6 +12449,9 @@ func (c *Customer) MarshalJSON() ([]byte, error) {
 }
 
 func (c *Customer) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -12259,6 +12502,9 @@ func (c *CustomerAdjustment) GetContactMethods() []*ContactMethod {
 }
 
 func (c *CustomerAdjustment) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -12311,6 +12557,9 @@ func (c *CustomerAdjustment) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CustomerAdjustment) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -12381,6 +12630,9 @@ func (c *CustomizationOptions) GetEntryMethod() *CustomizationOptionsEntryMethod
 }
 
 func (c *CustomizationOptions) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
 	return c.extraProperties
 }
 
@@ -12433,6 +12685,9 @@ func (c *CustomizationOptions) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CustomizationOptions) String() string {
+	if c == nil {
+		return "<nil>"
+	}
 	if len(c.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
 			return value
@@ -12602,6 +12857,9 @@ func (d *DccOffer) GetSource() *string {
 }
 
 func (d *DccOffer) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -12717,6 +12975,9 @@ func (d *DccOffer) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DccOffer) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -12791,6 +13052,9 @@ func (d *Device) GetConfig() *DeviceConfig {
 }
 
 func (d *Device) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -12864,6 +13128,9 @@ func (d *Device) MarshalJSON() ([]byte, error) {
 }
 
 func (d *Device) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -12922,6 +13189,9 @@ func (d *DeviceConfig) GetQuickChip() bool {
 }
 
 func (d *DeviceConfig) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -12967,6 +13237,9 @@ func (d *DeviceConfig) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DeviceConfig) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -13027,6 +13300,9 @@ func (d *DeviceInstruction) GetLink() *Link {
 }
 
 func (d *DeviceInstruction) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -13086,6 +13362,9 @@ func (d *DeviceInstruction) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DeviceInstruction) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -13322,6 +13601,9 @@ func (d *DigitalWalletPayload) GetEncryptedData() string {
 }
 
 func (d *DigitalWalletPayload) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -13388,6 +13670,9 @@ func (d *DigitalWalletPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DigitalWalletPayload) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -13620,6 +13905,9 @@ func (d *Dispute) GetTransaction() *TransactionSummary {
 }
 
 func (d *Dispute) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -13786,6 +14074,9 @@ func (d *Dispute) MarshalJSON() ([]byte, error) {
 }
 
 func (d *Dispute) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -13852,6 +14143,9 @@ func (d *DisputeCurrentStatus) GetLink() *Link {
 }
 
 func (d *DisputeCurrentStatus) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -13926,6 +14220,9 @@ func (d *DisputeCurrentStatus) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DisputeCurrentStatus) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -14012,6 +14309,9 @@ func (d *DisputeStatus) GetStatusDate() *time.Time {
 }
 
 func (d *DisputeStatus) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -14079,6 +14379,9 @@ func (d *DisputeStatus) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DisputeStatus) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -14221,6 +14524,9 @@ func (d *DualPricing) GetAlternativeTender() *DualPricingAlternativeTender {
 }
 
 func (d *DualPricing) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -14280,6 +14586,9 @@ func (d *DualPricing) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DualPricing) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -14353,6 +14662,9 @@ func (d *DukptPinDetails) GetPinKsn() string {
 }
 
 func (d *DukptPinDetails) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
 	return d.extraProperties
 }
 
@@ -14405,6 +14717,9 @@ func (d *DukptPinDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DukptPinDetails) String() string {
+	if d == nil {
+		return "<nil>"
+	}
 	if len(d.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
 			return value
@@ -14454,6 +14769,9 @@ func (e *EbtDetails) GetWithdrawal() *bool {
 }
 
 func (e *EbtDetails) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -14506,6 +14824,9 @@ func (e *EbtDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EbtDetails) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -14589,6 +14910,9 @@ func (e *EbtDetailsWithVoucher) GetVoucher() *Voucher {
 }
 
 func (e *EbtDetailsWithVoucher) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -14648,6 +14972,9 @@ func (e *EbtDetailsWithVoucher) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EbtDetailsWithVoucher) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -14683,6 +15010,9 @@ func (e *EbtDisabled) GetEnabled() bool {
 }
 
 func (e *EbtDisabled) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -14728,6 +15058,9 @@ func (e *EbtDisabled) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EbtDisabled) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -14783,6 +15116,9 @@ func (e *EbtEnabled) GetFnsNumber() *string {
 }
 
 func (e *EbtEnabled) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -14842,6 +15178,9 @@ func (e *EbtEnabled) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EbtEnabled) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -14903,6 +15242,9 @@ func (e *ElectronicBenefitsTransfer) GetTransaction() Amount {
 }
 
 func (e *ElectronicBenefitsTransfer) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -14948,6 +15290,9 @@ func (e *ElectronicBenefitsTransfer) MarshalJSON() ([]byte, error) {
 }
 
 func (e *ElectronicBenefitsTransfer) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -14993,6 +15338,9 @@ func (e *EmvTag) GetValue() string {
 }
 
 func (e *EmvTag) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -15045,6 +15393,9 @@ func (e *EmvTag) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EmvTag) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -15119,6 +15470,9 @@ func (e *EncryptedSwipedDataFormat) GetFallbackReason() *EncryptedSwipedDataForm
 }
 
 func (e *EncryptedSwipedDataFormat) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -15192,6 +15546,9 @@ func (e *EncryptedSwipedDataFormat) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EncryptedSwipedDataFormat) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -15250,7 +15607,7 @@ type EncryptionCapableDevice struct {
 	FirmwareVersion *string       `json:"firmwareVersion,omitempty" url:"firmwareVersion,omitempty"`
 	Config          *DeviceConfig `json:"config,omitempty" url:"config,omitempty"`
 	// Key serial number.
-	DataKsn *string `json:"dataKsn,omitempty" url:"dataKsn,omitempty"`
+	DataKsn string `json:"dataKsn" url:"dataKsn"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -15294,14 +15651,17 @@ func (e *EncryptionCapableDevice) GetConfig() *DeviceConfig {
 	return e.Config
 }
 
-func (e *EncryptionCapableDevice) GetDataKsn() *string {
+func (e *EncryptionCapableDevice) GetDataKsn() string {
 	if e == nil {
-		return nil
+		return ""
 	}
 	return e.DataKsn
 }
 
 func (e *EncryptionCapableDevice) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -15349,7 +15709,7 @@ func (e *EncryptionCapableDevice) SetConfig(config *DeviceConfig) {
 
 // SetDataKsn sets the DataKsn field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EncryptionCapableDevice) SetDataKsn(dataKsn *string) {
+func (e *EncryptionCapableDevice) SetDataKsn(dataKsn string) {
 	e.DataKsn = dataKsn
 	e.require(encryptionCapableDeviceFieldDataKsn)
 }
@@ -15382,6 +15742,9 @@ func (e *EncryptionCapableDevice) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EncryptionCapableDevice) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -15427,6 +15790,9 @@ func (e *EnhancedInterchange) GetCreditToMerchant() Percentage {
 }
 
 func (e *EnhancedInterchange) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -15479,6 +15845,9 @@ func (e *EnhancedInterchange) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EnhancedInterchange) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -15568,6 +15937,9 @@ func (e *EventSubscription) GetMetadata() map[string]interface{} {
 }
 
 func (e *EventSubscription) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
 	return e.extraProperties
 }
 
@@ -15648,6 +16020,9 @@ func (e *EventSubscription) MarshalJSON() ([]byte, error) {
 }
 
 func (e *EventSubscription) String() string {
+	if e == nil {
+		return "<nil>"
+	}
 	if len(e.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
 			return value
@@ -15723,6 +16098,9 @@ func (f *FirstTxnReferenceData) GetCardSchemeReferenceId() *string {
 }
 
 func (f *FirstTxnReferenceData) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -15775,6 +16153,9 @@ func (f *FirstTxnReferenceData) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FirstTxnReferenceData) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -15810,6 +16191,9 @@ func (f *FlatRate) GetFees() *FlatRateFees {
 }
 
 func (f *FlatRate) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -15855,6 +16239,9 @@ func (f *FlatRate) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FlatRate) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -15889,6 +16276,9 @@ func (f *FlatRateAmexDirect) GetTransaction() Amount {
 }
 
 func (f *FlatRateAmexDirect) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -15934,6 +16324,9 @@ func (f *FlatRateAmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FlatRateAmexDirect) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -16006,6 +16399,9 @@ func (f *FlatRateFees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (f *FlatRateFees) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -16079,6 +16475,9 @@ func (f *FlatRateFees) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FlatRateFees) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -16227,6 +16626,9 @@ func (f *FullyEncryptedKeyedDataFormat) GetFirstDigitOfPan() *string {
 }
 
 func (f *FullyEncryptedKeyedDataFormat) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -16286,6 +16688,9 @@ func (f *FullyEncryptedKeyedDataFormat) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FullyEncryptedKeyedDataFormat) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -16419,6 +16824,9 @@ func (f *FundingAccount) GetLinks() []*Link {
 }
 
 func (f *FundingAccount) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -16539,6 +16947,9 @@ func (f *FundingAccount) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingAccount) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -16626,6 +17037,9 @@ func (f *FundingAccountSummary) GetLink() *Link {
 }
 
 func (f *FundingAccountSummary) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -16685,6 +17099,9 @@ func (f *FundingAccountSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingAccountSummary) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -16928,6 +17345,9 @@ func (f *FundingRecipient) GetFundingAccounts() []*FundingRecipientFundingAccoun
 }
 
 func (f *FundingRecipient) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17069,6 +17489,9 @@ func (f *FundingRecipient) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingRecipient) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17123,6 +17546,9 @@ func (f *FundingRecipientFundingAccountsItem) GetLink() *FundingRecipientFunding
 }
 
 func (f *FundingRecipientFundingAccountsItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17182,6 +17608,9 @@ func (f *FundingRecipientFundingAccountsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingRecipientFundingAccountsItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17237,6 +17666,9 @@ func (f *FundingRecipientFundingAccountsItemLink) GetMethod() *string {
 }
 
 func (f *FundingRecipientFundingAccountsItemLink) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17296,6 +17728,9 @@ func (f *FundingRecipientFundingAccountsItemLink) MarshalJSON() ([]byte, error) 
 }
 
 func (f *FundingRecipientFundingAccountsItemLink) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17369,6 +17804,9 @@ func (f *FundingRecipientOwnersItem) GetLink() *FundingRecipientOwnersItemLink {
 }
 
 func (f *FundingRecipientOwnersItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17421,6 +17859,9 @@ func (f *FundingRecipientOwnersItem) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingRecipientOwnersItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17476,6 +17917,9 @@ func (f *FundingRecipientOwnersItemLink) GetMethod() *string {
 }
 
 func (f *FundingRecipientOwnersItemLink) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17535,6 +17979,9 @@ func (f *FundingRecipientOwnersItemLink) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FundingRecipientOwnersItemLink) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17637,7 +18084,7 @@ type FxRate struct {
 	BaseCurrency  Currency             `json:"baseCurrency" url:"baseCurrency"`
 	InquiryResult *FxRateInquiryResult `json:"inquiryResult" url:"inquiryResult"`
 	DccOffer      *DccOffer            `json:"dccOffer,omitempty" url:"dccOffer,omitempty"`
-	CardInfo      *CardInfo            `json:"cardInfo" url:"cardInfo"`
+	CardInfo      *CardInfo            `json:"cardInfo,omitempty" url:"cardInfo,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -17696,6 +18143,9 @@ func (f *FxRate) GetCardInfo() *CardInfo {
 }
 
 func (f *FxRate) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17783,6 +18233,9 @@ func (f *FxRate) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FxRate) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17828,6 +18281,9 @@ func (f *FxRateInquiryResult) GetCauseOfRejection() *string {
 }
 
 func (f *FxRateInquiryResult) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -17880,6 +18336,9 @@ func (f *FxRateInquiryResult) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FxRateInquiryResult) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -17915,6 +18374,9 @@ func (g *GatewayThreeDSecure) GetMpiReference() string {
 }
 
 func (g *GatewayThreeDSecure) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -17960,6 +18422,9 @@ func (g *GatewayThreeDSecure) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GatewayThreeDSecure) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value
@@ -17995,6 +18460,9 @@ func (g *GatewayUs) GetFees() *GatewayUsFees {
 }
 
 func (g *GatewayUs) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -18040,6 +18508,9 @@ func (g *GatewayUs) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GatewayUs) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value
@@ -18075,6 +18546,9 @@ func (g *GatewayUs50) GetFees() *GatewayUs50Fees {
 }
 
 func (g *GatewayUs50) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -18120,6 +18594,9 @@ func (g *GatewayUs50) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GatewayUs50) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value
@@ -18185,6 +18662,9 @@ func (g *GatewayUs50Fees) GetPerDeviceMonthly() Amount {
 }
 
 func (g *GatewayUs50Fees) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -18251,6 +18731,266 @@ func (g *GatewayUs50Fees) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GatewayUs50Fees) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// Object that contains information about the gateway fees for MPA 5.2.
+var (
+	gatewayUs52FieldFees = big.NewInt(1 << 0)
+)
+
+type GatewayUs52 struct {
+	// Object that contains information about the gateway fees.
+	Fees *GatewayUs52Fees `json:"fees" url:"fees"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GatewayUs52) GetFees() *GatewayUs52Fees {
+	if g == nil {
+		return nil
+	}
+	return g.Fees
+}
+
+func (g *GatewayUs52) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GatewayUs52) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetFees sets the Fees field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52) SetFees(fees *GatewayUs52Fees) {
+	g.Fees = fees
+	g.require(gatewayUs52FieldFees)
+}
+
+func (g *GatewayUs52) UnmarshalJSON(data []byte) error {
+	type unmarshaler GatewayUs52
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GatewayUs52(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GatewayUs52) MarshalJSON() ([]byte, error) {
+	type embed GatewayUs52
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GatewayUs52) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// Object that contains information about the gateway fees.
+var (
+	gatewayUs52FeesFieldMonthly                     = big.NewInt(1 << 0)
+	gatewayUs52FeesFieldSetup                       = big.NewInt(1 << 1)
+	gatewayUs52FeesFieldPerTransaction              = big.NewInt(1 << 2)
+	gatewayUs52FeesFieldPerDeviceMonthly            = big.NewInt(1 << 3)
+	gatewayUs52FeesFieldField3DSecurePerTransaction = big.NewInt(1 << 4)
+	gatewayUs52FeesFieldTapToPayPerTransaction      = big.NewInt(1 << 5)
+)
+
+type GatewayUs52Fees struct {
+	// Monthly fee for the gateway. The value is in the currency's lowest denomination, for example, cents.
+	Monthly Amount `json:"monthly" url:"monthly"`
+	// Fee for setting up your account with the gateway. The value is in the currency's lowest denomination, for example, cents.
+	Setup Amount `json:"setup" url:"setup"`
+	// Fee for each transaction. The value is in the currency's lowest denomination, for example, cents.
+	PerTransaction Amount `json:"perTransaction" url:"perTransaction"`
+	// Monthly fee for each device. The value is in the currency's lowest denomination, for example, cents.
+	PerDeviceMonthly Amount `json:"perDeviceMonthly" url:"perDeviceMonthly"`
+	// Fee for each transaction which utilizes 3D Secure. The value is in the currency's lowest denomination, for example, cents.
+	Field3DSecurePerTransaction *Amount `json:"3dSecurePerTransaction,omitempty" url:"3dSecurePerTransaction,omitempty"`
+	// Fee for each tap to pay transaction. The value is in the currency's lowest denomination, for example, cents.
+	TapToPayPerTransaction *Amount `json:"tapToPayPerTransaction,omitempty" url:"tapToPayPerTransaction,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GatewayUs52Fees) GetMonthly() Amount {
+	if g == nil {
+		return 0
+	}
+	return g.Monthly
+}
+
+func (g *GatewayUs52Fees) GetSetup() Amount {
+	if g == nil {
+		return 0
+	}
+	return g.Setup
+}
+
+func (g *GatewayUs52Fees) GetPerTransaction() Amount {
+	if g == nil {
+		return 0
+	}
+	return g.PerTransaction
+}
+
+func (g *GatewayUs52Fees) GetPerDeviceMonthly() Amount {
+	if g == nil {
+		return 0
+	}
+	return g.PerDeviceMonthly
+}
+
+func (g *GatewayUs52Fees) GetField3DSecurePerTransaction() *Amount {
+	if g == nil {
+		return nil
+	}
+	return g.Field3DSecurePerTransaction
+}
+
+func (g *GatewayUs52Fees) GetTapToPayPerTransaction() *Amount {
+	if g == nil {
+		return nil
+	}
+	return g.TapToPayPerTransaction
+}
+
+func (g *GatewayUs52Fees) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GatewayUs52Fees) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetMonthly sets the Monthly field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetMonthly(monthly Amount) {
+	g.Monthly = monthly
+	g.require(gatewayUs52FeesFieldMonthly)
+}
+
+// SetSetup sets the Setup field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetSetup(setup Amount) {
+	g.Setup = setup
+	g.require(gatewayUs52FeesFieldSetup)
+}
+
+// SetPerTransaction sets the PerTransaction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetPerTransaction(perTransaction Amount) {
+	g.PerTransaction = perTransaction
+	g.require(gatewayUs52FeesFieldPerTransaction)
+}
+
+// SetPerDeviceMonthly sets the PerDeviceMonthly field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetPerDeviceMonthly(perDeviceMonthly Amount) {
+	g.PerDeviceMonthly = perDeviceMonthly
+	g.require(gatewayUs52FeesFieldPerDeviceMonthly)
+}
+
+// SetField3DSecurePerTransaction sets the Field3DSecurePerTransaction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetField3DSecurePerTransaction(_3DSecurePerTransaction *Amount) {
+	g.Field3DSecurePerTransaction = _3DSecurePerTransaction
+	g.require(gatewayUs52FeesFieldField3DSecurePerTransaction)
+}
+
+// SetTapToPayPerTransaction sets the TapToPayPerTransaction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GatewayUs52Fees) SetTapToPayPerTransaction(tapToPayPerTransaction *Amount) {
+	g.TapToPayPerTransaction = tapToPayPerTransaction
+	g.require(gatewayUs52FeesFieldTapToPayPerTransaction)
+}
+
+func (g *GatewayUs52Fees) UnmarshalJSON(data []byte) error {
+	type unmarshaler GatewayUs52Fees
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GatewayUs52Fees(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GatewayUs52Fees) MarshalJSON() ([]byte, error) {
+	type embed GatewayUs52Fees
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GatewayUs52Fees) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value
@@ -18326,6 +19066,9 @@ func (g *GatewayUsFees) GetAdditionalServiceMonthly() Amount {
 }
 
 func (g *GatewayUsFees) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
 	return g.extraProperties
 }
 
@@ -18399,6 +19142,9 @@ func (g *GatewayUsFees) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GatewayUsFees) String() string {
+	if g == nil {
+		return "<nil>"
+	}
 	if len(g.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
 			return value
@@ -18434,6 +19180,9 @@ func (h *HardwareAdvantagePlan) GetEnabled() bool {
 }
 
 func (h *HardwareAdvantagePlan) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
 	return h.extraProperties
 }
 
@@ -18479,6 +19228,9 @@ func (h *HardwareAdvantagePlan) MarshalJSON() ([]byte, error) {
 }
 
 func (h *HardwareAdvantagePlan) String() string {
+	if h == nil {
+		return "<nil>"
+	}
 	if len(h.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
 			return value
@@ -18534,6 +19286,9 @@ func (h *HostConfiguration) GetConfiguration() *HostConfigurationConfiguration {
 }
 
 func (h *HostConfiguration) GetExtraProperties() map[string]interface{} {
+	if h == nil {
+		return nil
+	}
 	return h.extraProperties
 }
 
@@ -18593,6 +19348,9 @@ func (h *HostConfiguration) MarshalJSON() ([]byte, error) {
 }
 
 func (h *HostConfiguration) String() string {
+	if h == nil {
+		return "<nil>"
+	}
 	if len(h.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(h.rawJSON); err == nil {
 			return value
@@ -18771,6 +19529,9 @@ func (i *IccCardDetails) GetEbtDetails() *EbtDetailsWithVoucher {
 }
 
 func (i *IccCardDetails) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -18851,6 +19612,9 @@ func (i *IccCardDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (i *IccCardDetails) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -18919,6 +19683,9 @@ func (i *Identifier) GetValue() string {
 }
 
 func (i *Identifier) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -18971,6 +19738,9 @@ func (i *Identifier) MarshalJSON() ([]byte, error) {
 }
 
 func (i *Identifier) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19079,6 +19849,9 @@ func (i *Instruction) GetMetadata() map[string]string {
 }
 
 func (i *Instruction) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19159,6 +19932,9 @@ func (i *Instruction) MarshalJSON() ([]byte, error) {
 }
 
 func (i *Instruction) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19214,6 +19990,9 @@ func (i *InstructionMerchantsItem) GetLink() *InstructionMerchantsItemLink {
 }
 
 func (i *InstructionMerchantsItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19273,6 +20052,9 @@ func (i *InstructionMerchantsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InstructionMerchantsItem) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19328,6 +20110,9 @@ func (i *InstructionMerchantsItemLink) GetHref() *string {
 }
 
 func (i *InstructionMerchantsItemLink) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19387,6 +20172,9 @@ func (i *InstructionMerchantsItemLink) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InstructionMerchantsItemLink) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19479,6 +20267,9 @@ func (i *InstructionMerchantsItemRecipientsItem) GetLink() *InstructionMerchants
 }
 
 func (i *InstructionMerchantsItemRecipientsItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19559,6 +20350,9 @@ func (i *InstructionMerchantsItemRecipientsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InstructionMerchantsItemRecipientsItem) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19604,6 +20398,9 @@ func (i *InstructionMerchantsItemRecipientsItemAmount) GetCurrency() *Instructio
 }
 
 func (i *InstructionMerchantsItemRecipientsItemAmount) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19656,6 +20453,9 @@ func (i *InstructionMerchantsItemRecipientsItemAmount) MarshalJSON() ([]byte, er
 }
 
 func (i *InstructionMerchantsItemRecipientsItemAmount) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19731,6 +20531,9 @@ func (i *InstructionMerchantsItemRecipientsItemLink) GetHref() *string {
 }
 
 func (i *InstructionMerchantsItemRecipientsItemLink) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19790,6 +20593,9 @@ func (i *InstructionMerchantsItemRecipientsItemLink) MarshalJSON() ([]byte, erro
 }
 
 func (i *InstructionMerchantsItemRecipientsItemLink) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19919,6 +20725,9 @@ func (i *InterchangePlus) GetFees() *InterchangePlusFees {
 }
 
 func (i *InterchangePlus) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -19964,6 +20773,9 @@ func (i *InterchangePlus) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlus) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -19998,6 +20810,9 @@ func (i *InterchangePlusAmexDirect) GetTransaction() Amount {
 }
 
 func (i *InterchangePlusAmexDirect) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20043,6 +20858,9 @@ func (i *InterchangePlusAmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusAmexDirect) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20087,6 +20905,9 @@ func (i *InterchangePlusAmexOptBlue) GetTransaction() Amount {
 }
 
 func (i *InterchangePlusAmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20139,6 +20960,9 @@ func (i *InterchangePlusAmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusAmexOptBlue) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20224,6 +21048,9 @@ func (i *InterchangePlusFees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (i *InterchangePlusFees) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20304,6 +21131,9 @@ func (i *InterchangePlusFees) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusFees) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20461,6 +21291,9 @@ func (i *InterchangePlusPlus) GetFees() *InterchangePlusPlusFees {
 }
 
 func (i *InterchangePlusPlus) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20506,6 +21339,9 @@ func (i *InterchangePlusPlus) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusPlus) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20540,6 +21376,9 @@ func (i *InterchangePlusPlusAmexDirect) GetTransaction() Amount {
 }
 
 func (i *InterchangePlusPlusAmexDirect) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20585,6 +21424,9 @@ func (i *InterchangePlusPlusAmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusPlusAmexDirect) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20639,6 +21481,9 @@ func (i *InterchangePlusPlusAmexOptBlue) GetNonQualRate() *ProcessorFee {
 }
 
 func (i *InterchangePlusPlusAmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20698,6 +21543,9 @@ func (i *InterchangePlusPlusAmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusPlusAmexOptBlue) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20783,6 +21631,9 @@ func (i *InterchangePlusPlusFees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (i *InterchangePlusPlusFees) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -20863,6 +21714,9 @@ func (i *InterchangePlusPlusFees) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusPlusFees) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -20996,6 +21850,361 @@ func (i *InterchangePlusPlusFeesAmex) validate() error {
 	return nil
 }
 
+// Object that contains information about Interchange Plus Plus.
+var (
+	interchangePlusPlusUs52FieldFees = big.NewInt(1 << 0)
+)
+
+type InterchangePlusPlusUs52 struct {
+	// Object that contains information about the fees.
+	Fees *InterchangePlusPlusUs52Fees `json:"fees" url:"fees"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InterchangePlusPlusUs52) GetFees() *InterchangePlusPlusUs52Fees {
+	if i == nil {
+		return nil
+	}
+	return i.Fees
+}
+
+func (i *InterchangePlusPlusUs52) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InterchangePlusPlusUs52) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetFees sets the Fees field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52) SetFees(fees *InterchangePlusPlusUs52Fees) {
+	i.Fees = fees
+	i.require(interchangePlusPlusUs52FieldFees)
+}
+
+func (i *InterchangePlusPlusUs52) UnmarshalJSON(data []byte) error {
+	type unmarshaler InterchangePlusPlusUs52
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InterchangePlusPlusUs52(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InterchangePlusPlusUs52) MarshalJSON() ([]byte, error) {
+	type embed InterchangePlusPlusUs52
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InterchangePlusPlusUs52) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Object that contains information about the fees.
+var (
+	interchangePlusPlusUs52FeesFieldMastercardVisaDiscover     = big.NewInt(1 << 0)
+	interchangePlusPlusUs52FeesFieldAmex                       = big.NewInt(1 << 1)
+	interchangePlusPlusUs52FeesFieldPinDebit                   = big.NewInt(1 << 2)
+	interchangePlusPlusUs52FeesFieldElectronicBenefitsTransfer = big.NewInt(1 << 3)
+	interchangePlusPlusUs52FeesFieldSpecialityCards            = big.NewInt(1 << 4)
+)
+
+type InterchangePlusPlusUs52Fees struct {
+	// Object that contains the fees for Mastercard, Visa, and Discover transactions.
+	MastercardVisaDiscover *QualRates `json:"mastercardVisaDiscover" url:"mastercardVisaDiscover"`
+	// Object that contains the fees for American Express transactions.
+	Amex                       *InterchangePlusPlusUs52FeesAmex `json:"amex,omitempty" url:"amex,omitempty"`
+	PinDebit                   *PinDebit                        `json:"pinDebit,omitempty" url:"pinDebit,omitempty"`
+	ElectronicBenefitsTransfer *ElectronicBenefitsTransfer      `json:"electronicBenefitsTransfer,omitempty" url:"electronicBenefitsTransfer,omitempty"`
+	SpecialityCards            *SpecialityCards                 `json:"specialityCards,omitempty" url:"specialityCards,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetMastercardVisaDiscover() *QualRates {
+	if i == nil {
+		return nil
+	}
+	return i.MastercardVisaDiscover
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetAmex() *InterchangePlusPlusUs52FeesAmex {
+	if i == nil {
+		return nil
+	}
+	return i.Amex
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetPinDebit() *PinDebit {
+	if i == nil {
+		return nil
+	}
+	return i.PinDebit
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetElectronicBenefitsTransfer() *ElectronicBenefitsTransfer {
+	if i == nil {
+		return nil
+	}
+	return i.ElectronicBenefitsTransfer
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetSpecialityCards() *SpecialityCards {
+	if i == nil {
+		return nil
+	}
+	return i.SpecialityCards
+}
+
+func (i *InterchangePlusPlusUs52Fees) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InterchangePlusPlusUs52Fees) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetMastercardVisaDiscover sets the MastercardVisaDiscover field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52Fees) SetMastercardVisaDiscover(mastercardVisaDiscover *QualRates) {
+	i.MastercardVisaDiscover = mastercardVisaDiscover
+	i.require(interchangePlusPlusUs52FeesFieldMastercardVisaDiscover)
+}
+
+// SetAmex sets the Amex field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52Fees) SetAmex(amex *InterchangePlusPlusUs52FeesAmex) {
+	i.Amex = amex
+	i.require(interchangePlusPlusUs52FeesFieldAmex)
+}
+
+// SetPinDebit sets the PinDebit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52Fees) SetPinDebit(pinDebit *PinDebit) {
+	i.PinDebit = pinDebit
+	i.require(interchangePlusPlusUs52FeesFieldPinDebit)
+}
+
+// SetElectronicBenefitsTransfer sets the ElectronicBenefitsTransfer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52Fees) SetElectronicBenefitsTransfer(electronicBenefitsTransfer *ElectronicBenefitsTransfer) {
+	i.ElectronicBenefitsTransfer = electronicBenefitsTransfer
+	i.require(interchangePlusPlusUs52FeesFieldElectronicBenefitsTransfer)
+}
+
+// SetSpecialityCards sets the SpecialityCards field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusPlusUs52Fees) SetSpecialityCards(specialityCards *SpecialityCards) {
+	i.SpecialityCards = specialityCards
+	i.require(interchangePlusPlusUs52FeesFieldSpecialityCards)
+}
+
+func (i *InterchangePlusPlusUs52Fees) UnmarshalJSON(data []byte) error {
+	type unmarshaler InterchangePlusPlusUs52Fees
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InterchangePlusPlusUs52Fees(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InterchangePlusPlusUs52Fees) MarshalJSON() ([]byte, error) {
+	type embed InterchangePlusPlusUs52Fees
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InterchangePlusPlusUs52Fees) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Object that contains the fees for American Express transactions.
+type InterchangePlusPlusUs52FeesAmex struct {
+	Type    string
+	OptBlue *InterchangePlusPlusAmexOptBlue
+	Direct  *InterchangePlusPlusAmexDirect
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) GetType() string {
+	if i == nil {
+		return ""
+	}
+	return i.Type
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) GetOptBlue() *InterchangePlusPlusAmexOptBlue {
+	if i == nil {
+		return nil
+	}
+	return i.OptBlue
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) GetDirect() *InterchangePlusPlusAmexDirect {
+	if i == nil {
+		return nil
+	}
+	return i.Direct
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	i.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", i)
+	}
+	switch unmarshaler.Type {
+	case "optBlue":
+		value := new(InterchangePlusPlusAmexOptBlue)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.OptBlue = value
+	case "direct":
+		value := new(InterchangePlusPlusAmexDirect)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.Direct = value
+	}
+	return nil
+}
+
+func (i InterchangePlusPlusUs52FeesAmex) MarshalJSON() ([]byte, error) {
+	if err := i.validate(); err != nil {
+		return nil, err
+	}
+	if i.OptBlue != nil {
+		return internal.MarshalJSONWithExtraProperty(i.OptBlue, "type", "optBlue")
+	}
+	if i.Direct != nil {
+		return internal.MarshalJSONWithExtraProperty(i.Direct, "type", "direct")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", i)
+}
+
+type InterchangePlusPlusUs52FeesAmexVisitor interface {
+	VisitOptBlue(*InterchangePlusPlusAmexOptBlue) error
+	VisitDirect(*InterchangePlusPlusAmexDirect) error
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) Accept(visitor InterchangePlusPlusUs52FeesAmexVisitor) error {
+	if i.OptBlue != nil {
+		return visitor.VisitOptBlue(i.OptBlue)
+	}
+	if i.Direct != nil {
+		return visitor.VisitDirect(i.Direct)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", i)
+}
+
+func (i *InterchangePlusPlusUs52FeesAmex) validate() error {
+	if i == nil {
+		return fmt.Errorf("type %T is nil", i)
+	}
+	var fields []string
+	if i.OptBlue != nil {
+		fields = append(fields, "optBlue")
+	}
+	if i.Direct != nil {
+		fields = append(fields, "direct")
+	}
+	if len(fields) == 0 {
+		if i.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", i, i.Type)
+		}
+		return fmt.Errorf("type %T is empty", i)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", i, fields)
+	}
+	if i.Type != "" {
+		field := fields[0]
+		if i.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				i,
+				i.Type,
+				i,
+			)
+		}
+	}
+	return nil
+}
+
 // Object that contains information about Interchange Plus with three tiers.
 var (
 	interchangePlusTiered3FieldFees = big.NewInt(1 << 0)
@@ -21020,6 +22229,9 @@ func (i *InterchangePlusTiered3) GetFees() *InterchangePlusTiered3Fees {
 }
 
 func (i *InterchangePlusTiered3) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21065,6 +22277,9 @@ func (i *InterchangePlusTiered3) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusTiered3) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -21099,6 +22314,9 @@ func (i *InterchangePlusTiered3AmexDirect) GetTransaction() Amount {
 }
 
 func (i *InterchangePlusTiered3AmexDirect) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21144,6 +22362,9 @@ func (i *InterchangePlusTiered3AmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusTiered3AmexDirect) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -21198,6 +22419,9 @@ func (i *InterchangePlusTiered3AmexOptBlue) GetNonQualRate() *ProcessorFee {
 }
 
 func (i *InterchangePlusTiered3AmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21257,6 +22481,9 @@ func (i *InterchangePlusTiered3AmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusTiered3AmexOptBlue) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -21342,6 +22569,9 @@ func (i *InterchangePlusTiered3Fees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (i *InterchangePlusTiered3Fees) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21422,6 +22652,9 @@ func (i *InterchangePlusTiered3Fees) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InterchangePlusTiered3Fees) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -21555,6 +22788,361 @@ func (i *InterchangePlusTiered3FeesAmex) validate() error {
 	return nil
 }
 
+// Object that contains information about Interchange Plus.
+var (
+	interchangePlusUs52FieldFees = big.NewInt(1 << 0)
+)
+
+type InterchangePlusUs52 struct {
+	// Object that contains information about the fees.
+	Fees *InterchangePlusUs52Fees `json:"fees" url:"fees"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InterchangePlusUs52) GetFees() *InterchangePlusUs52Fees {
+	if i == nil {
+		return nil
+	}
+	return i.Fees
+}
+
+func (i *InterchangePlusUs52) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InterchangePlusUs52) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetFees sets the Fees field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52) SetFees(fees *InterchangePlusUs52Fees) {
+	i.Fees = fees
+	i.require(interchangePlusUs52FieldFees)
+}
+
+func (i *InterchangePlusUs52) UnmarshalJSON(data []byte) error {
+	type unmarshaler InterchangePlusUs52
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InterchangePlusUs52(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InterchangePlusUs52) MarshalJSON() ([]byte, error) {
+	type embed InterchangePlusUs52
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InterchangePlusUs52) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Object that contains information about the fees.
+var (
+	interchangePlusUs52FeesFieldMastercardVisaDiscover     = big.NewInt(1 << 0)
+	interchangePlusUs52FeesFieldAmex                       = big.NewInt(1 << 1)
+	interchangePlusUs52FeesFieldPinDebit                   = big.NewInt(1 << 2)
+	interchangePlusUs52FeesFieldElectronicBenefitsTransfer = big.NewInt(1 << 3)
+	interchangePlusUs52FeesFieldSpecialityCards            = big.NewInt(1 << 4)
+)
+
+type InterchangePlusUs52Fees struct {
+	// Object that contains the fees for Mastercard, Visa, and Discover transactions.
+	MastercardVisaDiscover *ProcessorFee `json:"mastercardVisaDiscover" url:"mastercardVisaDiscover"`
+	// Object that contains the fees for American Express transactions.
+	Amex                       *InterchangePlusUs52FeesAmex `json:"amex,omitempty" url:"amex,omitempty"`
+	PinDebit                   *PinDebit                    `json:"pinDebit,omitempty" url:"pinDebit,omitempty"`
+	ElectronicBenefitsTransfer *ElectronicBenefitsTransfer  `json:"electronicBenefitsTransfer,omitempty" url:"electronicBenefitsTransfer,omitempty"`
+	SpecialityCards            *SpecialityCards             `json:"specialityCards,omitempty" url:"specialityCards,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InterchangePlusUs52Fees) GetMastercardVisaDiscover() *ProcessorFee {
+	if i == nil {
+		return nil
+	}
+	return i.MastercardVisaDiscover
+}
+
+func (i *InterchangePlusUs52Fees) GetAmex() *InterchangePlusUs52FeesAmex {
+	if i == nil {
+		return nil
+	}
+	return i.Amex
+}
+
+func (i *InterchangePlusUs52Fees) GetPinDebit() *PinDebit {
+	if i == nil {
+		return nil
+	}
+	return i.PinDebit
+}
+
+func (i *InterchangePlusUs52Fees) GetElectronicBenefitsTransfer() *ElectronicBenefitsTransfer {
+	if i == nil {
+		return nil
+	}
+	return i.ElectronicBenefitsTransfer
+}
+
+func (i *InterchangePlusUs52Fees) GetSpecialityCards() *SpecialityCards {
+	if i == nil {
+		return nil
+	}
+	return i.SpecialityCards
+}
+
+func (i *InterchangePlusUs52Fees) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InterchangePlusUs52Fees) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetMastercardVisaDiscover sets the MastercardVisaDiscover field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52Fees) SetMastercardVisaDiscover(mastercardVisaDiscover *ProcessorFee) {
+	i.MastercardVisaDiscover = mastercardVisaDiscover
+	i.require(interchangePlusUs52FeesFieldMastercardVisaDiscover)
+}
+
+// SetAmex sets the Amex field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52Fees) SetAmex(amex *InterchangePlusUs52FeesAmex) {
+	i.Amex = amex
+	i.require(interchangePlusUs52FeesFieldAmex)
+}
+
+// SetPinDebit sets the PinDebit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52Fees) SetPinDebit(pinDebit *PinDebit) {
+	i.PinDebit = pinDebit
+	i.require(interchangePlusUs52FeesFieldPinDebit)
+}
+
+// SetElectronicBenefitsTransfer sets the ElectronicBenefitsTransfer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52Fees) SetElectronicBenefitsTransfer(electronicBenefitsTransfer *ElectronicBenefitsTransfer) {
+	i.ElectronicBenefitsTransfer = electronicBenefitsTransfer
+	i.require(interchangePlusUs52FeesFieldElectronicBenefitsTransfer)
+}
+
+// SetSpecialityCards sets the SpecialityCards field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InterchangePlusUs52Fees) SetSpecialityCards(specialityCards *SpecialityCards) {
+	i.SpecialityCards = specialityCards
+	i.require(interchangePlusUs52FeesFieldSpecialityCards)
+}
+
+func (i *InterchangePlusUs52Fees) UnmarshalJSON(data []byte) error {
+	type unmarshaler InterchangePlusUs52Fees
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InterchangePlusUs52Fees(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InterchangePlusUs52Fees) MarshalJSON() ([]byte, error) {
+	type embed InterchangePlusUs52Fees
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InterchangePlusUs52Fees) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Object that contains the fees for American Express transactions.
+type InterchangePlusUs52FeesAmex struct {
+	Type    string
+	OptBlue *InterchangePlusAmexOptBlue
+	Direct  *InterchangePlusAmexDirect
+}
+
+func (i *InterchangePlusUs52FeesAmex) GetType() string {
+	if i == nil {
+		return ""
+	}
+	return i.Type
+}
+
+func (i *InterchangePlusUs52FeesAmex) GetOptBlue() *InterchangePlusAmexOptBlue {
+	if i == nil {
+		return nil
+	}
+	return i.OptBlue
+}
+
+func (i *InterchangePlusUs52FeesAmex) GetDirect() *InterchangePlusAmexDirect {
+	if i == nil {
+		return nil
+	}
+	return i.Direct
+}
+
+func (i *InterchangePlusUs52FeesAmex) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	i.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", i)
+	}
+	switch unmarshaler.Type {
+	case "optBlue":
+		value := new(InterchangePlusAmexOptBlue)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.OptBlue = value
+	case "direct":
+		value := new(InterchangePlusAmexDirect)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		i.Direct = value
+	}
+	return nil
+}
+
+func (i InterchangePlusUs52FeesAmex) MarshalJSON() ([]byte, error) {
+	if err := i.validate(); err != nil {
+		return nil, err
+	}
+	if i.OptBlue != nil {
+		return internal.MarshalJSONWithExtraProperty(i.OptBlue, "type", "optBlue")
+	}
+	if i.Direct != nil {
+		return internal.MarshalJSONWithExtraProperty(i.Direct, "type", "direct")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", i)
+}
+
+type InterchangePlusUs52FeesAmexVisitor interface {
+	VisitOptBlue(*InterchangePlusAmexOptBlue) error
+	VisitDirect(*InterchangePlusAmexDirect) error
+}
+
+func (i *InterchangePlusUs52FeesAmex) Accept(visitor InterchangePlusUs52FeesAmexVisitor) error {
+	if i.OptBlue != nil {
+		return visitor.VisitOptBlue(i.OptBlue)
+	}
+	if i.Direct != nil {
+		return visitor.VisitDirect(i.Direct)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", i)
+}
+
+func (i *InterchangePlusUs52FeesAmex) validate() error {
+	if i == nil {
+		return fmt.Errorf("type %T is nil", i)
+	}
+	var fields []string
+	if i.OptBlue != nil {
+		fields = append(fields, "optBlue")
+	}
+	if i.Direct != nil {
+		fields = append(fields, "direct")
+	}
+	if len(fields) == 0 {
+		if i.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", i, i.Type)
+		}
+		return fmt.Errorf("type %T is empty", i)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", i, fields)
+	}
+	if i.Type != "" {
+		field := fields[0]
+		if i.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				i,
+				i.Type,
+				i,
+			)
+		}
+	}
+	return nil
+}
+
 // Object that contains the IP address of the device that sent the request.
 var (
 	ipAddressFieldType  = big.NewInt(1 << 0)
@@ -21589,6 +23177,9 @@ func (i *IpAddress) GetValue() string {
 }
 
 func (i *IpAddress) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21641,6 +23232,9 @@ func (i *IpAddress) MarshalJSON() ([]byte, error) {
 }
 
 func (i *IpAddress) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -21788,6 +23382,9 @@ func (i *ItemizedBreakdown) GetItems() []*LineItem {
 }
 
 func (i *ItemizedBreakdown) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -21896,6 +23493,9 @@ func (i *ItemizedBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (i *ItemizedBreakdown) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -22024,6 +23624,9 @@ func (i *ItemizedBreakdownRequest) GetItems() []*LineItemRequest {
 }
 
 func (i *ItemizedBreakdownRequest) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
 	return i.extraProperties
 }
 
@@ -22132,6 +23735,9 @@ func (i *ItemizedBreakdownRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (i *ItemizedBreakdownRequest) String() string {
+	if i == nil {
+		return "<nil>"
+	}
 	if len(i.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
 			return value
@@ -22211,6 +23817,9 @@ func (k *KeyedCardDetails) GetEbtDetails() *EbtDetailsWithVoucher {
 }
 
 func (k *KeyedCardDetails) GetExtraProperties() map[string]interface{} {
+	if k == nil {
+		return nil
+	}
 	return k.extraProperties
 }
 
@@ -22284,6 +23893,9 @@ func (k *KeyedCardDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (k *KeyedCardDetails) String() string {
+	if k == nil {
+		return "<nil>"
+	}
 	if len(k.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(k.rawJSON); err == nil {
 			return value
@@ -22629,6 +24241,9 @@ func (l *LegalAddress) GetPostalCode() string {
 }
 
 func (l *LegalAddress) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -22723,6 +24338,9 @@ func (l *LegalAddress) MarshalJSON() ([]byte, error) {
 }
 
 func (l *LegalAddress) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -22826,6 +24444,9 @@ func (l *LineItem) GetTaxes() []*RetrievedTax {
 }
 
 func (l *LineItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -22920,6 +24541,9 @@ func (l *LineItem) MarshalJSON() ([]byte, error) {
 }
 
 func (l *LineItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23014,6 +24638,9 @@ func (l *LineItemBase) GetDiscountRate() *float64 {
 }
 
 func (l *LineItemBase) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -23101,6 +24728,9 @@ func (l *LineItemBase) MarshalJSON() ([]byte, error) {
 }
 
 func (l *LineItemBase) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23204,6 +24834,9 @@ func (l *LineItemRequest) GetTaxes() []*Tax {
 }
 
 func (l *LineItemRequest) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -23298,6 +24931,9 @@ func (l *LineItemRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (l *LineItemRequest) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23353,6 +24989,9 @@ func (l *Link) GetHref() string {
 }
 
 func (l *Link) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -23412,6 +25051,9 @@ func (l *Link) MarshalJSON() ([]byte, error) {
 }
 
 func (l *Link) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23447,6 +25089,9 @@ func (l *Links) GetLinks() []*ProcessingTerminalSummary {
 }
 
 func (l *Links) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -23492,6 +25137,9 @@ func (l *Links) MarshalJSON() ([]byte, error) {
 }
 
 func (l *Links) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23568,6 +25216,9 @@ func (l *ListFundingAccounts) GetData() []*FundingAccount {
 }
 
 func (l *ListFundingAccounts) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -23641,6 +25292,9 @@ func (l *ListFundingAccounts) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListFundingAccounts) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -23663,6 +25317,9 @@ type ManualBatchClose struct {
 }
 
 func (m *ManualBatchClose) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -23701,6 +25358,9 @@ func (m *ManualBatchClose) MarshalJSON() ([]byte, error) {
 }
 
 func (m *ManualBatchClose) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -23776,6 +25436,9 @@ func (m *MerchantBalance) GetCurrency() *string {
 }
 
 func (m *MerchantBalance) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -23849,6 +25512,9 @@ func (m *MerchantBalance) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MerchantBalance) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -23942,6 +25608,9 @@ func (m *MerchantPlatform) GetLinks() []*Link {
 }
 
 func (m *MerchantPlatform) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -24041,6 +25710,9 @@ func (m *MerchantPlatform) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MerchantPlatform) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -24126,6 +25798,9 @@ func (m *MerchantPlatformProcessingAccountsItem) GetSignature() *Signature {
 }
 
 func (m *MerchantPlatformProcessingAccountsItem) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -24199,6 +25874,9 @@ func (m *MerchantPlatformProcessingAccountsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MerchantPlatformProcessingAccountsItem) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -24254,6 +25932,9 @@ func (m *MerchantPlatformProcessingAccountsItemLink) GetMethod() *string {
 }
 
 func (m *MerchantPlatformProcessingAccountsItemLink) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -24313,6 +25994,9 @@ func (m *MerchantPlatformProcessingAccountsItemLink) MarshalJSON() ([]byte, erro
 }
 
 func (m *MerchantPlatformProcessingAccountsItemLink) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -24436,6 +26120,9 @@ func (m *MerchantSummary) GetLink() *Link {
 }
 
 func (m *MerchantSummary) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
 	return m.extraProperties
 }
 
@@ -24502,6 +26189,9 @@ func (m *MerchantSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (m *MerchantSummary) String() string {
+	if m == nil {
+		return "<nil>"
+	}
 	if len(m.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
 			return value
@@ -24650,6 +26340,9 @@ func (o *OfflineProcessing) GetDateTime() *time.Time {
 }
 
 func (o *OfflineProcessing) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -24717,6 +26410,9 @@ func (o *OfflineProcessing) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OfflineProcessing) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -24817,6 +26513,9 @@ func (o *Order) GetCurrency() Currency {
 }
 
 func (o *Order) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -24898,6 +26597,9 @@ func (o *Order) MarshalJSON() ([]byte, error) {
 }
 
 func (o *Order) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -24942,6 +26644,9 @@ func (o *OrderAdjustment) GetBreakdown() *BreakdownAdjustment {
 }
 
 func (o *OrderAdjustment) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -24994,6 +26699,9 @@ func (o *OrderAdjustment) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderAdjustment) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25094,6 +26802,9 @@ func (o *OrderItem) GetSolutionSetup() *OrderItemSolutionSetup {
 }
 
 func (o *OrderItem) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -25167,6 +26878,9 @@ func (o *OrderItem) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItem) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25318,6 +27032,9 @@ func (o *OrderItemSolutionSetup) GetTokenization() *bool {
 }
 
 func (o *OrderItemSolutionSetup) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -25426,6 +27143,9 @@ func (o *OrderItemSolutionSetup) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItemSolutionSetup) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25471,6 +27191,9 @@ func (o *OrderItemSolutionSetupApplicationSettings) GetSecurity() *OrderItemSolu
 }
 
 func (o *OrderItemSolutionSetupApplicationSettings) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -25523,6 +27246,9 @@ func (o *OrderItemSolutionSetupApplicationSettings) MarshalJSON() ([]byte, error
 }
 
 func (o *OrderItemSolutionSetupApplicationSettings) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25578,6 +27304,9 @@ func (o *OrderItemSolutionSetupApplicationSettingsSecurity) GetReversalPassword(
 }
 
 func (o *OrderItemSolutionSetupApplicationSettingsSecurity) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -25637,6 +27366,9 @@ func (o *OrderItemSolutionSetupApplicationSettingsSecurity) MarshalJSON() ([]byt
 }
 
 func (o *OrderItemSolutionSetupApplicationSettingsSecurity) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25800,6 +27532,9 @@ func (o *OrderItemSolutionSetupDeviceSettings) GetCommunicationType() *OrderItem
 }
 
 func (o *OrderItemSolutionSetupDeviceSettings) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -25852,6 +27587,9 @@ func (o *OrderItemSolutionSetupDeviceSettings) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItemSolutionSetupDeviceSettings) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -25946,6 +27684,9 @@ func (o *OrderItemSolutionSetupGatewaySettings) GetTerminalTemplateId() *string 
 }
 
 func (o *OrderItemSolutionSetupGatewaySettings) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26012,6 +27753,9 @@ func (o *OrderItemSolutionSetupGatewaySettings) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItemSolutionSetupGatewaySettings) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26057,6 +27801,9 @@ func (o *OrderItemSolutionSetupReceiptNotifications) GetSmsReceipt() *bool {
 }
 
 func (o *OrderItemSolutionSetupReceiptNotifications) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26109,6 +27856,9 @@ func (o *OrderItemSolutionSetupReceiptNotifications) MarshalJSON() ([]byte, erro
 }
 
 func (o *OrderItemSolutionSetupReceiptNotifications) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26154,6 +27904,9 @@ func (o *OrderItemSolutionSetupTaxesItem) GetTaxLabel() string {
 }
 
 func (o *OrderItemSolutionSetupTaxesItem) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26206,6 +27959,9 @@ func (o *OrderItemSolutionSetupTaxesItem) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItemSolutionSetupTaxesItem) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26241,6 +27997,9 @@ func (o *OrderItemSolutionSetupTips) GetEnabled() *bool {
 }
 
 func (o *OrderItemSolutionSetupTips) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26286,6 +28045,9 @@ func (o *OrderItemSolutionSetupTips) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OrderItemSolutionSetupTips) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26427,6 +28189,9 @@ func (o *Owner) GetRelationship() *OwnerRelationship {
 }
 
 func (o *Owner) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26536,6 +28301,9 @@ func (o *Owner) MarshalJSON() ([]byte, error) {
 }
 
 func (o *Owner) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26601,6 +28369,9 @@ func (o *OwnerRelationship) GetIsAuthorizedSignatory() *bool {
 }
 
 func (o *OwnerRelationship) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
 	return o.extraProperties
 }
 
@@ -26667,6 +28438,9 @@ func (o *OwnerRelationship) MarshalJSON() ([]byte, error) {
 }
 
 func (o *OwnerRelationship) String() string {
+	if o == nil {
+		return "<nil>"
+	}
 	if len(o.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
 			return value
@@ -26741,6 +28515,9 @@ func (p *PadBankAccount) GetSecureToken() *SecureTokenSummary {
 }
 
 func (p *PadBankAccount) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -26814,6 +28591,9 @@ func (p *PadBankAccount) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PadBankAccount) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -26891,6 +28671,9 @@ func (p *PadPayload) GetInstitutionNumber() string {
 }
 
 func (p *PadPayload) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -26964,6 +28747,9 @@ func (p *PadPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PadPayload) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27053,6 +28839,9 @@ func (p *PadSource) GetInstitutionNumber() string {
 }
 
 func (p *PadSource) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27119,6 +28908,9 @@ func (p *PadSource) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PadSource) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27193,6 +28985,9 @@ func (p *PadSourceWithAccountType) GetAccountType() *PadSourceWithAccountTypeAcc
 }
 
 func (p *PadSourceWithAccountType) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27266,6 +29061,9 @@ func (p *PadSourceWithAccountType) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PadSourceWithAccountType) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27365,6 +29163,9 @@ func (p *PaginatedContacts) GetData() []*Contact {
 }
 
 func (p *PaginatedContacts) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27438,6 +29239,9 @@ func (p *PaginatedContacts) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedContacts) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27514,6 +29318,9 @@ func (p *PaginatedEventSubscriptions) GetData() []*EventSubscription {
 }
 
 func (p *PaginatedEventSubscriptions) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27587,6 +29394,9 @@ func (p *PaginatedEventSubscriptions) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedEventSubscriptions) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27663,6 +29473,9 @@ func (p *PaginatedFundRecipients) GetData() []*FundingRecipient {
 }
 
 func (p *PaginatedFundRecipients) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27736,6 +29549,9 @@ func (p *PaginatedFundRecipients) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedFundRecipients) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27803,6 +29619,9 @@ func (p *PaginatedList) GetLinks() []*Link {
 }
 
 func (p *PaginatedList) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -27869,6 +29688,9 @@ func (p *PaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedList) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -27945,6 +29767,9 @@ func (p *PaginatedMerchants) GetData() []*MerchantPlatform {
 }
 
 func (p *PaginatedMerchants) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28018,6 +29843,9 @@ func (p *PaginatedMerchants) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedMerchants) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28094,6 +29922,9 @@ func (p *PaginatedOwners) GetData() []*Owner {
 }
 
 func (p *PaginatedOwners) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28167,6 +29998,9 @@ func (p *PaginatedOwners) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedOwners) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28244,6 +30078,9 @@ func (p *PaginatedPricingIntent) GetData() []PricingIntent {
 }
 
 func (p *PaginatedPricingIntent) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28317,6 +30154,9 @@ func (p *PaginatedPricingIntent) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedPricingIntent) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28393,6 +30233,9 @@ func (p *PaginatedProcessingAccounts) GetData() []*ProcessingAccount {
 }
 
 func (p *PaginatedProcessingAccounts) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28466,6 +30309,9 @@ func (p *PaginatedProcessingAccounts) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedProcessingAccounts) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28542,6 +30388,9 @@ func (p *PaginatedProcessingTerminals) GetData() []*ProcessingTerminal {
 }
 
 func (p *PaginatedProcessingTerminals) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28615,6 +30464,9 @@ func (p *PaginatedProcessingTerminals) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaginatedProcessingTerminals) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28710,6 +30562,9 @@ func (p *PartiallyEncryptedKeyedDataFormat) GetIssueNumber() *string {
 }
 
 func (p *PartiallyEncryptedKeyedDataFormat) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28797,6 +30652,9 @@ func (p *PartiallyEncryptedKeyedDataFormat) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PartiallyEncryptedKeyedDataFormat) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28842,6 +30700,9 @@ func (p *PatchAdd) GetValue() interface{} {
 }
 
 func (p *PatchAdd) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28894,6 +30755,9 @@ func (p *PatchAdd) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchAdd) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -28941,6 +30805,9 @@ func (p *PatchCopy) GetPath() string {
 }
 
 func (p *PatchCopy) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -28993,6 +30860,9 @@ func (p *PatchCopy) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchCopy) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29254,6 +31124,9 @@ func (p *PatchMove) GetPath() string {
 }
 
 func (p *PatchMove) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29306,6 +31179,9 @@ func (p *PatchMove) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchMove) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29342,6 +31218,9 @@ func (p *PatchRemove) GetPath() string {
 }
 
 func (p *PatchRemove) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29387,6 +31266,9 @@ func (p *PatchRemove) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchRemove) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29432,6 +31314,9 @@ func (p *PatchReplace) GetValue() interface{} {
 }
 
 func (p *PatchReplace) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29484,6 +31369,9 @@ func (p *PatchReplace) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchReplace) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29532,6 +31420,9 @@ func (p *PatchTest) GetValue() interface{} {
 }
 
 func (p *PatchTest) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29584,6 +31475,9 @@ func (p *PatchTest) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PatchTest) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29704,6 +31598,9 @@ func (p *Payment) GetCustomFields() []*CustomField {
 }
 
 func (p *Payment) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29812,6 +31709,9 @@ func (p *Payment) MarshalJSON() ([]byte, error) {
 }
 
 func (p *Payment) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -29843,7 +31743,7 @@ type PaymentInstruction struct {
 	ErrorMessage *string `json:"errorMessage,omitempty" url:"errorMessage,omitempty"`
 	Link         *Link   `json:"link,omitempty" url:"link,omitempty"`
 	// Unique identifier that we assigned to the payment instruction.
-	PaymentInstructionId *string `json:"paymentInstructionId,omitempty" url:"paymentInstructionId,omitempty"`
+	PaymentInstructionId string `json:"paymentInstructionId" url:"paymentInstructionId"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -29873,14 +31773,17 @@ func (p *PaymentInstruction) GetLink() *Link {
 	return p.Link
 }
 
-func (p *PaymentInstruction) GetPaymentInstructionId() *string {
+func (p *PaymentInstruction) GetPaymentInstructionId() string {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.PaymentInstructionId
 }
 
 func (p *PaymentInstruction) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -29914,7 +31817,7 @@ func (p *PaymentInstruction) SetLink(link *Link) {
 
 // SetPaymentInstructionId sets the PaymentInstructionId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentInstruction) SetPaymentInstructionId(paymentInstructionId *string) {
+func (p *PaymentInstruction) SetPaymentInstructionId(paymentInstructionId string) {
 	p.PaymentInstructionId = paymentInstructionId
 	p.require(paymentInstructionFieldPaymentInstructionId)
 }
@@ -29947,6 +31850,9 @@ func (p *PaymentInstruction) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentInstruction) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30030,6 +31936,9 @@ func (p *PaymentInstructionOrder) GetBreakdown() *BreakdownForPaymentInstruction
 }
 
 func (p *PaymentInstructionOrder) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30118,6 +32027,9 @@ func (p *PaymentInstructionOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentInstructionOrder) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30163,6 +32075,9 @@ func (p *PaymentLinkEmailRecipient) GetEmail() string {
 }
 
 func (p *PaymentLinkEmailRecipient) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30215,6 +32130,9 @@ func (p *PaymentLinkEmailRecipient) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentLinkEmailRecipient) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30300,6 +32218,9 @@ func (p *PaymentLinkEmailShareEvent) GetRecipients() []*PaymentLinkEmailRecipien
 }
 
 func (p *PaymentLinkEmailShareEvent) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30388,6 +32309,9 @@ func (p *PaymentLinkEmailShareEvent) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentLinkEmailShareEvent) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30442,6 +32366,9 @@ func (p *PaymentMethodAch) GetValue() *PaymentMethodAchValue {
 }
 
 func (p *PaymentMethodAch) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30487,6 +32414,9 @@ func (p *PaymentMethodAch) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentMethodAch) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30532,6 +32462,9 @@ func (p *PaymentMethodAchValue) GetAccountNumber() string {
 }
 
 func (p *PaymentMethodAchValue) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30584,6 +32517,9 @@ func (p *PaymentMethodAchValue) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentMethodAchValue) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30705,14 +32641,14 @@ var (
 
 type PaymentOrder struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// Date and time that the processor processed the transaction. Our gateway returns this value in the ISO 8601 format.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// Description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Total amount of the transaction. The value is in the currency’s lowest denomination, for example, cents.
-	Amount               *int64                `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency             *Currency             `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount               int64                 `json:"amount" url:"amount"`
+	Currency             Currency              `json:"currency" url:"currency"`
 	DccOffer             *DccOffer             `json:"dccOffer,omitempty" url:"dccOffer,omitempty"`
 	StandingInstructions *StandingInstructions `json:"standingInstructions,omitempty" url:"standingInstructions,omitempty"`
 	Breakdown            *ItemizedBreakdown    `json:"breakdown,omitempty" url:"breakdown,omitempty"`
@@ -30724,9 +32660,9 @@ type PaymentOrder struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentOrder) GetOrderId() *string {
+func (p *PaymentOrder) GetOrderId() string {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.OrderId
 }
@@ -30745,16 +32681,16 @@ func (p *PaymentOrder) GetDescription() *string {
 	return p.Description
 }
 
-func (p *PaymentOrder) GetAmount() *int64 {
+func (p *PaymentOrder) GetAmount() int64 {
 	if p == nil {
-		return nil
+		return 0
 	}
 	return p.Amount
 }
 
-func (p *PaymentOrder) GetCurrency() *Currency {
+func (p *PaymentOrder) GetCurrency() Currency {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.Currency
 }
@@ -30781,6 +32717,9 @@ func (p *PaymentOrder) GetBreakdown() *ItemizedBreakdown {
 }
 
 func (p *PaymentOrder) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30793,7 +32732,7 @@ func (p *PaymentOrder) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrder) SetOrderId(orderId *string) {
+func (p *PaymentOrder) SetOrderId(orderId string) {
 	p.OrderId = orderId
 	p.require(paymentOrderFieldOrderId)
 }
@@ -30814,14 +32753,14 @@ func (p *PaymentOrder) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrder) SetAmount(amount *int64) {
+func (p *PaymentOrder) SetAmount(amount int64) {
 	p.Amount = amount
 	p.require(paymentOrderFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrder) SetCurrency(currency *Currency) {
+func (p *PaymentOrder) SetCurrency(currency Currency) {
 	p.Currency = currency
 	p.require(paymentOrderFieldCurrency)
 }
@@ -30883,6 +32822,9 @@ func (p *PaymentOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentOrder) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -30907,14 +32849,14 @@ var (
 
 type PaymentOrderBase struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// Date and time that the processor processed the transaction. Our gateway returns this value in the ISO 8601 format.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// Description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Total amount of the transaction. The value is in the currency’s lowest denomination, for example, cents.
-	Amount               *int64                `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency             *Currency             `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount               int64                 `json:"amount" url:"amount"`
+	Currency             Currency              `json:"currency" url:"currency"`
 	DccOffer             *DccOffer             `json:"dccOffer,omitempty" url:"dccOffer,omitempty"`
 	StandingInstructions *StandingInstructions `json:"standingInstructions,omitempty" url:"standingInstructions,omitempty"`
 
@@ -30925,9 +32867,9 @@ type PaymentOrderBase struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentOrderBase) GetOrderId() *string {
+func (p *PaymentOrderBase) GetOrderId() string {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.OrderId
 }
@@ -30946,16 +32888,16 @@ func (p *PaymentOrderBase) GetDescription() *string {
 	return p.Description
 }
 
-func (p *PaymentOrderBase) GetAmount() *int64 {
+func (p *PaymentOrderBase) GetAmount() int64 {
 	if p == nil {
-		return nil
+		return 0
 	}
 	return p.Amount
 }
 
-func (p *PaymentOrderBase) GetCurrency() *Currency {
+func (p *PaymentOrderBase) GetCurrency() Currency {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.Currency
 }
@@ -30975,6 +32917,9 @@ func (p *PaymentOrderBase) GetStandingInstructions() *StandingInstructions {
 }
 
 func (p *PaymentOrderBase) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -30987,7 +32932,7 @@ func (p *PaymentOrderBase) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderBase) SetOrderId(orderId *string) {
+func (p *PaymentOrderBase) SetOrderId(orderId string) {
 	p.OrderId = orderId
 	p.require(paymentOrderBaseFieldOrderId)
 }
@@ -31008,14 +32953,14 @@ func (p *PaymentOrderBase) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderBase) SetAmount(amount *int64) {
+func (p *PaymentOrderBase) SetAmount(amount int64) {
 	p.Amount = amount
 	p.require(paymentOrderBaseFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderBase) SetCurrency(currency *Currency) {
+func (p *PaymentOrderBase) SetCurrency(currency Currency) {
 	p.Currency = currency
 	p.require(paymentOrderBaseFieldCurrency)
 }
@@ -31070,6 +33015,9 @@ func (p *PaymentOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentOrderBase) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -31095,14 +33043,14 @@ var (
 
 type PaymentOrderRequest struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// Date and time that the processor processed the transaction. Our gateway returns this value in the ISO 8601 format.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// Description of the transaction.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	// Total amount of the transaction. The value is in the currency’s lowest denomination, for example, cents.
-	Amount               *int64                    `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency             *Currency                 `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount               int64                     `json:"amount" url:"amount"`
+	Currency             Currency                  `json:"currency" url:"currency"`
 	DccOffer             *DccOffer                 `json:"dccOffer,omitempty" url:"dccOffer,omitempty"`
 	StandingInstructions *StandingInstructions     `json:"standingInstructions,omitempty" url:"standingInstructions,omitempty"`
 	Breakdown            *ItemizedBreakdownRequest `json:"breakdown,omitempty" url:"breakdown,omitempty"`
@@ -31114,9 +33062,9 @@ type PaymentOrderRequest struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PaymentOrderRequest) GetOrderId() *string {
+func (p *PaymentOrderRequest) GetOrderId() string {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.OrderId
 }
@@ -31135,16 +33083,16 @@ func (p *PaymentOrderRequest) GetDescription() *string {
 	return p.Description
 }
 
-func (p *PaymentOrderRequest) GetAmount() *int64 {
+func (p *PaymentOrderRequest) GetAmount() int64 {
 	if p == nil {
-		return nil
+		return 0
 	}
 	return p.Amount
 }
 
-func (p *PaymentOrderRequest) GetCurrency() *Currency {
+func (p *PaymentOrderRequest) GetCurrency() Currency {
 	if p == nil {
-		return nil
+		return ""
 	}
 	return p.Currency
 }
@@ -31171,6 +33119,9 @@ func (p *PaymentOrderRequest) GetBreakdown() *ItemizedBreakdownRequest {
 }
 
 func (p *PaymentOrderRequest) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -31183,7 +33134,7 @@ func (p *PaymentOrderRequest) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderRequest) SetOrderId(orderId *string) {
+func (p *PaymentOrderRequest) SetOrderId(orderId string) {
 	p.OrderId = orderId
 	p.require(paymentOrderRequestFieldOrderId)
 }
@@ -31204,14 +33155,14 @@ func (p *PaymentOrderRequest) SetDescription(description *string) {
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderRequest) SetAmount(amount *int64) {
+func (p *PaymentOrderRequest) SetAmount(amount int64) {
 	p.Amount = amount
 	p.require(paymentOrderRequestFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PaymentOrderRequest) SetCurrency(currency *Currency) {
+func (p *PaymentOrderRequest) SetCurrency(currency Currency) {
 	p.Currency = currency
 	p.require(paymentOrderRequestFieldCurrency)
 }
@@ -31273,6 +33224,9 @@ func (p *PaymentOrderRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentOrderRequest) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -31304,7 +33258,7 @@ type PaymentPaginatedListForRead struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of transactions.
-	Data []*RetrievedPayment `json:"data,omitempty" url:"data,omitempty"`
+	Data []*RetrievedPayment `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -31349,6 +33303,9 @@ func (p *PaymentPaginatedListForRead) GetData() []*RetrievedPayment {
 }
 
 func (p *PaymentPaginatedListForRead) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -31422,6 +33379,9 @@ func (p *PaymentPaginatedListForRead) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPaginatedListForRead) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -31581,6 +33541,9 @@ func (p *PaymentPlan) GetRecurringOrder() *PaymentPlanRecurringOrder {
 }
 
 func (p *PaymentPlan) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -31710,6 +33673,9 @@ func (p *PaymentPlan) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlan) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -31851,6 +33817,9 @@ func (p *PaymentPlanBase) GetCustomFieldNames() []string {
 }
 
 func (p *PaymentPlanBase) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -31966,6 +33935,9 @@ func (p *PaymentPlanBase) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanBase) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32117,6 +34089,9 @@ func (p *PaymentPlanOrderBreakdown) GetTaxes() []*RetrievedTax {
 }
 
 func (p *PaymentPlanOrderBreakdown) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32169,6 +34144,9 @@ func (p *PaymentPlanOrderBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanOrderBreakdown) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32204,6 +34182,9 @@ func (p *PaymentPlanOrderBreakdownBase) GetSubtotal() int64 {
 }
 
 func (p *PaymentPlanOrderBreakdownBase) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32249,6 +34230,9 @@ func (p *PaymentPlanOrderBreakdownBase) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanOrderBreakdownBase) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32280,7 +34264,7 @@ type PaymentPlanPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of paymentPlan objects.
-	Data []*PaymentPlan `json:"data,omitempty" url:"data,omitempty"`
+	Data []*PaymentPlan `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -32325,6 +34309,9 @@ func (p *PaymentPlanPaginatedList) GetData() []*PaymentPlan {
 }
 
 func (p *PaymentPlanPaginatedList) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32398,6 +34385,9 @@ func (p *PaymentPlanPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanPaginatedList) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32451,6 +34441,9 @@ func (p *PaymentPlanRecurringOrder) GetBreakdown() *PaymentPlanOrderBreakdown {
 }
 
 func (p *PaymentPlanRecurringOrder) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32510,6 +34503,9 @@ func (p *PaymentPlanRecurringOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanRecurringOrder) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32556,6 +34552,9 @@ func (p *PaymentPlanRecurringOrderBase) GetDescription() *string {
 }
 
 func (p *PaymentPlanRecurringOrderBase) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32608,6 +34607,9 @@ func (p *PaymentPlanRecurringOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanRecurringOrderBase) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32661,6 +34663,9 @@ func (p *PaymentPlanSetupOrder) GetBreakdown() *PaymentPlanOrderBreakdown {
 }
 
 func (p *PaymentPlanSetupOrder) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32720,6 +34725,9 @@ func (p *PaymentPlanSetupOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanSetupOrder) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32765,6 +34773,9 @@ func (p *PaymentPlanSetupOrderBase) GetDescription() *string {
 }
 
 func (p *PaymentPlanSetupOrderBase) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32817,6 +34828,9 @@ func (p *PaymentPlanSetupOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanSetupOrderBase) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -32870,6 +34884,9 @@ func (p *PaymentPlanSummary) GetLink() *Link {
 }
 
 func (p *PaymentPlanSummary) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -32929,6 +34946,9 @@ func (p *PaymentPlanSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentPlanSummary) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33038,6 +35058,9 @@ func (p *PaymentSummary) GetLink() *Link {
 }
 
 func (p *PaymentSummary) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33140,6 +35163,9 @@ func (p *PaymentSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PaymentSummary) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33276,6 +35302,9 @@ func (p *PayrocGateway) GetTerminalTemplateId() string {
 }
 
 func (p *PayrocGateway) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33328,6 +35357,9 @@ func (p *PayrocGateway) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PayrocGateway) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33406,6 +35438,9 @@ func (p *PinDebit) GetMonthlyAccess() Amount {
 }
 
 func (p *PinDebit) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33465,6 +35500,9 @@ func (p *PinDebit) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PinDebit) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33540,6 +35578,9 @@ func (p *PlainTextKeyedDataFormat) GetIssueNumber() *string {
 }
 
 func (p *PlainTextKeyedDataFormat) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33613,6 +35654,9 @@ func (p *PlainTextKeyedDataFormat) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PlainTextKeyedDataFormat) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33677,6 +35721,9 @@ func (p *PlainTextSwipedDataFormat) GetFallbackReason() *PlainTextSwipedDataForm
 }
 
 func (p *PlainTextSwipedDataFormat) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33743,6 +35790,9 @@ func (p *PlainTextSwipedDataFormat) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PlainTextSwipedDataFormat) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33778,6 +35828,176 @@ func NewPlainTextSwipedDataFormatFallbackReasonFromString(s string) (PlainTextSw
 
 func (p PlainTextSwipedDataFormatFallbackReason) Ptr() *PlainTextSwipedDataFormatFallbackReason {
 	return &p
+}
+
+var (
+	platinumSecurityAnnualFieldAmount = big.NewInt(1 << 0)
+)
+
+type PlatinumSecurityAnnual struct {
+	// Fee for the Platinum Security, this is returned in the lowest unit of currency. For example, cents.
+	Amount *int `json:"amount,omitempty" url:"amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatinumSecurityAnnual) GetAmount() *int {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PlatinumSecurityAnnual) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatinumSecurityAnnual) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatinumSecurityAnnual) SetAmount(amount *int) {
+	p.Amount = amount
+	p.require(platinumSecurityAnnualFieldAmount)
+}
+
+func (p *PlatinumSecurityAnnual) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatinumSecurityAnnual
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatinumSecurityAnnual(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatinumSecurityAnnual) MarshalJSON() ([]byte, error) {
+	type embed PlatinumSecurityAnnual
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatinumSecurityAnnual) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	platinumSecurityMonthlyFieldAmount = big.NewInt(1 << 0)
+)
+
+type PlatinumSecurityMonthly struct {
+	// Fee for Platinum Security. The value is in the currency's lowest denomination, for example, cents.
+	Amount *int `json:"amount,omitempty" url:"amount,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlatinumSecurityMonthly) GetAmount() *int {
+	if p == nil {
+		return nil
+	}
+	return p.Amount
+}
+
+func (p *PlatinumSecurityMonthly) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlatinumSecurityMonthly) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetAmount sets the Amount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlatinumSecurityMonthly) SetAmount(amount *int) {
+	p.Amount = amount
+	p.require(platinumSecurityMonthlyFieldAmount)
+}
+
+func (p *PlatinumSecurityMonthly) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlatinumSecurityMonthly
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlatinumSecurityMonthly(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlatinumSecurityMonthly) MarshalJSON() ([]byte, error) {
+	type embed PlatinumSecurityMonthly
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlatinumSecurityMonthly) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
 }
 
 // Polymorphic object that contains pricing information for the processing account.
@@ -33902,7 +36122,25 @@ func (p *Pricing) validate() error {
 	return nil
 }
 
+var (
+	pricingAgreementFieldCountry   = big.NewInt(1 << 0)
+	pricingAgreementFieldVersion   = big.NewInt(1 << 1)
+	pricingAgreementFieldBase      = big.NewInt(1 << 2)
+	pricingAgreementFieldProcessor = big.NewInt(1 << 3)
+	pricingAgreementFieldGateway   = big.NewInt(1 << 4)
+	pricingAgreementFieldServices  = big.NewInt(1 << 5)
+)
+
 type PricingAgreement struct {
+	// Two-digit code for the country that the pricing intent applies to. The format follows the [ISO-3166-1](https://www.iso.org/iso-3166-country-codes.html) standard.
+	Country *PricingAgreementCountry `json:"country,omitempty" url:"country,omitempty"`
+	// Version of the MPA.
+	Version *PricingAgreementVersion `json:"version,omitempty" url:"version,omitempty"`
+	Base    *BaseUs                  `json:"base,omitempty" url:"base,omitempty"`
+	// Object that contains information about U.S. processor fees.
+	Processor *PricingAgreementProcessor `json:"processor,omitempty" url:"processor,omitempty"`
+	Gateway   *GatewayUs52               `json:"gateway,omitempty" url:"gateway,omitempty"`
+	Services  *ServicesUs50              `json:"services,omitempty" url:"services,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -33911,7 +36149,52 @@ type PricingAgreement struct {
 	rawJSON         json.RawMessage
 }
 
+func (p *PricingAgreement) GetCountry() *PricingAgreementCountry {
+	if p == nil {
+		return nil
+	}
+	return p.Country
+}
+
+func (p *PricingAgreement) GetVersion() *PricingAgreementVersion {
+	if p == nil {
+		return nil
+	}
+	return p.Version
+}
+
+func (p *PricingAgreement) GetBase() *BaseUs {
+	if p == nil {
+		return nil
+	}
+	return p.Base
+}
+
+func (p *PricingAgreement) GetProcessor() *PricingAgreementProcessor {
+	if p == nil {
+		return nil
+	}
+	return p.Processor
+}
+
+func (p *PricingAgreement) GetGateway() *GatewayUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.Gateway
+}
+
+func (p *PricingAgreement) GetServices() *ServicesUs50 {
+	if p == nil {
+		return nil
+	}
+	return p.Services
+}
+
 func (p *PricingAgreement) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -33920,6 +36203,48 @@ func (p *PricingAgreement) require(field *big.Int) {
 		p.explicitFields = big.NewInt(0)
 	}
 	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetCountry(country *PricingAgreementCountry) {
+	p.Country = country
+	p.require(pricingAgreementFieldCountry)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetVersion(version *PricingAgreementVersion) {
+	p.Version = version
+	p.require(pricingAgreementFieldVersion)
+}
+
+// SetBase sets the Base field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetBase(base *BaseUs) {
+	p.Base = base
+	p.require(pricingAgreementFieldBase)
+}
+
+// SetProcessor sets the Processor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetProcessor(processor *PricingAgreementProcessor) {
+	p.Processor = processor
+	p.require(pricingAgreementFieldProcessor)
+}
+
+// SetGateway sets the Gateway field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetGateway(gateway *GatewayUs52) {
+	p.Gateway = gateway
+	p.require(pricingAgreementFieldGateway)
+}
+
+// SetServices sets the Services field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreement) SetServices(services *ServicesUs50) {
+	p.Services = services
+	p.require(pricingAgreementFieldServices)
 }
 
 func (p *PricingAgreement) UnmarshalJSON(data []byte) error {
@@ -33950,6 +36275,9 @@ func (p *PricingAgreement) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreement) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -33959,6 +36287,390 @@ func (p *PricingAgreement) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+// Two-digit code for the country that the pricing intent applies to. The format follows the [ISO-3166-1](https://www.iso.org/iso-3166-country-codes.html) standard.
+type PricingAgreementCountry string
+
+const (
+	PricingAgreementCountryUs PricingAgreementCountry = "US"
+)
+
+func NewPricingAgreementCountryFromString(s string) (PricingAgreementCountry, error) {
+	switch s {
+	case "US":
+		return PricingAgreementCountryUs, nil
+	}
+	var t PricingAgreementCountry
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PricingAgreementCountry) Ptr() *PricingAgreementCountry {
+	return &p
+}
+
+// Object that contains information about U.S. processor fees.
+var (
+	pricingAgreementProcessorFieldCard = big.NewInt(1 << 0)
+	pricingAgreementProcessorFieldAch  = big.NewInt(1 << 1)
+)
+
+type PricingAgreementProcessor struct {
+	// Object that contains information about card fees.
+	Card *PricingAgreementProcessorCard `json:"card,omitempty" url:"card,omitempty"`
+	Ach  *Ach                           `json:"ach,omitempty" url:"ach,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PricingAgreementProcessor) GetCard() *PricingAgreementProcessorCard {
+	if p == nil {
+		return nil
+	}
+	return p.Card
+}
+
+func (p *PricingAgreementProcessor) GetAch() *Ach {
+	if p == nil {
+		return nil
+	}
+	return p.Ach
+}
+
+func (p *PricingAgreementProcessor) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PricingAgreementProcessor) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetCard sets the Card field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementProcessor) SetCard(card *PricingAgreementProcessorCard) {
+	p.Card = card
+	p.require(pricingAgreementProcessorFieldCard)
+}
+
+// SetAch sets the Ach field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementProcessor) SetAch(ach *Ach) {
+	p.Ach = ach
+	p.require(pricingAgreementProcessorFieldAch)
+}
+
+func (p *PricingAgreementProcessor) UnmarshalJSON(data []byte) error {
+	type unmarshaler PricingAgreementProcessor
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PricingAgreementProcessor(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PricingAgreementProcessor) MarshalJSON() ([]byte, error) {
+	type embed PricingAgreementProcessor
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PricingAgreementProcessor) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Object that contains information about card fees.
+type PricingAgreementProcessorCard struct {
+	PlanType            string
+	InterchangePlus     *InterchangePlusUs52
+	InterchangePlusPlus *InterchangePlusPlusUs52
+	Tiered3             *Tiered3
+	Tiered4             *Tiered4
+	Tiered6             *Tiered6
+	FlatRate            *FlatRate
+	ConsumerChoice      *ConsumerChoice
+	RewardPayChoice     *RewardPayChoice
+}
+
+func (p *PricingAgreementProcessorCard) GetPlanType() string {
+	if p == nil {
+		return ""
+	}
+	return p.PlanType
+}
+
+func (p *PricingAgreementProcessorCard) GetInterchangePlus() *InterchangePlusUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.InterchangePlus
+}
+
+func (p *PricingAgreementProcessorCard) GetInterchangePlusPlus() *InterchangePlusPlusUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.InterchangePlusPlus
+}
+
+func (p *PricingAgreementProcessorCard) GetTiered3() *Tiered3 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered3
+}
+
+func (p *PricingAgreementProcessorCard) GetTiered4() *Tiered4 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered4
+}
+
+func (p *PricingAgreementProcessorCard) GetTiered6() *Tiered6 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered6
+}
+
+func (p *PricingAgreementProcessorCard) GetFlatRate() *FlatRate {
+	if p == nil {
+		return nil
+	}
+	return p.FlatRate
+}
+
+func (p *PricingAgreementProcessorCard) GetConsumerChoice() *ConsumerChoice {
+	if p == nil {
+		return nil
+	}
+	return p.ConsumerChoice
+}
+
+func (p *PricingAgreementProcessorCard) GetRewardPayChoice() *RewardPayChoice {
+	if p == nil {
+		return nil
+	}
+	return p.RewardPayChoice
+}
+
+func (p *PricingAgreementProcessorCard) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		PlanType string `json:"planType"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	p.PlanType = unmarshaler.PlanType
+	if unmarshaler.PlanType == "" {
+		return fmt.Errorf("%T did not include discriminant planType", p)
+	}
+	switch unmarshaler.PlanType {
+	case "interchangePlus":
+		value := new(InterchangePlusUs52)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.InterchangePlus = value
+	case "interchangePlusPlus":
+		value := new(InterchangePlusPlusUs52)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.InterchangePlusPlus = value
+	case "tiered3":
+		value := new(Tiered3)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered3 = value
+	case "tiered4":
+		value := new(Tiered4)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered4 = value
+	case "tiered6":
+		value := new(Tiered6)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered6 = value
+	case "flatRate":
+		value := new(FlatRate)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.FlatRate = value
+	case "consumerChoice":
+		value := new(ConsumerChoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.ConsumerChoice = value
+	case "rewardPayChoice":
+		value := new(RewardPayChoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.RewardPayChoice = value
+	}
+	return nil
+}
+
+func (p PricingAgreementProcessorCard) MarshalJSON() ([]byte, error) {
+	if err := p.validate(); err != nil {
+		return nil, err
+	}
+	if p.InterchangePlus != nil {
+		return internal.MarshalJSONWithExtraProperty(p.InterchangePlus, "planType", "interchangePlus")
+	}
+	if p.InterchangePlusPlus != nil {
+		return internal.MarshalJSONWithExtraProperty(p.InterchangePlusPlus, "planType", "interchangePlusPlus")
+	}
+	if p.Tiered3 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered3, "planType", "tiered3")
+	}
+	if p.Tiered4 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered4, "planType", "tiered4")
+	}
+	if p.Tiered6 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered6, "planType", "tiered6")
+	}
+	if p.FlatRate != nil {
+		return internal.MarshalJSONWithExtraProperty(p.FlatRate, "planType", "flatRate")
+	}
+	if p.ConsumerChoice != nil {
+		return internal.MarshalJSONWithExtraProperty(p.ConsumerChoice, "planType", "consumerChoice")
+	}
+	if p.RewardPayChoice != nil {
+		return internal.MarshalJSONWithExtraProperty(p.RewardPayChoice, "planType", "rewardPayChoice")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+type PricingAgreementProcessorCardVisitor interface {
+	VisitInterchangePlus(*InterchangePlusUs52) error
+	VisitInterchangePlusPlus(*InterchangePlusPlusUs52) error
+	VisitTiered3(*Tiered3) error
+	VisitTiered4(*Tiered4) error
+	VisitTiered6(*Tiered6) error
+	VisitFlatRate(*FlatRate) error
+	VisitConsumerChoice(*ConsumerChoice) error
+	VisitRewardPayChoice(*RewardPayChoice) error
+}
+
+func (p *PricingAgreementProcessorCard) Accept(visitor PricingAgreementProcessorCardVisitor) error {
+	if p.InterchangePlus != nil {
+		return visitor.VisitInterchangePlus(p.InterchangePlus)
+	}
+	if p.InterchangePlusPlus != nil {
+		return visitor.VisitInterchangePlusPlus(p.InterchangePlusPlus)
+	}
+	if p.Tiered3 != nil {
+		return visitor.VisitTiered3(p.Tiered3)
+	}
+	if p.Tiered4 != nil {
+		return visitor.VisitTiered4(p.Tiered4)
+	}
+	if p.Tiered6 != nil {
+		return visitor.VisitTiered6(p.Tiered6)
+	}
+	if p.FlatRate != nil {
+		return visitor.VisitFlatRate(p.FlatRate)
+	}
+	if p.ConsumerChoice != nil {
+		return visitor.VisitConsumerChoice(p.ConsumerChoice)
+	}
+	if p.RewardPayChoice != nil {
+		return visitor.VisitRewardPayChoice(p.RewardPayChoice)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+func (p *PricingAgreementProcessorCard) validate() error {
+	if p == nil {
+		return fmt.Errorf("type %T is nil", p)
+	}
+	var fields []string
+	if p.InterchangePlus != nil {
+		fields = append(fields, "interchangePlus")
+	}
+	if p.InterchangePlusPlus != nil {
+		fields = append(fields, "interchangePlusPlus")
+	}
+	if p.Tiered3 != nil {
+		fields = append(fields, "tiered3")
+	}
+	if p.Tiered4 != nil {
+		fields = append(fields, "tiered4")
+	}
+	if p.Tiered6 != nil {
+		fields = append(fields, "tiered6")
+	}
+	if p.FlatRate != nil {
+		fields = append(fields, "flatRate")
+	}
+	if p.ConsumerChoice != nil {
+		fields = append(fields, "consumerChoice")
+	}
+	if p.RewardPayChoice != nil {
+		fields = append(fields, "rewardPayChoice")
+	}
+	if len(fields) == 0 {
+		if p.PlanType != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", p, p.PlanType)
+		}
+		return fmt.Errorf("type %T is empty", p)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", p, fields)
+	}
+	if p.PlanType != "" {
+		field := fields[0]
+		if p.PlanType != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				p,
+				p.PlanType,
+				p,
+			)
+		}
+	}
+	return nil
 }
 
 // Object that contains information about the pricing agreement reminder.
@@ -33985,6 +36697,9 @@ func (p *PricingAgreementReminder) GetReminderId() *string {
 }
 
 func (p *PricingAgreementReminder) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -34030,6 +36745,9 @@ func (p *PricingAgreementReminder) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreementReminder) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -34103,6 +36821,9 @@ func (p *PricingAgreementUs40) GetGateway() *GatewayUs {
 }
 
 func (p *PricingAgreementUs40) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -34176,6 +36897,9 @@ func (p *PricingAgreementUs40) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreementUs40) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -34251,6 +36975,9 @@ func (p *PricingAgreementUs40Processor) GetAch() *Ach {
 }
 
 func (p *PricingAgreementUs40Processor) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -34303,6 +37030,9 @@ func (p *PricingAgreementUs40Processor) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreementUs40Processor) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -34702,6 +37432,9 @@ func (p *PricingAgreementUs50) GetServices() *ServicesUs50 {
 }
 
 func (p *PricingAgreementUs50) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -34782,6 +37515,9 @@ func (p *PricingAgreementUs50) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreementUs50) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -34856,6 +37592,9 @@ func (p *PricingAgreementUs50Processor) GetAch() *Ach {
 }
 
 func (p *PricingAgreementUs50Processor) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -34908,6 +37647,9 @@ func (p *PricingAgreementUs50Processor) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingAgreementUs50Processor) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -35211,26 +37953,618 @@ func (p PricingAgreementUs50Version) Ptr() *PricingAgreementUs50Version {
 	return &p
 }
 
-// Polymorphic object that contains pricing intent information.
-type PricingIntent = *PricingIntent50
-
-// Object that contains information about a pricing intent for Merchant Processing Agreement (MPA) 5.0.
+// Object that contains information about U.S. pricing intents for Merchant Processing Agreement (MPA) 5.2.
 var (
-	pricingIntent50FieldId              = big.NewInt(1 << 0)
-	pricingIntent50FieldCreatedDate     = big.NewInt(1 << 1)
-	pricingIntent50FieldLastUpdatedDate = big.NewInt(1 << 2)
-	pricingIntent50FieldStatus          = big.NewInt(1 << 3)
-	pricingIntent50FieldKey             = big.NewInt(1 << 4)
-	pricingIntent50FieldMetadata        = big.NewInt(1 << 5)
-	pricingIntent50FieldCountry         = big.NewInt(1 << 6)
-	pricingIntent50FieldVersion         = big.NewInt(1 << 7)
-	pricingIntent50FieldBase            = big.NewInt(1 << 8)
-	pricingIntent50FieldProcessor       = big.NewInt(1 << 9)
-	pricingIntent50FieldGateway         = big.NewInt(1 << 10)
-	pricingIntent50FieldServices        = big.NewInt(1 << 11)
+	pricingAgreementUs52FieldCountry   = big.NewInt(1 << 0)
+	pricingAgreementUs52FieldVersion   = big.NewInt(1 << 1)
+	pricingAgreementUs52FieldBase      = big.NewInt(1 << 2)
+	pricingAgreementUs52FieldProcessor = big.NewInt(1 << 3)
+	pricingAgreementUs52FieldGateway   = big.NewInt(1 << 4)
+	pricingAgreementUs52FieldServices  = big.NewInt(1 << 5)
 )
 
-type PricingIntent50 struct {
+type PricingAgreementUs52 struct {
+	// Two-digit code for the country that the pricing intent applies to. The format follows the [ISO-3166-1](https://www.iso.org/iso-3166-country-codes.html) standard.
+	Country PricingAgreementUs52Country `json:"country" url:"country"`
+	// Version of the MPA.
+	Version PricingAgreementUs52Version `json:"version" url:"version"`
+	Base    *BaseUs                     `json:"base" url:"base"`
+	// Object that contains information about U.S. processor fees.
+	Processor *PricingAgreementUs52Processor `json:"processor,omitempty" url:"processor,omitempty"`
+	Gateway   *GatewayUs52                   `json:"gateway,omitempty" url:"gateway,omitempty"`
+	Services  *ServicesUs50                  `json:"services,omitempty" url:"services,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PricingAgreementUs52) GetCountry() PricingAgreementUs52Country {
+	if p == nil {
+		return ""
+	}
+	return p.Country
+}
+
+func (p *PricingAgreementUs52) GetVersion() PricingAgreementUs52Version {
+	if p == nil {
+		return ""
+	}
+	return p.Version
+}
+
+func (p *PricingAgreementUs52) GetBase() *BaseUs {
+	if p == nil {
+		return nil
+	}
+	return p.Base
+}
+
+func (p *PricingAgreementUs52) GetProcessor() *PricingAgreementUs52Processor {
+	if p == nil {
+		return nil
+	}
+	return p.Processor
+}
+
+func (p *PricingAgreementUs52) GetGateway() *GatewayUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.Gateway
+}
+
+func (p *PricingAgreementUs52) GetServices() *ServicesUs50 {
+	if p == nil {
+		return nil
+	}
+	return p.Services
+}
+
+func (p *PricingAgreementUs52) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PricingAgreementUs52) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetCountry sets the Country field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetCountry(country PricingAgreementUs52Country) {
+	p.Country = country
+	p.require(pricingAgreementUs52FieldCountry)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetVersion(version PricingAgreementUs52Version) {
+	p.Version = version
+	p.require(pricingAgreementUs52FieldVersion)
+}
+
+// SetBase sets the Base field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetBase(base *BaseUs) {
+	p.Base = base
+	p.require(pricingAgreementUs52FieldBase)
+}
+
+// SetProcessor sets the Processor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetProcessor(processor *PricingAgreementUs52Processor) {
+	p.Processor = processor
+	p.require(pricingAgreementUs52FieldProcessor)
+}
+
+// SetGateway sets the Gateway field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetGateway(gateway *GatewayUs52) {
+	p.Gateway = gateway
+	p.require(pricingAgreementUs52FieldGateway)
+}
+
+// SetServices sets the Services field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52) SetServices(services *ServicesUs50) {
+	p.Services = services
+	p.require(pricingAgreementUs52FieldServices)
+}
+
+func (p *PricingAgreementUs52) UnmarshalJSON(data []byte) error {
+	type unmarshaler PricingAgreementUs52
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PricingAgreementUs52(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PricingAgreementUs52) MarshalJSON() ([]byte, error) {
+	type embed PricingAgreementUs52
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PricingAgreementUs52) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Two-digit code for the country that the pricing intent applies to. The format follows the [ISO-3166-1](https://www.iso.org/iso-3166-country-codes.html) standard.
+type PricingAgreementUs52Country string
+
+const (
+	PricingAgreementUs52CountryUs PricingAgreementUs52Country = "US"
+)
+
+func NewPricingAgreementUs52CountryFromString(s string) (PricingAgreementUs52Country, error) {
+	switch s {
+	case "US":
+		return PricingAgreementUs52CountryUs, nil
+	}
+	var t PricingAgreementUs52Country
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PricingAgreementUs52Country) Ptr() *PricingAgreementUs52Country {
+	return &p
+}
+
+// Object that contains information about U.S. processor fees.
+var (
+	pricingAgreementUs52ProcessorFieldCard = big.NewInt(1 << 0)
+	pricingAgreementUs52ProcessorFieldAch  = big.NewInt(1 << 1)
+)
+
+type PricingAgreementUs52Processor struct {
+	// Object that contains information about card fees.
+	Card *PricingAgreementUs52ProcessorCard `json:"card,omitempty" url:"card,omitempty"`
+	Ach  *Ach                               `json:"ach,omitempty" url:"ach,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PricingAgreementUs52Processor) GetCard() *PricingAgreementUs52ProcessorCard {
+	if p == nil {
+		return nil
+	}
+	return p.Card
+}
+
+func (p *PricingAgreementUs52Processor) GetAch() *Ach {
+	if p == nil {
+		return nil
+	}
+	return p.Ach
+}
+
+func (p *PricingAgreementUs52Processor) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PricingAgreementUs52Processor) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetCard sets the Card field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52Processor) SetCard(card *PricingAgreementUs52ProcessorCard) {
+	p.Card = card
+	p.require(pricingAgreementUs52ProcessorFieldCard)
+}
+
+// SetAch sets the Ach field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PricingAgreementUs52Processor) SetAch(ach *Ach) {
+	p.Ach = ach
+	p.require(pricingAgreementUs52ProcessorFieldAch)
+}
+
+func (p *PricingAgreementUs52Processor) UnmarshalJSON(data []byte) error {
+	type unmarshaler PricingAgreementUs52Processor
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PricingAgreementUs52Processor(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PricingAgreementUs52Processor) MarshalJSON() ([]byte, error) {
+	type embed PricingAgreementUs52Processor
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PricingAgreementUs52Processor) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+// Object that contains information about card fees.
+type PricingAgreementUs52ProcessorCard struct {
+	PlanType            string
+	InterchangePlus     *InterchangePlusUs52
+	InterchangePlusPlus *InterchangePlusPlusUs52
+	Tiered3             *Tiered3
+	Tiered4             *Tiered4
+	Tiered6             *Tiered6
+	FlatRate            *FlatRate
+	ConsumerChoice      *ConsumerChoice
+	RewardPayChoice     *RewardPayChoice
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetPlanType() string {
+	if p == nil {
+		return ""
+	}
+	return p.PlanType
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetInterchangePlus() *InterchangePlusUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.InterchangePlus
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetInterchangePlusPlus() *InterchangePlusPlusUs52 {
+	if p == nil {
+		return nil
+	}
+	return p.InterchangePlusPlus
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetTiered3() *Tiered3 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered3
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetTiered4() *Tiered4 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered4
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetTiered6() *Tiered6 {
+	if p == nil {
+		return nil
+	}
+	return p.Tiered6
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetFlatRate() *FlatRate {
+	if p == nil {
+		return nil
+	}
+	return p.FlatRate
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetConsumerChoice() *ConsumerChoice {
+	if p == nil {
+		return nil
+	}
+	return p.ConsumerChoice
+}
+
+func (p *PricingAgreementUs52ProcessorCard) GetRewardPayChoice() *RewardPayChoice {
+	if p == nil {
+		return nil
+	}
+	return p.RewardPayChoice
+}
+
+func (p *PricingAgreementUs52ProcessorCard) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		PlanType string `json:"planType"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	p.PlanType = unmarshaler.PlanType
+	if unmarshaler.PlanType == "" {
+		return fmt.Errorf("%T did not include discriminant planType", p)
+	}
+	switch unmarshaler.PlanType {
+	case "interchangePlus":
+		value := new(InterchangePlusUs52)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.InterchangePlus = value
+	case "interchangePlusPlus":
+		value := new(InterchangePlusPlusUs52)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.InterchangePlusPlus = value
+	case "tiered3":
+		value := new(Tiered3)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered3 = value
+	case "tiered4":
+		value := new(Tiered4)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered4 = value
+	case "tiered6":
+		value := new(Tiered6)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.Tiered6 = value
+	case "flatRate":
+		value := new(FlatRate)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.FlatRate = value
+	case "consumerChoice":
+		value := new(ConsumerChoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.ConsumerChoice = value
+	case "rewardPayChoice":
+		value := new(RewardPayChoice)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		p.RewardPayChoice = value
+	}
+	return nil
+}
+
+func (p PricingAgreementUs52ProcessorCard) MarshalJSON() ([]byte, error) {
+	if err := p.validate(); err != nil {
+		return nil, err
+	}
+	if p.InterchangePlus != nil {
+		return internal.MarshalJSONWithExtraProperty(p.InterchangePlus, "planType", "interchangePlus")
+	}
+	if p.InterchangePlusPlus != nil {
+		return internal.MarshalJSONWithExtraProperty(p.InterchangePlusPlus, "planType", "interchangePlusPlus")
+	}
+	if p.Tiered3 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered3, "planType", "tiered3")
+	}
+	if p.Tiered4 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered4, "planType", "tiered4")
+	}
+	if p.Tiered6 != nil {
+		return internal.MarshalJSONWithExtraProperty(p.Tiered6, "planType", "tiered6")
+	}
+	if p.FlatRate != nil {
+		return internal.MarshalJSONWithExtraProperty(p.FlatRate, "planType", "flatRate")
+	}
+	if p.ConsumerChoice != nil {
+		return internal.MarshalJSONWithExtraProperty(p.ConsumerChoice, "planType", "consumerChoice")
+	}
+	if p.RewardPayChoice != nil {
+		return internal.MarshalJSONWithExtraProperty(p.RewardPayChoice, "planType", "rewardPayChoice")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+type PricingAgreementUs52ProcessorCardVisitor interface {
+	VisitInterchangePlus(*InterchangePlusUs52) error
+	VisitInterchangePlusPlus(*InterchangePlusPlusUs52) error
+	VisitTiered3(*Tiered3) error
+	VisitTiered4(*Tiered4) error
+	VisitTiered6(*Tiered6) error
+	VisitFlatRate(*FlatRate) error
+	VisitConsumerChoice(*ConsumerChoice) error
+	VisitRewardPayChoice(*RewardPayChoice) error
+}
+
+func (p *PricingAgreementUs52ProcessorCard) Accept(visitor PricingAgreementUs52ProcessorCardVisitor) error {
+	if p.InterchangePlus != nil {
+		return visitor.VisitInterchangePlus(p.InterchangePlus)
+	}
+	if p.InterchangePlusPlus != nil {
+		return visitor.VisitInterchangePlusPlus(p.InterchangePlusPlus)
+	}
+	if p.Tiered3 != nil {
+		return visitor.VisitTiered3(p.Tiered3)
+	}
+	if p.Tiered4 != nil {
+		return visitor.VisitTiered4(p.Tiered4)
+	}
+	if p.Tiered6 != nil {
+		return visitor.VisitTiered6(p.Tiered6)
+	}
+	if p.FlatRate != nil {
+		return visitor.VisitFlatRate(p.FlatRate)
+	}
+	if p.ConsumerChoice != nil {
+		return visitor.VisitConsumerChoice(p.ConsumerChoice)
+	}
+	if p.RewardPayChoice != nil {
+		return visitor.VisitRewardPayChoice(p.RewardPayChoice)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", p)
+}
+
+func (p *PricingAgreementUs52ProcessorCard) validate() error {
+	if p == nil {
+		return fmt.Errorf("type %T is nil", p)
+	}
+	var fields []string
+	if p.InterchangePlus != nil {
+		fields = append(fields, "interchangePlus")
+	}
+	if p.InterchangePlusPlus != nil {
+		fields = append(fields, "interchangePlusPlus")
+	}
+	if p.Tiered3 != nil {
+		fields = append(fields, "tiered3")
+	}
+	if p.Tiered4 != nil {
+		fields = append(fields, "tiered4")
+	}
+	if p.Tiered6 != nil {
+		fields = append(fields, "tiered6")
+	}
+	if p.FlatRate != nil {
+		fields = append(fields, "flatRate")
+	}
+	if p.ConsumerChoice != nil {
+		fields = append(fields, "consumerChoice")
+	}
+	if p.RewardPayChoice != nil {
+		fields = append(fields, "rewardPayChoice")
+	}
+	if len(fields) == 0 {
+		if p.PlanType != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", p, p.PlanType)
+		}
+		return fmt.Errorf("type %T is empty", p)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", p, fields)
+	}
+	if p.PlanType != "" {
+		field := fields[0]
+		if p.PlanType != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				p,
+				p.PlanType,
+				p,
+			)
+		}
+	}
+	return nil
+}
+
+// Version of the MPA.
+type PricingAgreementUs52Version string
+
+const (
+	PricingAgreementUs52VersionFive2 PricingAgreementUs52Version = "5.2"
+)
+
+func NewPricingAgreementUs52VersionFromString(s string) (PricingAgreementUs52Version, error) {
+	switch s {
+	case "5.2":
+		return PricingAgreementUs52VersionFive2, nil
+	}
+	var t PricingAgreementUs52Version
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PricingAgreementUs52Version) Ptr() *PricingAgreementUs52Version {
+	return &p
+}
+
+// Version of the MPA.
+type PricingAgreementVersion string
+
+const (
+	PricingAgreementVersionFive2 PricingAgreementVersion = "5.2"
+)
+
+func NewPricingAgreementVersionFromString(s string) (PricingAgreementVersion, error) {
+	switch s {
+	case "5.2":
+		return PricingAgreementVersionFive2, nil
+	}
+	var t PricingAgreementVersion
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PricingAgreementVersion) Ptr() *PricingAgreementVersion {
+	return &p
+}
+
+// Polymorphic object that contains pricing intent information.
+type PricingIntent = *PricingIntent52
+
+// Object that contains information about a pricing intent for Merchant Processing Agreement (MPA) 5.2.
+var (
+	pricingIntent52FieldId              = big.NewInt(1 << 0)
+	pricingIntent52FieldCreatedDate     = big.NewInt(1 << 1)
+	pricingIntent52FieldLastUpdatedDate = big.NewInt(1 << 2)
+	pricingIntent52FieldStatus          = big.NewInt(1 << 3)
+	pricingIntent52FieldKey             = big.NewInt(1 << 4)
+	pricingIntent52FieldMetadata        = big.NewInt(1 << 5)
+	pricingIntent52FieldCountry         = big.NewInt(1 << 6)
+	pricingIntent52FieldVersion         = big.NewInt(1 << 7)
+	pricingIntent52FieldBase            = big.NewInt(1 << 8)
+	pricingIntent52FieldProcessor       = big.NewInt(1 << 9)
+	pricingIntent52FieldGateway         = big.NewInt(1 << 10)
+	pricingIntent52FieldServices        = big.NewInt(1 << 11)
+)
+
+type PricingIntent52 struct {
 	// Unique identifier of the pricing intent.
 	Id *string `json:"id,omitempty" url:"id,omitempty"`
 	// Date and time that we received your request to create the pricing intent. We return this value in the [ISO-8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
@@ -35247,13 +38581,13 @@ type PricingIntent50 struct {
 	// [Metadata](https://docs.payroc.com/api/metadata) object that contains your custom data.
 	Metadata map[string]string `json:"metadata,omitempty" url:"metadata,omitempty"`
 	// Two-digit code for the country that the pricing intent applies to. The format follows the [ISO-3166-1](https://www.iso.org/iso-3166-country-codes.html) standard.
-	Country PricingAgreementUs50Country `json:"country" url:"country"`
+	Country PricingAgreementUs52Country `json:"country" url:"country"`
 	// Version of the MPA.
-	Version PricingAgreementUs50Version `json:"version" url:"version"`
+	Version PricingAgreementUs52Version `json:"version" url:"version"`
 	Base    *BaseUs                     `json:"base" url:"base"`
 	// Object that contains information about U.S. processor fees.
-	Processor *PricingAgreementUs50Processor `json:"processor,omitempty" url:"processor,omitempty"`
-	Gateway   *GatewayUs50                   `json:"gateway,omitempty" url:"gateway,omitempty"`
+	Processor *PricingAgreementUs52Processor `json:"processor,omitempty" url:"processor,omitempty"`
+	Gateway   *GatewayUs52                   `json:"gateway,omitempty" url:"gateway,omitempty"`
 	Services  *ServicesUs50                  `json:"services,omitempty" url:"services,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -35263,95 +38597,98 @@ type PricingIntent50 struct {
 	rawJSON         json.RawMessage
 }
 
-func (p *PricingIntent50) GetId() *string {
+func (p *PricingIntent52) GetId() *string {
 	if p == nil {
 		return nil
 	}
 	return p.Id
 }
 
-func (p *PricingIntent50) GetCreatedDate() *time.Time {
+func (p *PricingIntent52) GetCreatedDate() *time.Time {
 	if p == nil {
 		return nil
 	}
 	return p.CreatedDate
 }
 
-func (p *PricingIntent50) GetLastUpdatedDate() *time.Time {
+func (p *PricingIntent52) GetLastUpdatedDate() *time.Time {
 	if p == nil {
 		return nil
 	}
 	return p.LastUpdatedDate
 }
 
-func (p *PricingIntent50) GetStatus() *BaseIntentStatus {
+func (p *PricingIntent52) GetStatus() *BaseIntentStatus {
 	if p == nil {
 		return nil
 	}
 	return p.Status
 }
 
-func (p *PricingIntent50) GetKey() string {
+func (p *PricingIntent52) GetKey() string {
 	if p == nil {
 		return ""
 	}
 	return p.Key
 }
 
-func (p *PricingIntent50) GetMetadata() map[string]string {
+func (p *PricingIntent52) GetMetadata() map[string]string {
 	if p == nil {
 		return nil
 	}
 	return p.Metadata
 }
 
-func (p *PricingIntent50) GetCountry() PricingAgreementUs50Country {
+func (p *PricingIntent52) GetCountry() PricingAgreementUs52Country {
 	if p == nil {
 		return ""
 	}
 	return p.Country
 }
 
-func (p *PricingIntent50) GetVersion() PricingAgreementUs50Version {
+func (p *PricingIntent52) GetVersion() PricingAgreementUs52Version {
 	if p == nil {
 		return ""
 	}
 	return p.Version
 }
 
-func (p *PricingIntent50) GetBase() *BaseUs {
+func (p *PricingIntent52) GetBase() *BaseUs {
 	if p == nil {
 		return nil
 	}
 	return p.Base
 }
 
-func (p *PricingIntent50) GetProcessor() *PricingAgreementUs50Processor {
+func (p *PricingIntent52) GetProcessor() *PricingAgreementUs52Processor {
 	if p == nil {
 		return nil
 	}
 	return p.Processor
 }
 
-func (p *PricingIntent50) GetGateway() *GatewayUs50 {
+func (p *PricingIntent52) GetGateway() *GatewayUs52 {
 	if p == nil {
 		return nil
 	}
 	return p.Gateway
 }
 
-func (p *PricingIntent50) GetServices() *ServicesUs50 {
+func (p *PricingIntent52) GetServices() *ServicesUs50 {
 	if p == nil {
 		return nil
 	}
 	return p.Services
 }
 
-func (p *PricingIntent50) GetExtraProperties() map[string]interface{} {
+func (p *PricingIntent52) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
-func (p *PricingIntent50) require(field *big.Int) {
+func (p *PricingIntent52) require(field *big.Int) {
 	if p.explicitFields == nil {
 		p.explicitFields = big.NewInt(0)
 	}
@@ -35360,90 +38697,90 @@ func (p *PricingIntent50) require(field *big.Int) {
 
 // SetId sets the Id field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetId(id *string) {
+func (p *PricingIntent52) SetId(id *string) {
 	p.Id = id
-	p.require(pricingIntent50FieldId)
+	p.require(pricingIntent52FieldId)
 }
 
 // SetCreatedDate sets the CreatedDate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetCreatedDate(createdDate *time.Time) {
+func (p *PricingIntent52) SetCreatedDate(createdDate *time.Time) {
 	p.CreatedDate = createdDate
-	p.require(pricingIntent50FieldCreatedDate)
+	p.require(pricingIntent52FieldCreatedDate)
 }
 
 // SetLastUpdatedDate sets the LastUpdatedDate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetLastUpdatedDate(lastUpdatedDate *time.Time) {
+func (p *PricingIntent52) SetLastUpdatedDate(lastUpdatedDate *time.Time) {
 	p.LastUpdatedDate = lastUpdatedDate
-	p.require(pricingIntent50FieldLastUpdatedDate)
+	p.require(pricingIntent52FieldLastUpdatedDate)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetStatus(status *BaseIntentStatus) {
+func (p *PricingIntent52) SetStatus(status *BaseIntentStatus) {
 	p.Status = status
-	p.require(pricingIntent50FieldStatus)
+	p.require(pricingIntent52FieldStatus)
 }
 
 // SetKey sets the Key field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetKey(key string) {
+func (p *PricingIntent52) SetKey(key string) {
 	p.Key = key
-	p.require(pricingIntent50FieldKey)
+	p.require(pricingIntent52FieldKey)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetMetadata(metadata map[string]string) {
+func (p *PricingIntent52) SetMetadata(metadata map[string]string) {
 	p.Metadata = metadata
-	p.require(pricingIntent50FieldMetadata)
+	p.require(pricingIntent52FieldMetadata)
 }
 
 // SetCountry sets the Country field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetCountry(country PricingAgreementUs50Country) {
+func (p *PricingIntent52) SetCountry(country PricingAgreementUs52Country) {
 	p.Country = country
-	p.require(pricingIntent50FieldCountry)
+	p.require(pricingIntent52FieldCountry)
 }
 
 // SetVersion sets the Version field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetVersion(version PricingAgreementUs50Version) {
+func (p *PricingIntent52) SetVersion(version PricingAgreementUs52Version) {
 	p.Version = version
-	p.require(pricingIntent50FieldVersion)
+	p.require(pricingIntent52FieldVersion)
 }
 
 // SetBase sets the Base field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetBase(base *BaseUs) {
+func (p *PricingIntent52) SetBase(base *BaseUs) {
 	p.Base = base
-	p.require(pricingIntent50FieldBase)
+	p.require(pricingIntent52FieldBase)
 }
 
 // SetProcessor sets the Processor field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetProcessor(processor *PricingAgreementUs50Processor) {
+func (p *PricingIntent52) SetProcessor(processor *PricingAgreementUs52Processor) {
 	p.Processor = processor
-	p.require(pricingIntent50FieldProcessor)
+	p.require(pricingIntent52FieldProcessor)
 }
 
 // SetGateway sets the Gateway field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetGateway(gateway *GatewayUs50) {
+func (p *PricingIntent52) SetGateway(gateway *GatewayUs52) {
 	p.Gateway = gateway
-	p.require(pricingIntent50FieldGateway)
+	p.require(pricingIntent52FieldGateway)
 }
 
 // SetServices sets the Services field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PricingIntent50) SetServices(services *ServicesUs50) {
+func (p *PricingIntent52) SetServices(services *ServicesUs50) {
 	p.Services = services
-	p.require(pricingIntent50FieldServices)
+	p.require(pricingIntent52FieldServices)
 }
 
-func (p *PricingIntent50) UnmarshalJSON(data []byte) error {
-	type embed PricingIntent50
+func (p *PricingIntent52) UnmarshalJSON(data []byte) error {
+	type embed PricingIntent52
 	var unmarshaler = struct {
 		embed
 		CreatedDate     *internal.DateTime `json:"createdDate,omitempty"`
@@ -35454,7 +38791,7 @@ func (p *PricingIntent50) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*p = PricingIntent50(unmarshaler.embed)
+	*p = PricingIntent52(unmarshaler.embed)
 	p.CreatedDate = unmarshaler.CreatedDate.TimePtr()
 	p.LastUpdatedDate = unmarshaler.LastUpdatedDate.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *p)
@@ -35466,8 +38803,8 @@ func (p *PricingIntent50) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (p *PricingIntent50) MarshalJSON() ([]byte, error) {
-	type embed PricingIntent50
+func (p *PricingIntent52) MarshalJSON() ([]byte, error) {
+	type embed PricingIntent52
 	var marshaler = struct {
 		embed
 		CreatedDate     *internal.DateTime `json:"createdDate,omitempty"`
@@ -35481,7 +38818,10 @@ func (p *PricingIntent50) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (p *PricingIntent50) String() string {
+func (p *PricingIntent52) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -35516,6 +38856,9 @@ func (p *PricingTemplate) GetPricingIntentId() string {
 }
 
 func (p *PricingTemplate) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -35561,6 +38904,9 @@ func (p *PricingTemplate) MarshalJSON() ([]byte, error) {
 }
 
 func (p *PricingTemplate) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -35666,6 +39012,9 @@ func (p *Processing) GetCardAcceptance() *ProcessingCardAcceptance {
 }
 
 func (p *Processing) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -35760,6 +39109,9 @@ func (p *Processing) MarshalJSON() ([]byte, error) {
 }
 
 func (p *Processing) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36008,6 +39360,9 @@ func (p *ProcessingAccount) GetLinks() []*Link {
 }
 
 func (p *ProcessingAccount) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36209,6 +39564,9 @@ func (p *ProcessingAccount) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccount) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36308,6 +39666,9 @@ func (p *ProcessingAccountContactsItem) GetLink() *ProcessingAccountContactsItem
 }
 
 func (p *ProcessingAccountContactsItem) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36374,6 +39735,9 @@ func (p *ProcessingAccountContactsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountContactsItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36429,6 +39793,9 @@ func (p *ProcessingAccountContactsItemLink) GetMethod() *string {
 }
 
 func (p *ProcessingAccountContactsItemLink) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36488,6 +39855,9 @@ func (p *ProcessingAccountContactsItemLink) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountContactsItemLink) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36552,6 +39922,9 @@ func (p *ProcessingAccountOwnersItem) GetLink() *ProcessingAccountOwnersItemLink
 }
 
 func (p *ProcessingAccountOwnersItem) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36618,6 +39991,9 @@ func (p *ProcessingAccountOwnersItem) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountOwnersItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36673,6 +40049,9 @@ func (p *ProcessingAccountOwnersItemLink) GetMethod() *string {
 }
 
 func (p *ProcessingAccountOwnersItemLink) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36732,6 +40111,9 @@ func (p *ProcessingAccountOwnersItemLink) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountOwnersItemLink) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36767,6 +40149,9 @@ func (p *ProcessingAccountPricing) GetLink() *ProcessingAccountPricingLink {
 }
 
 func (p *ProcessingAccountPricing) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36812,6 +40197,9 @@ func (p *ProcessingAccountPricing) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountPricing) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -36867,6 +40255,9 @@ func (p *ProcessingAccountPricingLink) GetMethod() *string {
 }
 
 func (p *ProcessingAccountPricingLink) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -36926,6 +40317,9 @@ func (p *ProcessingAccountPricingLink) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAccountPricingLink) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37075,6 +40469,9 @@ func (p *ProcessingAch) GetTransactionTypesOther() *string {
 }
 
 func (p *ProcessingAch) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37162,6 +40559,9 @@ func (p *ProcessingAch) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAch) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37217,6 +40617,9 @@ func (p *ProcessingAchLimits) GetMonthlyDeposit() int {
 }
 
 func (p *ProcessingAchLimits) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37276,6 +40679,9 @@ func (p *ProcessingAchLimits) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAchLimits) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37321,6 +40727,9 @@ func (p *ProcessingAchRefunds) GetRefundPolicyUrl() *string {
 }
 
 func (p *ProcessingAchRefunds) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37373,6 +40782,9 @@ func (p *ProcessingAchRefunds) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingAchRefunds) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37469,6 +40881,9 @@ func (p *ProcessingCardAcceptance) GetSpecialityCards() *ProcessingCardAcceptanc
 }
 
 func (p *ProcessingCardAcceptance) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37535,6 +40950,9 @@ func (p *ProcessingCardAcceptance) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingCardAcceptance) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37618,6 +41036,9 @@ func (p *ProcessingCardAcceptanceSpecialityCards) GetOther() *ProcessingCardAcce
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCards) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37677,6 +41098,9 @@ func (p *ProcessingCardAcceptanceSpecialityCards) MarshalJSON() ([]byte, error) 
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCards) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37722,6 +41146,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsAmericanExpressDirect) GetMercha
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsAmericanExpressDirect) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37774,6 +41201,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsAmericanExpressDirect) MarshalJS
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsAmericanExpressDirect) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37819,6 +41249,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsElectronicBenefitsTransfer) GetF
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsElectronicBenefitsTransfer) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37871,6 +41304,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsElectronicBenefitsTransfer) Mars
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsElectronicBenefitsTransfer) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -37926,6 +41362,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsOther) GetFleetMerchantId() *str
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsOther) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -37985,6 +41424,9 @@ func (p *ProcessingCardAcceptanceSpecialityCardsOther) MarshalJSON() ([]byte, er
 }
 
 func (p *ProcessingCardAcceptanceSpecialityCardsOther) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -38030,6 +41472,9 @@ func (p *ProcessingMonthlyAmounts) GetHighest() int {
 }
 
 func (p *ProcessingMonthlyAmounts) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -38082,6 +41527,9 @@ func (p *ProcessingMonthlyAmounts) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingMonthlyAmounts) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -38282,6 +41730,9 @@ func (p *ProcessingTerminal) GetDevices() []*ProcessingTerminalDevicesItem {
 }
 
 func (p *ProcessingTerminal) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -38404,6 +41855,9 @@ func (p *ProcessingTerminal) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminal) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -38449,6 +41903,9 @@ func (p *ProcessingTerminalApplicationSettings) GetClerkPrompt() *bool {
 }
 
 func (p *ProcessingTerminalApplicationSettings) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -38501,6 +41958,9 @@ func (p *ProcessingTerminalApplicationSettings) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalApplicationSettings) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -38687,6 +42147,9 @@ func (p *ProcessingTerminalDevicesItem) GetCommunicationType() *CommunicationTyp
 }
 
 func (p *ProcessingTerminalDevicesItem) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -38753,6 +42216,9 @@ func (p *ProcessingTerminalDevicesItem) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalDevicesItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -38866,6 +42332,9 @@ func (p *ProcessingTerminalFeatures) GetOfflinePayments() *bool {
 }
 
 func (p *ProcessingTerminalFeatures) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -38960,6 +42429,9 @@ func (p *ProcessingTerminalFeatures) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalFeatures) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39084,6 +42556,9 @@ func (p *ProcessingTerminalFeaturesEnhancedProcessing) GetShippingAddressMode() 
 }
 
 func (p *ProcessingTerminalFeaturesEnhancedProcessing) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39143,6 +42618,9 @@ func (p *ProcessingTerminalFeaturesEnhancedProcessing) MarshalJSON() ([]byte, er
 }
 
 func (p *ProcessingTerminalFeaturesEnhancedProcessing) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39246,6 +42724,9 @@ func (p *ProcessingTerminalFeaturesPaymentLinks) GetFooterNotes() *string {
 }
 
 func (p *ProcessingTerminalFeaturesPaymentLinks) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39305,6 +42786,9 @@ func (p *ProcessingTerminalFeaturesPaymentLinks) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalFeaturesPaymentLinks) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39417,6 +42901,9 @@ func (p *ProcessingTerminalReceiptNotifications) GetSmsReceipt() *bool {
 }
 
 func (p *ProcessingTerminalReceiptNotifications) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39469,6 +42956,9 @@ func (p *ProcessingTerminalReceiptNotifications) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalReceiptNotifications) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39534,6 +43024,9 @@ func (p *ProcessingTerminalSecurity) GetCvvPrompt() bool {
 }
 
 func (p *ProcessingTerminalSecurity) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39600,6 +43093,9 @@ func (p *ProcessingTerminalSecurity) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalSecurity) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39691,6 +43187,9 @@ func (p *ProcessingTerminalSummary) GetLink() *ProcessingTerminalSummaryLink {
 }
 
 func (p *ProcessingTerminalSummary) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39743,6 +43242,9 @@ func (p *ProcessingTerminalSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalSummary) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39798,6 +43300,9 @@ func (p *ProcessingTerminalSummaryLink) GetMethod() string {
 }
 
 func (p *ProcessingTerminalSummaryLink) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39857,6 +43362,9 @@ func (p *ProcessingTerminalSummaryLink) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalSummaryLink) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -39902,6 +43410,9 @@ func (p *ProcessingTerminalTaxesItem) GetTaxLabel() string {
 }
 
 func (p *ProcessingTerminalTaxesItem) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -39954,6 +43465,9 @@ func (p *ProcessingTerminalTaxesItem) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTerminalTaxesItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -40043,6 +43557,9 @@ func (p *ProcessingTransactionAmounts) GetHighest() int {
 }
 
 func (p *ProcessingTransactionAmounts) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -40095,6 +43612,9 @@ func (p *ProcessingTransactionAmounts) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingTransactionAmounts) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -40150,6 +43670,9 @@ func (p *ProcessingVolumeBreakdown) GetEcommerce() int {
 }
 
 func (p *ProcessingVolumeBreakdown) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -40209,6 +43732,9 @@ func (p *ProcessingVolumeBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessingVolumeBreakdown) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -40254,6 +43780,9 @@ func (p *ProcessorFee) GetTransaction() *Amount {
 }
 
 func (p *ProcessorFee) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
 	return p.extraProperties
 }
 
@@ -40306,6 +43835,9 @@ func (p *ProcessorFee) MarshalJSON() ([]byte, error) {
 }
 
 func (p *ProcessorFee) String() string {
+	if p == nil {
+		return "<nil>"
+	}
 	if len(p.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
 			return value
@@ -40360,6 +43892,9 @@ func (q *QualRates) GetNonQualRate() *ProcessorFee {
 }
 
 func (q *QualRates) GetExtraProperties() map[string]interface{} {
+	if q == nil {
+		return nil
+	}
 	return q.extraProperties
 }
 
@@ -40419,6 +43954,9 @@ func (q *QualRates) MarshalJSON() ([]byte, error) {
 }
 
 func (q *QualRates) String() string {
+	if q == nil {
+		return "<nil>"
+	}
 	if len(q.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(q.rawJSON); err == nil {
 			return value
@@ -40483,6 +44021,9 @@ func (q *QualRatesWithPremium) GetPremiumRate() *ProcessorFee {
 }
 
 func (q *QualRatesWithPremium) GetExtraProperties() map[string]interface{} {
+	if q == nil {
+		return nil
+	}
 	return q.extraProperties
 }
 
@@ -40549,6 +44090,9 @@ func (q *QualRatesWithPremium) MarshalJSON() ([]byte, error) {
 }
 
 func (q *QualRatesWithPremium) String() string {
+	if q == nil {
+		return "<nil>"
+	}
 	if len(q.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(q.rawJSON); err == nil {
 			return value
@@ -40633,6 +44177,9 @@ func (q *QualRatesWithPremiumAndRegulated) GetUnregulatedCheckCard() *ProcessorF
 }
 
 func (q *QualRatesWithPremiumAndRegulated) GetExtraProperties() map[string]interface{} {
+	if q == nil {
+		return nil
+	}
 	return q.extraProperties
 }
 
@@ -40713,6 +44260,9 @@ func (q *QualRatesWithPremiumAndRegulated) MarshalJSON() ([]byte, error) {
 }
 
 func (q *QualRatesWithPremiumAndRegulated) String() string {
+	if q == nil {
+		return "<nil>"
+	}
 	if len(q.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(q.rawJSON); err == nil {
 			return value
@@ -40778,6 +44328,9 @@ func (r *RawCardDetails) GetCardholderSignature() *string {
 }
 
 func (r *RawCardDetails) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -40844,6 +44397,9 @@ func (r *RawCardDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RawCardDetails) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -40903,6 +44459,9 @@ func (r *RawPinDetails) GetPin() string {
 }
 
 func (r *RawPinDetails) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -40948,6 +44507,9 @@ func (r *RawPinDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RawPinDetails) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -40979,7 +44541,7 @@ type RefundInstruction struct {
 	ErrorMessage *string `json:"errorMessage,omitempty" url:"errorMessage,omitempty"`
 	Link         *Link   `json:"link,omitempty" url:"link,omitempty"`
 	// Unique identifier that we assigned to the refund instruction.
-	RefundInstructionId *string `json:"refundInstructionId,omitempty" url:"refundInstructionId,omitempty"`
+	RefundInstructionId string `json:"refundInstructionId" url:"refundInstructionId"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -41009,14 +44571,17 @@ func (r *RefundInstruction) GetLink() *Link {
 	return r.Link
 }
 
-func (r *RefundInstruction) GetRefundInstructionId() *string {
+func (r *RefundInstruction) GetRefundInstructionId() string {
 	if r == nil {
-		return nil
+		return ""
 	}
 	return r.RefundInstructionId
 }
 
 func (r *RefundInstruction) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -41050,7 +44615,7 @@ func (r *RefundInstruction) SetLink(link *Link) {
 
 // SetRefundInstructionId sets the RefundInstructionId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RefundInstruction) SetRefundInstructionId(refundInstructionId *string) {
+func (r *RefundInstruction) SetRefundInstructionId(refundInstructionId string) {
 	r.RefundInstructionId = refundInstructionId
 	r.require(refundInstructionFieldRefundInstructionId)
 }
@@ -41083,6 +44648,9 @@ func (r *RefundInstruction) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RefundInstruction) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -41157,6 +44725,9 @@ func (r *RefundInstructionOrder) GetCurrency() Currency {
 }
 
 func (r *RefundInstructionOrder) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -41238,6 +44809,9 @@ func (r *RefundInstructionOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RefundInstructionOrder) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -41261,14 +44835,14 @@ var (
 
 type RefundOrder struct {
 	// A unique identifier assigned by the merchant.
-	OrderId *string `json:"orderId,omitempty" url:"orderId,omitempty"`
+	OrderId string `json:"orderId" url:"orderId"`
 	// Date and time that our gateway processed the refund. The value follows the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) standard.
 	DateTime *time.Time `json:"dateTime,omitempty" url:"dateTime,omitempty"`
 	// Description of the transaction.
-	Description *string `json:"description,omitempty" url:"description,omitempty"`
+	Description string `json:"description" url:"description"`
 	// Amount of the refund. The value is in the currency's lowest denomination, for example, cents.
-	Amount   *int64    `json:"amount,omitempty" url:"amount,omitempty"`
-	Currency *Currency `json:"currency,omitempty" url:"currency,omitempty"`
+	Amount   int64     `json:"amount" url:"amount"`
+	Currency Currency  `json:"currency" url:"currency"`
 	DccOffer *DccOffer `json:"dccOffer,omitempty" url:"dccOffer,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -41278,9 +44852,9 @@ type RefundOrder struct {
 	rawJSON         json.RawMessage
 }
 
-func (r *RefundOrder) GetOrderId() *string {
+func (r *RefundOrder) GetOrderId() string {
 	if r == nil {
-		return nil
+		return ""
 	}
 	return r.OrderId
 }
@@ -41292,23 +44866,23 @@ func (r *RefundOrder) GetDateTime() *time.Time {
 	return r.DateTime
 }
 
-func (r *RefundOrder) GetDescription() *string {
+func (r *RefundOrder) GetDescription() string {
 	if r == nil {
-		return nil
+		return ""
 	}
 	return r.Description
 }
 
-func (r *RefundOrder) GetAmount() *int64 {
+func (r *RefundOrder) GetAmount() int64 {
 	if r == nil {
-		return nil
+		return 0
 	}
 	return r.Amount
 }
 
-func (r *RefundOrder) GetCurrency() *Currency {
+func (r *RefundOrder) GetCurrency() Currency {
 	if r == nil {
-		return nil
+		return ""
 	}
 	return r.Currency
 }
@@ -41321,6 +44895,9 @@ func (r *RefundOrder) GetDccOffer() *DccOffer {
 }
 
 func (r *RefundOrder) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -41333,7 +44910,7 @@ func (r *RefundOrder) require(field *big.Int) {
 
 // SetOrderId sets the OrderId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RefundOrder) SetOrderId(orderId *string) {
+func (r *RefundOrder) SetOrderId(orderId string) {
 	r.OrderId = orderId
 	r.require(refundOrderFieldOrderId)
 }
@@ -41347,21 +44924,21 @@ func (r *RefundOrder) SetDateTime(dateTime *time.Time) {
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RefundOrder) SetDescription(description *string) {
+func (r *RefundOrder) SetDescription(description string) {
 	r.Description = description
 	r.require(refundOrderFieldDescription)
 }
 
 // SetAmount sets the Amount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RefundOrder) SetAmount(amount *int64) {
+func (r *RefundOrder) SetAmount(amount int64) {
 	r.Amount = amount
 	r.require(refundOrderFieldAmount)
 }
 
 // SetCurrency sets the Currency field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RefundOrder) SetCurrency(currency *Currency) {
+func (r *RefundOrder) SetCurrency(currency Currency) {
 	r.Currency = currency
 	r.require(refundOrderFieldCurrency)
 }
@@ -41409,6 +44986,9 @@ func (r *RefundOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RefundOrder) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -41441,7 +45021,7 @@ type RefundPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of refund objects.
-	Data []*RetrievedRefund `json:"data,omitempty" url:"data,omitempty"`
+	Data []*RetrievedRefund `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -41486,6 +45066,9 @@ func (r *RefundPaginatedList) GetData() []*RetrievedRefund {
 }
 
 func (r *RefundPaginatedList) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -41559,6 +45142,9 @@ func (r *RefundPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RefundPaginatedList) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -41668,6 +45254,9 @@ func (r *RefundSummary) GetLink() *Link {
 }
 
 func (r *RefundSummary) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -41770,6 +45359,9 @@ func (r *RefundSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RefundSummary) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -41956,6 +45548,9 @@ func (r *RetrievedAddress) GetPostalCode() *string {
 }
 
 func (r *RetrievedAddress) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -42043,6 +45638,9 @@ func (r *RetrievedAddress) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedAddress) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -42166,6 +45764,9 @@ func (r *RetrievedCard) GetBalances() []*CardBalance {
 }
 
 func (r *RetrievedCard) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -42274,6 +45875,9 @@ func (r *RetrievedCard) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedCard) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -42421,6 +46025,9 @@ func (r *RetrievedCustomer) GetNotificationLanguage() *RetrievedCustomerNotifica
 }
 
 func (r *RetrievedCustomer) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -42523,6 +46130,9 @@ func (r *RetrievedCustomer) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedCustomer) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -42666,6 +46276,9 @@ func (r *RetrievedPayment) GetCustomFields() []*CustomField {
 }
 
 func (r *RetrievedPayment) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -42774,6 +46387,9 @@ func (r *RetrievedPayment) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedPayment) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -42893,6 +46509,9 @@ func (r *RetrievedRefund) GetCustomFields() []*CustomField {
 }
 
 func (r *RetrievedRefund) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43001,6 +46620,9 @@ func (r *RetrievedRefund) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedRefund) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43045,6 +46667,9 @@ func (r *RetrievedShipping) GetAddress() *RetrievedAddress {
 }
 
 func (r *RetrievedShipping) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43097,6 +46722,9 @@ func (r *RetrievedShipping) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedShipping) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43151,6 +46779,9 @@ func (r *RetrievedTax) GetAmount() *int64 {
 }
 
 func (r *RetrievedTax) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43210,6 +46841,9 @@ func (r *RetrievedTax) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrievedTax) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43245,6 +46879,9 @@ func (r *RewardPay) GetFees() *RewardPayFees {
 }
 
 func (r *RewardPay) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43290,6 +46927,9 @@ func (r *RewardPay) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPay) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43325,6 +46965,9 @@ func (r *RewardPayChoice) GetFees() *RewardPayChoiceFees {
 }
 
 func (r *RewardPayChoice) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43370,6 +47013,9 @@ func (r *RewardPayChoice) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPayChoice) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43434,6 +47080,9 @@ func (r *RewardPayChoiceFees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (r *RewardPayChoiceFees) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43500,6 +47149,9 @@ func (r *RewardPayChoiceFees) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPayChoiceFees) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43565,6 +47217,9 @@ func (r *RewardPayChoiceFeesCredit) GetMerchantChargePerTransaction() *Amount {
 }
 
 func (r *RewardPayChoiceFeesCredit) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43631,6 +47286,9 @@ func (r *RewardPayChoiceFeesCredit) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPayChoiceFeesCredit) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43712,6 +47370,9 @@ func (r *RewardPayChoiceFeesDebit) GetTransaction() Amount {
 }
 
 func (r *RewardPayChoiceFeesDebit) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43771,6 +47432,9 @@ func (r *RewardPayChoiceFeesDebit) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPayChoiceFeesDebit) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -43878,6 +47542,9 @@ func (r *RewardPayFees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (r *RewardPayFees) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -43958,6 +47625,9 @@ func (r *RewardPayFees) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RewardPayFees) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
@@ -44019,6 +47689,9 @@ func (s *SchemasAutomaticBatchClose) GetBatchCloseTime() string {
 }
 
 func (s *SchemasAutomaticBatchClose) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44064,6 +47737,9 @@ func (s *SchemasAutomaticBatchClose) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SchemasAutomaticBatchClose) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -44136,6 +47812,9 @@ func (s *SchemasCredentialOnFile) GetMitAgreement() *SchemasCredentialOnFileMitA
 }
 
 func (s *SchemasCredentialOnFile) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44202,6 +47881,9 @@ func (s *SchemasCredentialOnFile) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SchemasCredentialOnFile) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -44256,6 +47938,9 @@ type SchemasManualBatchClose struct {
 }
 
 func (s *SchemasManualBatchClose) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44294,6 +47979,9 @@ func (s *SchemasManualBatchClose) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SchemasManualBatchClose) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -44457,6 +48145,9 @@ func (s *SecureToken) GetCustomFields() []*CustomField {
 }
 
 func (s *SecureToken) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44551,6 +48242,9 @@ func (s *SecureToken) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SecureToken) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -44612,7 +48306,7 @@ type SecureTokenPaginatedListWithAccountType struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of saved payment details.
-	Data []*SecureTokenWithAccountType `json:"data,omitempty" url:"data,omitempty"`
+	Data []*SecureTokenWithAccountType `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -44657,6 +48351,9 @@ func (s *SecureTokenPaginatedListWithAccountType) GetData() []*SecureTokenWithAc
 }
 
 func (s *SecureTokenPaginatedListWithAccountType) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44730,6 +48427,9 @@ func (s *SecureTokenPaginatedListWithAccountType) MarshalJSON() ([]byte, error) 
 }
 
 func (s *SecureTokenPaginatedListWithAccountType) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -44792,6 +48492,9 @@ func (s *SecureTokenPayload) GetSecCode() *SecureTokenPayloadSecCode {
 }
 
 func (s *SecureTokenPayload) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -44851,6 +48554,9 @@ func (s *SecureTokenPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SecureTokenPayload) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -45172,6 +48878,9 @@ func (s *SecureTokenSummary) GetLink() *Link {
 }
 
 func (s *SecureTokenSummary) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -45245,6 +48954,9 @@ func (s *SecureTokenSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SecureTokenSummary) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -45398,6 +49110,9 @@ func (s *SecureTokenWithAccountType) GetCustomFields() []*CustomField {
 }
 
 func (s *SecureTokenWithAccountType) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -45492,6 +49207,9 @@ func (s *SecureTokenWithAccountType) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SecureTokenWithAccountType) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -45705,6 +49423,9 @@ func (s *SecurityCheck) GetAvsResult() *SecurityCheckAvsResult {
 }
 
 func (s *SecurityCheck) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -45757,6 +49478,9 @@ func (s *SecurityCheck) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SecurityCheck) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46018,6 +49742,9 @@ func (s *SettledSummary) GetLink() *Link {
 }
 
 func (s *SettledSummary) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46092,6 +49819,9 @@ func (s *SettledSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SettledSummary) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46123,7 +49853,7 @@ type SharingEventPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of polymorphic objects that contain information about how the merchant shared a payment link.
-	Data []*PaymentLinkEmailShareEvent `json:"data,omitempty" url:"data,omitempty"`
+	Data []*PaymentLinkEmailShareEvent `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -46168,6 +49898,9 @@ func (s *SharingEventPaginatedList) GetData() []*PaymentLinkEmailShareEvent {
 }
 
 func (s *SharingEventPaginatedList) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46241,6 +49974,9 @@ func (s *SharingEventPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SharingEventPaginatedList) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46285,6 +50021,9 @@ func (s *Shipping) GetAddress() *Address {
 }
 
 func (s *Shipping) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46337,6 +50076,9 @@ func (s *Shipping) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Shipping) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46495,6 +50237,9 @@ func (s *SignatureAdjustment) GetCardholderSignature() string {
 }
 
 func (s *SignatureAdjustment) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46540,6 +50285,9 @@ func (s *SignatureAdjustment) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SignatureAdjustment) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46575,6 +50323,9 @@ func (s *SignatureByDirectLink) GetLink() *Link {
 }
 
 func (s *SignatureByDirectLink) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46620,6 +50371,9 @@ func (s *SignatureByDirectLink) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SignatureByDirectLink) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46642,6 +50396,9 @@ type SignatureByEmail struct {
 }
 
 func (s *SignatureByEmail) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46680,6 +50437,9 @@ func (s *SignatureByEmail) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SignatureByEmail) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46711,7 +50471,7 @@ type SignatureInstruction struct {
 	ErrorMessage *string `json:"errorMessage,omitempty" url:"errorMessage,omitempty"`
 	Link         *Link   `json:"link,omitempty" url:"link,omitempty"`
 	// Unique identifier that our gateway assigned to the instruction.
-	SignatureInstructionId *string `json:"signatureInstructionId,omitempty" url:"signatureInstructionId,omitempty"`
+	SignatureInstructionId string `json:"signatureInstructionId" url:"signatureInstructionId"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -46741,14 +50501,17 @@ func (s *SignatureInstruction) GetLink() *Link {
 	return s.Link
 }
 
-func (s *SignatureInstruction) GetSignatureInstructionId() *string {
+func (s *SignatureInstruction) GetSignatureInstructionId() string {
 	if s == nil {
-		return nil
+		return ""
 	}
 	return s.SignatureInstructionId
 }
 
 func (s *SignatureInstruction) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46782,7 +50545,7 @@ func (s *SignatureInstruction) SetLink(link *Link) {
 
 // SetSignatureInstructionId sets the SignatureInstructionId field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SignatureInstruction) SetSignatureInstructionId(signatureInstructionId *string) {
+func (s *SignatureInstruction) SetSignatureInstructionId(signatureInstructionId string) {
 	s.SignatureInstructionId = signatureInstructionId
 	s.require(signatureInstructionFieldSignatureInstructionId)
 }
@@ -46815,6 +50578,9 @@ func (s *SignatureInstruction) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SignatureInstruction) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -46905,6 +50671,9 @@ func (s *SingleUseToken) GetSource() *SingleUseTokenSource {
 }
 
 func (s *SingleUseToken) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -46993,6 +50762,9 @@ func (s *SingleUseToken) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SingleUseToken) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -47028,6 +50800,9 @@ func (s *SingleUseTokenAccountUpdate) GetToken() string {
 }
 
 func (s *SingleUseTokenAccountUpdate) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -47073,6 +50848,9 @@ func (s *SingleUseTokenAccountUpdate) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SingleUseTokenAccountUpdate) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -47158,6 +50936,9 @@ func (s *SingleUseTokenPayload) GetSecCode() *SingleUseTokenPayloadSecCode {
 }
 
 func (s *SingleUseTokenPayload) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -47231,6 +51012,9 @@ func (s *SingleUseTokenPayload) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SingleUseTokenPayload) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -47688,6 +51472,9 @@ func (s *SpecialityCards) GetTransaction() Amount {
 }
 
 func (s *SpecialityCards) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -47733,6 +51520,9 @@ func (s *SpecialityCards) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SpecialityCards) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -47792,6 +51582,9 @@ func (s *StandingInstructions) GetReferenceDataOfFirstTxn() *FirstTxnReferenceDa
 }
 
 func (s *StandingInstructions) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -47851,6 +51644,9 @@ func (s *StandingInstructions) MarshalJSON() ([]byte, error) {
 }
 
 func (s *StandingInstructions) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -47939,6 +51735,9 @@ func (s *StatusAdjustment) GetToStatus() StatusAdjustmentToStatus {
 }
 
 func (s *StatusAdjustment) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -47984,6 +51783,9 @@ func (s *StatusAdjustment) MarshalJSON() ([]byte, error) {
 }
 
 func (s *StatusAdjustment) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48203,6 +52005,9 @@ func (s *Subscription) GetCustomFields() []*CustomField {
 }
 
 func (s *Subscription) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -48372,6 +52177,9 @@ func (s *Subscription) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Subscription) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48468,6 +52276,9 @@ func (s *SubscriptionOrderBreakdown) GetTaxes() []*RetrievedTax {
 }
 
 func (s *SubscriptionOrderBreakdown) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -48534,6 +52345,9 @@ func (s *SubscriptionOrderBreakdown) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionOrderBreakdown) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48577,6 +52391,9 @@ func (s *SubscriptionOrderBreakdownBase) GetConvenienceFee() *ConvenienceFee {
 }
 
 func (s *SubscriptionOrderBreakdownBase) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -48629,6 +52446,9 @@ func (s *SubscriptionOrderBreakdownBase) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionOrderBreakdownBase) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48683,6 +52503,9 @@ func (s *SubscriptionOrderBreakdownRequest) GetTaxes() []*TaxRate {
 }
 
 func (s *SubscriptionOrderBreakdownRequest) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -48742,6 +52565,9 @@ func (s *SubscriptionOrderBreakdownRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionOrderBreakdownRequest) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48773,7 +52599,7 @@ type SubscriptionPaginatedList struct {
 	// Reference links to navigate to the previous page of results or to the next page of results.
 	Links []*Link `json:"links,omitempty" url:"links,omitempty"`
 	// Array of subscriptions.
-	Data []*Subscription `json:"data,omitempty" url:"data,omitempty"`
+	Data []*Subscription `json:"data" url:"data"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -48818,6 +52644,9 @@ func (s *SubscriptionPaginatedList) GetData() []*Subscription {
 }
 
 func (s *SubscriptionPaginatedList) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -48891,6 +52720,9 @@ func (s *SubscriptionPaginatedList) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionPaginatedList) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -48972,6 +52804,9 @@ func (s *SubscriptionPayment) GetCustomFields() []*CustomField {
 }
 
 func (s *SubscriptionPayment) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49052,6 +52887,9 @@ func (s *SubscriptionPayment) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionPayment) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49116,6 +52954,9 @@ func (s *SubscriptionPaymentOrder) GetBreakdown() *SubscriptionOrderBreakdown {
 }
 
 func (s *SubscriptionPaymentOrder) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49182,6 +53023,9 @@ func (s *SubscriptionPaymentOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionPaymentOrder) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49238,6 +53082,9 @@ func (s *SubscriptionPaymentOrderBase) GetDescription() *string {
 }
 
 func (s *SubscriptionPaymentOrderBase) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49297,6 +53144,9 @@ func (s *SubscriptionPaymentOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionPaymentOrderBase) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49361,6 +53211,9 @@ func (s *SubscriptionPaymentOrderRequest) GetBreakdown() *SubscriptionOrderBreak
 }
 
 func (s *SubscriptionPaymentOrderRequest) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49427,6 +53280,9 @@ func (s *SubscriptionPaymentOrderRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionPaymentOrderRequest) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49482,6 +53338,9 @@ func (s *SubscriptionRecurringOrder) GetBreakdown() *SubscriptionOrderBreakdown 
 }
 
 func (s *SubscriptionRecurringOrder) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49541,6 +53400,9 @@ func (s *SubscriptionRecurringOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionRecurringOrder) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49586,6 +53448,9 @@ func (s *SubscriptionRecurringOrderBase) GetDescription() *string {
 }
 
 func (s *SubscriptionRecurringOrderBase) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49638,6 +53503,9 @@ func (s *SubscriptionRecurringOrderBase) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionRecurringOrderBase) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49694,6 +53562,9 @@ func (s *SubscriptionRecurringOrderRequest) GetBreakdown() *SubscriptionOrderBre
 }
 
 func (s *SubscriptionRecurringOrderRequest) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49753,6 +53624,9 @@ func (s *SubscriptionRecurringOrderRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionRecurringOrderRequest) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -49825,6 +53699,9 @@ func (s *SubscriptionState) GetOutstandingInvoices() *int {
 }
 
 func (s *SubscriptionState) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -49899,6 +53776,9 @@ func (s *SubscriptionState) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SubscriptionState) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -50071,6 +53951,9 @@ func (s *Surcharge) GetPercentage() *float64 {
 }
 
 func (s *Surcharge) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -50130,6 +54013,9 @@ func (s *Surcharge) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Surcharge) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -50196,6 +54082,9 @@ func (s *Surcharging) GetDisclosure() *string {
 }
 
 func (s *Surcharging) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -50262,6 +54151,9 @@ func (s *Surcharging) MarshalJSON() ([]byte, error) {
 }
 
 func (s *Surcharging) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -50351,6 +54243,9 @@ func (s *SwipedCardDetails) GetEbtDetails() *EbtDetailsWithVoucher {
 }
 
 func (s *SwipedCardDetails) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
 	return s.extraProperties
 }
 
@@ -50431,6 +54326,9 @@ func (s *SwipedCardDetails) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SwipedCardDetails) String() string {
+	if s == nil {
+		return "<nil>"
+	}
 	if len(s.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
 			return value
@@ -50837,6 +54735,9 @@ func (t *TaxAmount) GetName() string {
 }
 
 func (t *TaxAmount) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -50889,6 +54790,9 @@ func (t *TaxAmount) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TaxAmount) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -50943,6 +54847,9 @@ func (t *TaxRate) GetName() string {
 }
 
 func (t *TaxRate) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51002,6 +54909,9 @@ func (t *TaxRate) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TaxRate) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51118,6 +55028,9 @@ func (t *TerminalOrder) GetLastModifiedDate() *time.Time {
 }
 
 func (t *TerminalOrder) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51217,6 +55130,9 @@ func (t *TerminalOrder) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TerminalOrder) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51327,6 +55243,9 @@ func (t *TerminalOrderOrderItemsItem) GetLinks() []*ProcessingTerminalSummary {
 }
 
 func (t *TerminalOrderOrderItemsItem) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51407,6 +55326,9 @@ func (t *TerminalOrderOrderItemsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TerminalOrderOrderItemsItem) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51452,6 +55374,9 @@ func (t *TerminalOrderShipping) GetAddress() *TerminalOrderShippingAddress {
 }
 
 func (t *TerminalOrderShipping) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51504,6 +55429,9 @@ func (t *TerminalOrderShipping) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TerminalOrderShipping) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51619,6 +55547,9 @@ func (t *TerminalOrderShippingAddress) GetPhone() *string {
 }
 
 func (t *TerminalOrderShippingAddress) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51720,6 +55651,9 @@ func (t *TerminalOrderShippingAddress) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TerminalOrderShippingAddress) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51767,6 +55701,9 @@ func (t *TerminalOrderShippingPreferences) GetSaturdayDelivery() *bool {
 }
 
 func (t *TerminalOrderShippingPreferences) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -51819,6 +55756,9 @@ func (t *TerminalOrderShippingPreferences) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TerminalOrderShippingPreferences) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -51966,6 +55906,9 @@ func (t *ThirdPartyThreeDSecure) GetDsTransactionId() *string {
 }
 
 func (t *ThirdPartyThreeDSecure) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52032,6 +55975,9 @@ func (t *ThirdPartyThreeDSecure) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ThirdPartyThreeDSecure) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52090,6 +56036,9 @@ func (t *Tiered3) GetFees() *Tiered3Fees {
 }
 
 func (t *Tiered3) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52135,6 +56084,9 @@ func (t *Tiered3) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered3) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52169,6 +56121,9 @@ func (t *Tiered3AmexDirect) GetTransaction() Amount {
 }
 
 func (t *Tiered3AmexDirect) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52214,6 +56169,9 @@ func (t *Tiered3AmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered3AmexDirect) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52268,6 +56226,9 @@ func (t *Tiered3AmexOptBlue) GetNonQualRate() *ProcessorFee {
 }
 
 func (t *Tiered3AmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52327,6 +56288,9 @@ func (t *Tiered3AmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered3AmexOptBlue) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52403,6 +56367,9 @@ func (t *Tiered3Fees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (t *Tiered3Fees) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52476,6 +56443,9 @@ func (t *Tiered3Fees) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered3Fees) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52633,6 +56603,9 @@ func (t *Tiered4) GetFees() *Tiered4Fees {
 }
 
 func (t *Tiered4) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52678,6 +56651,9 @@ func (t *Tiered4) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered4) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52712,6 +56688,9 @@ func (t *Tiered4AmexDirect) GetTransaction() Amount {
 }
 
 func (t *Tiered4AmexDirect) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52757,6 +56736,9 @@ func (t *Tiered4AmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered4AmexDirect) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52811,6 +56793,9 @@ func (t *Tiered4AmexOptBlue) GetNonQualRate() *ProcessorFee {
 }
 
 func (t *Tiered4AmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -52870,6 +56855,9 @@ func (t *Tiered4AmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered4AmexOptBlue) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -52946,6 +56934,9 @@ func (t *Tiered4Fees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (t *Tiered4Fees) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53019,6 +57010,9 @@ func (t *Tiered4Fees) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered4Fees) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53176,6 +57170,9 @@ func (t *Tiered6) GetFees() *Tiered6Fees {
 }
 
 func (t *Tiered6) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53221,6 +57218,9 @@ func (t *Tiered6) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered6) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53255,6 +57255,9 @@ func (t *Tiered6AmexDirect) GetTransaction() Amount {
 }
 
 func (t *Tiered6AmexDirect) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53300,6 +57303,9 @@ func (t *Tiered6AmexDirect) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered6AmexDirect) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53354,6 +57360,9 @@ func (t *Tiered6AmexOptBlue) GetNonQualRate() *ProcessorFee {
 }
 
 func (t *Tiered6AmexOptBlue) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53413,6 +57422,9 @@ func (t *Tiered6AmexOptBlue) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered6AmexOptBlue) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53489,6 +57501,9 @@ func (t *Tiered6Fees) GetSpecialityCards() *SpecialityCards {
 }
 
 func (t *Tiered6Fees) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53562,6 +57577,9 @@ func (t *Tiered6Fees) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tiered6Fees) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53796,6 +57814,9 @@ func (t *Tip) GetPercentage() *float64 {
 }
 
 func (t *Tip) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53862,6 +57883,9 @@ func (t *Tip) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tip) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -53922,6 +57946,9 @@ func (t *TipProcessingDisabled) GetEnabled() bool {
 }
 
 func (t *TipProcessingDisabled) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -53967,6 +57994,9 @@ func (t *TipProcessingDisabled) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TipProcessingDisabled) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -54032,6 +58062,9 @@ func (t *TipProcessingEnabled) GetSuggestedTips() *TipProcessingEnabledSuggested
 }
 
 func (t *TipProcessingEnabled) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -54098,6 +58131,9 @@ func (t *TipProcessingEnabled) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TipProcessingEnabled) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -54143,6 +58179,9 @@ func (t *TipProcessingEnabledSuggestedTips) GetTipPercentages() []string {
 }
 
 func (t *TipProcessingEnabledSuggestedTips) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -54195,6 +58234,9 @@ func (t *TipProcessingEnabledSuggestedTips) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TipProcessingEnabledSuggestedTips) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -54440,6 +58482,9 @@ func (t *Transaction) GetAuthorization() *AuthorizationSummary {
 }
 
 func (t *Transaction) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -54606,6 +58651,9 @@ func (t *Transaction) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Transaction) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -54707,6 +58755,9 @@ func (t *TransactionInterchange) GetTransactionFee() *int {
 }
 
 func (t *TransactionInterchange) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -54759,6 +58810,9 @@ func (t *TransactionInterchange) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TransactionInterchange) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -54893,6 +58947,9 @@ func (t *TransactionResult) GetCardSchemeReferenceId() *string {
 }
 
 func (t *TransactionResult) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -55001,6 +59058,9 @@ func (t *TransactionResult) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TransactionResult) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -55320,6 +59380,9 @@ func (t *TransactionSummary) GetLink() *Link {
 }
 
 func (t *TransactionSummary) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -55408,6 +59471,9 @@ func (t *TransactionSummary) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TransactionSummary) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -55557,6 +59623,9 @@ func (t *Tsys) GetTerminal() *TsysTerminal {
 }
 
 func (t *Tsys) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -55609,6 +59678,9 @@ func (t *Tsys) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Tsys) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -55714,6 +59786,9 @@ func (t *TsysMerchant) GetLocationNumber() *string {
 }
 
 func (t *TsysMerchant) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -55808,6 +59883,9 @@ func (t *TsysMerchant) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TsysMerchant) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -55903,6 +59981,9 @@ func (t *TsysTerminal) GetCardPresentAllowed() *bool {
 }
 
 func (t *TsysTerminal) GetExtraProperties() map[string]interface{} {
+	if t == nil {
+		return nil
+	}
 	return t.extraProperties
 }
 
@@ -55990,6 +60071,9 @@ func (t *TsysTerminal) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TsysTerminal) String() string {
+	if t == nil {
+		return "<nil>"
+	}
 	if len(t.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(t.rawJSON); err == nil {
 			return value
@@ -56702,6 +60786,9 @@ func (v *Voucher) GetSerialNumber() string {
 }
 
 func (v *Voucher) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
 	return v.extraProperties
 }
 
@@ -56754,6 +60841,9 @@ func (v *Voucher) MarshalJSON() ([]byte, error) {
 }
 
 func (v *Voucher) String() string {
+	if v == nil {
+		return "<nil>"
+	}
 	if len(v.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
 			return value
@@ -56809,6 +60899,9 @@ func (w *Webhook) GetSupportEmailAddress() string {
 }
 
 func (w *Webhook) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
 	return w.extraProperties
 }
 
@@ -56868,6 +60961,9 @@ func (w *Webhook) MarshalJSON() ([]byte, error) {
 }
 
 func (w *Webhook) String() string {
+	if w == nil {
+		return "<nil>"
+	}
 	if len(w.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
 			return value
@@ -56941,6 +61037,9 @@ func (f *FiveHundred) GetErrors() []*FiveHundredErrorsItem {
 }
 
 func (f *FiveHundred) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57014,6 +61113,9 @@ func (f *FiveHundred) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FiveHundred) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57048,6 +61150,9 @@ func (f *FiveHundredErrorsItem) GetMessage() *string {
 }
 
 func (f *FiveHundredErrorsItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57093,6 +61198,9 @@ func (f *FiveHundredErrorsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FiveHundredErrorsItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57166,6 +61274,9 @@ func (f *FourHundred) GetErrors() []*FourHundredErrorsItem {
 }
 
 func (f *FourHundred) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57239,6 +61350,9 @@ func (f *FourHundred) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundred) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57293,6 +61407,9 @@ func (f *FourHundredErrorsItem) GetMessage() *string {
 }
 
 func (f *FourHundredErrorsItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57352,6 +61469,9 @@ func (f *FourHundredErrorsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredErrorsItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57416,6 +61536,9 @@ func (f *FourHundredFifteen) GetDetail() string {
 }
 
 func (f *FourHundredFifteen) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57482,6 +61605,9 @@ func (f *FourHundredFifteen) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredFifteen) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57556,6 +61682,9 @@ func (f *FourHundredFour) GetResource() *string {
 }
 
 func (f *FourHundredFour) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57629,6 +61758,9 @@ func (f *FourHundredFour) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredFour) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57721,6 +61853,9 @@ func (f *FourHundredNine) GetLink() *Link {
 }
 
 func (f *FourHundredNine) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57808,6 +61943,9 @@ func (f *FourHundredNine) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredNine) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57862,6 +62000,9 @@ func (f *FourHundredNineErrorsItem) GetMessage() *string {
 }
 
 func (f *FourHundredNineErrorsItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -57921,6 +62062,9 @@ func (f *FourHundredNineErrorsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredNineErrorsItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -57985,6 +62129,9 @@ func (f *FourHundredOne) GetDetail() string {
 }
 
 func (f *FourHundredOne) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -58051,6 +62198,9 @@ func (f *FourHundredOne) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredOne) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -58115,6 +62265,9 @@ func (f *FourHundredSix) GetDetail() string {
 }
 
 func (f *FourHundredSix) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -58181,6 +62334,9 @@ func (f *FourHundredSix) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredSix) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -58245,6 +62401,9 @@ func (f *FourHundredThirteen) GetDetail() string {
 }
 
 func (f *FourHundredThirteen) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -58311,6 +62470,9 @@ func (f *FourHundredThirteen) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredThirteen) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value
@@ -58395,6 +62557,9 @@ func (f *FourHundredThree) GetResource() *string {
 }
 
 func (f *FourHundredThree) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -58475,6 +62640,9 @@ func (f *FourHundredThree) MarshalJSON() ([]byte, error) {
 }
 
 func (f *FourHundredThree) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value

@@ -79,6 +79,9 @@ func (f *Funding) GetFundingAccounts() []*FundingAccountSummary {
 }
 
 func (f *Funding) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
 	return f.extraProperties
 }
 
@@ -152,6 +155,9 @@ func (f *Funding) MarshalJSON() ([]byte, error) {
 }
 
 func (f *Funding) String() string {
+	if f == nil {
+		return "<nil>"
+	}
 	if len(f.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
 			return value

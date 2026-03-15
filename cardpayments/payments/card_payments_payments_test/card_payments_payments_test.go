@@ -24,11 +24,11 @@ func VerifyRequestCount(
 	queryParams map[string]string,
 	expected int,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	wiremockURL := os.Getenv("WIREMOCK_URL")
+	if wiremockURL == "" {
+		wiremockURL = "http://localhost:8080"
 	}
-	WiremockAdminURL := "http://localhost:" + wiremockPort + "/__admin"
+	WiremockAdminURL := wiremockURL + "/__admin"
 	var reqBody bytes.Buffer
 	reqBody.WriteString(`{"method":"`)
 	reqBody.WriteString(method)
@@ -66,11 +66,10 @@ func VerifyRequestCount(
 func TestCardPaymentsPaymentsListWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -132,17 +131,16 @@ func TestCardPaymentsPaymentsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCardPaymentsPaymentsListWithWireMock", "GET", "/payments", map[string]string{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "operator": "Jane", "cardholderName": "Sarah%20Hazel%20Hopper", "first6": "453985", "last4": "7062", "tender": "ebt", "dateFrom": "2024-07-01T15:30:00Z", "dateTo": "2024-07-03T15:30:00Z", "settlementState": "settled", "settlementDate": "2024-07-02", "paymentLinkId": "JZURRJBUPS", "before": "2571", "after": "8516", "limit": "1"}, 1)
+	VerifyRequestCount(t, "TestCardPaymentsPaymentsListWithWireMock", "GET", "/payments", map[string]string{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "operator": "Jane", "cardholderName": "Sarah%20Hazel%20Hopper", "first6": "453985", "last4": "7062", "tender": "ebt", "dateFrom": "2024-07-01T15:30:00.000Z", "dateTo": "2024-07-03T15:30:00.000Z", "settlementState": "settled", "settlementDate": "2024-07-02", "paymentLinkId": "JZURRJBUPS", "before": "2571", "after": "8516", "limit": "1"}, 1)
 }
 
 func TestCardPaymentsPaymentsCreateWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -154,16 +152,12 @@ func TestCardPaymentsPaymentsCreateWithWireMock(
 			"Jane",
 		),
 		Order: &payroc.PaymentOrderRequest{
-			OrderId: payroc.String(
-				"OrderRef6543",
-			),
+			OrderId: "OrderRef6543",
 			Description: payroc.String(
 				"Large Pepperoni Pizza",
 			),
-			Amount: payroc.Int64(
-				int64(4999),
-			),
-			Currency: payroc.CurrencyUsd.Ptr(),
+			Amount:   int64(4999),
+			Currency: payroc.CurrencyUsd,
 		},
 		Customer: &payroc.Customer{
 			FirstName: payroc.String(
@@ -239,11 +233,10 @@ func TestCardPaymentsPaymentsCreateWithWireMock(
 func TestCardPaymentsPaymentsRetrieveWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -265,11 +258,10 @@ func TestCardPaymentsPaymentsRetrieveWithWireMock(
 func TestCardPaymentsPaymentsAdjustWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)
@@ -302,11 +294,10 @@ func TestCardPaymentsPaymentsAdjustWithWireMock(
 func TestCardPaymentsPaymentsCaptureWithWireMock(
 	t *testing.T,
 ) {
-	wiremockPort := os.Getenv("WIREMOCK_PORT")
-	if wiremockPort == "" {
-		wiremockPort = "8080"
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
 	}
-	WireMockBaseURL := "http://localhost:" + wiremockPort
 	client := client.NewPayrocClient(
 		option.WithBaseURL(WireMockBaseURL),
 	)

@@ -674,6 +674,9 @@ func (l *ListAchDepositFeesSettlementResponse) GetData() []*papisdkgo.AchDeposit
 }
 
 func (l *ListAchDepositFeesSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -747,6 +750,9 @@ func (l *ListAchDepositFeesSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListAchDepositFeesSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -823,6 +829,9 @@ func (l *ListAchDepositsSettlementResponse) GetData() []*papisdkgo.AchDeposit {
 }
 
 func (l *ListAchDepositsSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -896,6 +905,9 @@ func (l *ListAchDepositsSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListAchDepositsSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -972,6 +984,9 @@ func (l *ListAuthorizationsSettlementResponse) GetData() []*papisdkgo.Authorizat
 }
 
 func (l *ListAuthorizationsSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -1045,6 +1060,9 @@ func (l *ListAuthorizationsSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListAuthorizationsSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -1121,6 +1139,9 @@ func (l *ListBatchesSettlementResponse) GetData() []*papisdkgo.Batch {
 }
 
 func (l *ListBatchesSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -1194,6 +1215,9 @@ func (l *ListBatchesSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListBatchesSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -1270,6 +1294,9 @@ func (l *ListDisputesSettlementResponse) GetData() []*papisdkgo.Dispute {
 }
 
 func (l *ListDisputesSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -1343,6 +1370,9 @@ func (l *ListDisputesSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListDisputesSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -1441,6 +1471,9 @@ func (l *ListTransactionsSettlementResponse) GetData() []*papisdkgo.Transaction 
 }
 
 func (l *ListTransactionsSettlementResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -1514,6 +1547,9 @@ func (l *ListTransactionsSettlementResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListTransactionsSettlementResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value

@@ -216,6 +216,9 @@ func (l *ListFundingActivityResponse) GetData() []*papisdkgo.ActivityRecord {
 }
 
 func (l *ListFundingActivityResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
 	return l.extraProperties
 }
 
@@ -289,6 +292,9 @@ func (l *ListFundingActivityResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListFundingActivityResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
 	if len(l.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
 			return value
@@ -365,6 +371,9 @@ func (r *RetrieveBalanceFundingActivityResponse) GetData() []*papisdkgo.Merchant
 }
 
 func (r *RetrieveBalanceFundingActivityResponse) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
 	return r.extraProperties
 }
 
@@ -438,6 +447,9 @@ func (r *RetrieveBalanceFundingActivityResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (r *RetrieveBalanceFundingActivityResponse) String() string {
+	if r == nil {
+		return "<nil>"
+	}
 	if len(r.rawJSON) > 0 {
 		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
 			return value
