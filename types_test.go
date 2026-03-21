@@ -29321,7 +29321,7 @@ func TestSettersEventSubscription(t *testing.T) {
 
 	t.Run("SetMetadata", func(t *testing.T) {
 		obj := &EventSubscription{}
-		var fernTestValueMetadata map[string]interface{}
+		var fernTestValueMetadata map[string]any
 		obj.SetMetadata(fernTestValueMetadata)
 		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
 		assert.NotNil(t, obj.explicitFields)
@@ -29489,7 +29489,7 @@ func TestGettersEventSubscription(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EventSubscription{}
-		var expected map[string]interface{}
+		var expected map[string]any
 		obj.Metadata = expected
 
 		// Act & Assert
@@ -29680,7 +29680,7 @@ func TestSettersMarkExplicitEventSubscription(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EventSubscription{}
-		var fernTestValueMetadata map[string]interface{}
+		var fernTestValueMetadata map[string]any
 
 		// Act
 		obj.SetMetadata(fernTestValueMetadata)
@@ -57234,7 +57234,7 @@ func TestSettersPatchAdd(t *testing.T) {
 
 	t.Run("SetValue", func(t *testing.T) {
 		obj := &PatchAdd{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 		obj.SetValue(fernTestValueValue)
 		assert.Equal(t, fernTestValueValue, obj.Value)
 		assert.NotNil(t, obj.explicitFields)
@@ -57270,7 +57270,7 @@ func TestGettersPatchAdd(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchAdd{}
-		var expected interface{}
+		var expected any
 		obj.Value = expected
 
 		// Act & Assert
@@ -57327,7 +57327,7 @@ func TestSettersMarkExplicitPatchAdd(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchAdd{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 
 		// Act
 		obj.SetValue(fernTestValueValue)
@@ -57928,7 +57928,7 @@ func TestSettersPatchReplace(t *testing.T) {
 
 	t.Run("SetValue", func(t *testing.T) {
 		obj := &PatchReplace{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 		obj.SetValue(fernTestValueValue)
 		assert.Equal(t, fernTestValueValue, obj.Value)
 		assert.NotNil(t, obj.explicitFields)
@@ -57964,7 +57964,7 @@ func TestGettersPatchReplace(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchReplace{}
-		var expected interface{}
+		var expected any
 		obj.Value = expected
 
 		// Act & Assert
@@ -58021,7 +58021,7 @@ func TestSettersMarkExplicitPatchReplace(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchReplace{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 
 		// Act
 		obj.SetValue(fernTestValueValue)
@@ -58061,7 +58061,7 @@ func TestSettersPatchTest(t *testing.T) {
 
 	t.Run("SetValue", func(t *testing.T) {
 		obj := &PatchTest{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 		obj.SetValue(fernTestValueValue)
 		assert.Equal(t, fernTestValueValue, obj.Value)
 		assert.NotNil(t, obj.explicitFields)
@@ -58097,7 +58097,7 @@ func TestGettersPatchTest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchTest{}
-		var expected interface{}
+		var expected any
 		obj.Value = expected
 
 		// Act & Assert
@@ -58154,7 +58154,7 @@ func TestSettersMarkExplicitPatchTest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &PatchTest{}
-		var fernTestValueValue interface{}
+		var fernTestValueValue any
 
 		// Act
 		obj.SetValue(fernTestValueValue)
