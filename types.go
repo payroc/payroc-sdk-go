@@ -15885,7 +15885,7 @@ type EventSubscription struct {
 	// Array of polymorphic notification objects that contain information about how we contact you when an event occurs.
 	Notifications []*Notification `json:"notifications" url:"notifications"`
 	// Object that you can send to include custom data in the request. For more information about how to use metadata, go to [Metadata](https://docs.payroc.com/api/metadata).
-	Metadata map[string]interface{} `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Metadata map[string]any `json:"metadata,omitempty" url:"metadata,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -15929,7 +15929,7 @@ func (e *EventSubscription) GetNotifications() []*Notification {
 	return e.Notifications
 }
 
-func (e *EventSubscription) GetMetadata() map[string]interface{} {
+func (e *EventSubscription) GetMetadata() map[string]any {
 	if e == nil {
 		return nil
 	}
@@ -15987,7 +15987,7 @@ func (e *EventSubscription) SetNotifications(notifications []*Notification) {
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EventSubscription) SetMetadata(metadata map[string]interface{}) {
+func (e *EventSubscription) SetMetadata(metadata map[string]any) {
 	e.Metadata = metadata
 	e.require(eventSubscriptionFieldMetadata)
 }
@@ -30675,8 +30675,8 @@ var (
 type PatchAdd struct {
 	// Location where you want to add the value.
 	// The format for this value is JSON Pointer.
-	Path  string      `json:"path" url:"path"`
-	Value interface{} `json:"value" url:"value"`
+	Path  string `json:"path" url:"path"`
+	Value any    `json:"value" url:"value"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -30692,7 +30692,7 @@ func (p *PatchAdd) GetPath() string {
 	return p.Path
 }
 
-func (p *PatchAdd) GetValue() interface{} {
+func (p *PatchAdd) GetValue() any {
 	if p == nil {
 		return nil
 	}
@@ -30722,7 +30722,7 @@ func (p *PatchAdd) SetPath(path string) {
 
 // SetValue sets the Value field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchAdd) SetValue(value interface{}) {
+func (p *PatchAdd) SetValue(value any) {
 	p.Value = value
 	p.require(patchAddFieldValue)
 }
@@ -31289,8 +31289,8 @@ var (
 type PatchReplace struct {
 	// Location of the value that you want to replace.
 	// The format for this value is JSON Pointer.
-	Path  string      `json:"path" url:"path"`
-	Value interface{} `json:"value" url:"value"`
+	Path  string `json:"path" url:"path"`
+	Value any    `json:"value" url:"value"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -31306,7 +31306,7 @@ func (p *PatchReplace) GetPath() string {
 	return p.Path
 }
 
-func (p *PatchReplace) GetValue() interface{} {
+func (p *PatchReplace) GetValue() any {
 	if p == nil {
 		return nil
 	}
@@ -31336,7 +31336,7 @@ func (p *PatchReplace) SetPath(path string) {
 
 // SetValue sets the Value field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchReplace) SetValue(value interface{}) {
+func (p *PatchReplace) SetValue(value any) {
 	p.Value = value
 	p.require(patchReplaceFieldValue)
 }
@@ -31395,8 +31395,8 @@ var (
 type PatchTest struct {
 	// Location of the value that you want to test.
 	// The format for this value is JSON Pointer.
-	Path  string      `json:"path" url:"path"`
-	Value interface{} `json:"value" url:"value"`
+	Path  string `json:"path" url:"path"`
+	Value any    `json:"value" url:"value"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -31412,7 +31412,7 @@ func (p *PatchTest) GetPath() string {
 	return p.Path
 }
 
-func (p *PatchTest) GetValue() interface{} {
+func (p *PatchTest) GetValue() any {
 	if p == nil {
 		return nil
 	}
@@ -31442,7 +31442,7 @@ func (p *PatchTest) SetPath(path string) {
 
 // SetValue sets the Value field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (p *PatchTest) SetValue(value interface{}) {
+func (p *PatchTest) SetValue(value any) {
 	p.Value = value
 	p.require(patchTestFieldValue)
 }

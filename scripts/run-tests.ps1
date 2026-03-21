@@ -6,9 +6,28 @@ param(
     [string]$WiremockUrl = $env:WIREMOCK_URL
 )
 
+$ComposeFile = "wiremock/docker-compose.test.yml"
+
+# If WIREMOCK_URL is not set, try to discover the dynamic port from docker-compose
 if (-not $WiremockUrl) {
-    $WiremockUrl = "http://localhost:8080"
+    if (Test-Path $ComposeFile) {
+        try {
+            $PortOutput = docker compose -f $ComposeFile port wiremock 8080 2>$null
+            if ($PortOutput) {
+                $Port = ($PortOutput -split ':')[-1]
+                $WiremockUrl = "http://localhost:$Port"
+                Write-Host "Discovered WireMock on dynamic port: $WiremockUrl"
+            }
+        } catch {
+            # Ignore errors from docker compose port (e.g., container not running)
+        }
+    }
+    if (-not $WiremockUrl) {
+        $WiremockUrl = "http://localhost:8080"
+    }
 }
+
+$env:WIREMOCK_URL = $WiremockUrl
 
 Write-Host "Resetting WireMock request journal at $WiremockUrl..."
 try {

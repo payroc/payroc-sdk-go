@@ -1,5 +1,8 @@
 # Payroc API Go SDK
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/payroc/payroc-sdk-go.svg)](https://pkg.go.dev/github.com/payroc/payroc-sdk-go)
+[![Go Report Card](https://goreportcard.com/badge/github.com/payroc/payroc-sdk-go)](https://goreportcard.com/report/github.com/payroc/payroc-sdk-go)
+
 The Payroc API Go SDK provides convenient access to the Payroc API from Go.
 
 ## Contents

@@ -82,11 +82,11 @@ func (c *ContentTooLargeError) Unwrap() error {
 // Do not have permissions to perform this action
 type ForbiddenError struct {
 	*core.APIError
-	Body interface{}
+	Body any
 }
 
 func (f *ForbiddenError) UnmarshalJSON(data []byte) error {
-	var body interface{}
+	var body any
 	if err := json.Unmarshal(data, &body); err != nil {
 		return err
 	}
