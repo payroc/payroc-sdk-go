@@ -1251,6 +1251,8 @@ type AchPayload struct {
 	// - `tel` – Telephone transaction.
 	// - `ccd` – Corporate credit card or debit card transaction.
 	// - `ppd` – Pre-arranged transaction.
+	//
+	// **Note:** This field is mandatory for ACH payments and unreferenced refunds.
 	SecCode *AchPayloadSecCode `json:"secCode,omitempty" url:"secCode,omitempty"`
 	// Customer's name.
 	NameOnAccount string `json:"nameOnAccount" url:"nameOnAccount"`
@@ -1424,6 +1426,8 @@ func (a AchPayloadAccountType) Ptr() *AchPayloadAccountType {
 // - `tel` – Telephone transaction.
 // - `ccd` – Corporate credit card or debit card transaction.
 // - `ppd` – Pre-arranged transaction.
+//
+// **Note:** This field is mandatory for ACH payments and unreferenced refunds.
 type AchPayloadSecCode string
 
 const (
@@ -48637,6 +48641,8 @@ type SecureTokenPayload struct {
 	// - `tel` – Telephone transaction.
 	// - `ccd` – Corporate credit card or debit card transaction.
 	// - `ppd` – Pre-arranged transaction.
+	//
+	// **Note:** This field is mandatory when the secure token represents ACH bank account details.
 	SecCode *SecureTokenPayloadSecCode `json:"secCode,omitempty" url:"secCode,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -48775,6 +48781,8 @@ func (s SecureTokenPayloadAccountType) Ptr() *SecureTokenPayloadAccountType {
 // - `tel` – Telephone transaction.
 // - `ccd` – Corporate credit card or debit card transaction.
 // - `ppd` – Pre-arranged transaction.
+//
+// **Note:** This field is mandatory when the secure token represents ACH bank account details.
 type SecureTokenPayloadSecCode string
 
 const (
@@ -51067,6 +51075,8 @@ type SingleUseTokenPayload struct {
 	// - `tel` – Telephone transaction.
 	// - `ccd` – Corporate credit card or debit card transaction.
 	// - `ppd` – Pre-arranged transaction.
+	//
+	// **Note:** This field is mandatory when the single-use token represents ACH bank account details.
 	SecCode *SingleUseTokenPayloadSecCode `json:"secCode,omitempty" url:"secCode,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -51355,6 +51365,8 @@ func (s *SingleUseTokenPayloadPinDetails) validate() error {
 // - `tel` – Telephone transaction.
 // - `ccd` – Corporate credit card or debit card transaction.
 // - `ppd` – Pre-arranged transaction.
+//
+// **Note:** This field is mandatory when the single-use token represents ACH bank account details.
 type SingleUseTokenPayloadSecCode string
 
 const (
