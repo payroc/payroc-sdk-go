@@ -7,8 +7,8 @@
     "customPagerName": "PayrocPager",
     "clientName": "PayrocClient"
   },
-  "originGitCommit": "df8ac07e535641c76c018b6fac1b458437d10339",
+  "originGitCommit": "5b7b0944706ce55b310d846c0d65f4b9dcb4f8b9",
   "originGitCommitIsDirty": false,
   "invokedBy": "manual",
-  "sdkVersion": "v0.0.1433"
+  "sdkVersion": "v0.0.1445"
 }
