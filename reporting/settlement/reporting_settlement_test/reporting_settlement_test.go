@@ -6,14 +6,15 @@ import (
 	bytes "bytes"
 	context "context"
 	json "encoding/json"
+	http "net/http"
+	os "os"
+	testing "testing"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	client "github.com/payroc/payroc-sdk-go/client"
 	option "github.com/payroc/payroc-sdk-go/option"
 	reporting "github.com/payroc/payroc-sdk-go/reporting"
 	require "github.com/stretchr/testify/require"
-	http "net/http"
-	os "os"
-	testing "testing"
 )
 
 func VerifyRequestCount(
@@ -21,7 +22,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +47,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -99,7 +114,7 @@ func TestReportingSettlementListBatchesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListBatchesWithWireMock", "GET", "/batches", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2027-07-02", "merchantId": "4525644354"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListBatchesWithWireMock", "GET", "/batches", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2027-07-02", "merchantId": "4525644354"}, 1)
 }
 
 func TestReportingSettlementRetrieveBatchWithWireMock(
@@ -169,7 +184,7 @@ func TestReportingSettlementListTransactionsWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListTransactionsWithWireMock", "GET", "/transactions", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "batchId": "1", "merchantId": "4525644354", "transactionType": "Capture"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListTransactionsWithWireMock", "GET", "/transactions", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "batchId": "1", "merchantId": "4525644354", "transactionType": "Capture"}, 1)
 }
 
 func TestReportingSettlementRetrieveTransactionWithWireMock(
@@ -238,7 +253,7 @@ func TestReportingSettlementListAuthorizationsWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListAuthorizationsWithWireMock", "GET", "/authorizations", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "batchId": "1", "merchantId": "4525644354"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListAuthorizationsWithWireMock", "GET", "/authorizations", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "batchId": "1", "merchantId": "4525644354"}, 1)
 }
 
 func TestReportingSettlementRetrieveAuthorizationWithWireMock(
@@ -302,7 +317,7 @@ func TestReportingSettlementListDisputesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListDisputesWithWireMock", "GET", "/disputes", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "merchantId": "4525644354"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListDisputesWithWireMock", "GET", "/disputes", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "merchantId": "4525644354"}, 1)
 }
 
 func TestReportingSettlementListDisputesStatusesWithWireMock(
@@ -366,7 +381,7 @@ func TestReportingSettlementListAchDepositsWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListAchDepositsWithWireMock", "GET", "/ach-deposits", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "merchantId": "4525644354"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListAchDepositsWithWireMock", "GET", "/ach-deposits", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "merchantId": "4525644354"}, 1)
 }
 
 func TestReportingSettlementRetrieveAchDepositWithWireMock(
@@ -435,5 +450,5 @@ func TestReportingSettlementListAchDepositFeesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestReportingSettlementListAchDepositFeesWithWireMock", "GET", "/ach-deposit-fees", map[string]string{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "achDepositId": "1", "merchantId": "4525644354"}, 1)
+	VerifyRequestCount(t, "TestReportingSettlementListAchDepositFeesWithWireMock", "GET", "/ach-deposit-fees", map[string]interface{}{"before": "2571", "after": "8516", "limit": "1", "date": "2024-07-02", "achDepositId": "1", "merchantId": "4525644354"}, 1)
 }

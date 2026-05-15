@@ -4,6 +4,7 @@ package tokenization
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -232,6 +233,105 @@ func TestGettersSingleUseTokenRequestSource(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		var expected *papisdkgo.AchPayload
+		obj.Ach = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAch(), "getter should return the property value")
+	})
+
+	t.Run("GetAch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		obj.Ach = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SingleUseTokenRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAch() // Should return zero value
+	})
+
+	t.Run("GetPad", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		var expected *papisdkgo.PadPayload
+		obj.Pad = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPad(), "getter should return the property value")
+	})
+
+	t.Run("GetPad_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		obj.Pad = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPad(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPad_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SingleUseTokenRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPad() // Should return zero value
+	})
+
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SingleUseTokenRequestSource{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SingleUseTokenRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
 	})
 
 }

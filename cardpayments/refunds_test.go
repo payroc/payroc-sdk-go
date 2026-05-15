@@ -4,6 +4,7 @@ package cardpayments
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -406,11 +407,43 @@ func TestSettersUnreferencedRefund(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOrder", func(t *testing.T) {
+		obj := &UnreferencedRefund{}
+		var fernTestValueOrder *papisdkgo.RefundOrder
+		obj.SetOrder(fernTestValueOrder)
+		assert.Equal(t, fernTestValueOrder, obj.Order)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomer", func(t *testing.T) {
+		obj := &UnreferencedRefund{}
+		var fernTestValueCustomer *papisdkgo.Customer
+		obj.SetCustomer(fernTestValueCustomer)
+		assert.Equal(t, fernTestValueCustomer, obj.Customer)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIpAddress", func(t *testing.T) {
+		obj := &UnreferencedRefund{}
+		var fernTestValueIpAddress *papisdkgo.IpAddress
+		obj.SetIpAddress(fernTestValueIpAddress)
+		assert.Equal(t, fernTestValueIpAddress, obj.IpAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRefundMethod", func(t *testing.T) {
 		obj := &UnreferencedRefund{}
 		var fernTestValueRefundMethod *UnreferencedRefundRefundMethod
 		obj.SetRefundMethod(fernTestValueRefundMethod)
 		assert.Equal(t, fernTestValueRefundMethod, obj.RefundMethod)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomFields", func(t *testing.T) {
+		obj := &UnreferencedRefund{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+		obj.SetCustomFields(fernTestValueCustomFields)
+		assert.Equal(t, fernTestValueCustomFields, obj.CustomFields)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -541,6 +574,99 @@ func TestSettersMarkExplicitUnreferencedRefund(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefund{}
+		var fernTestValueOrder *papisdkgo.RefundOrder
+
+		// Act
+		obj.SetOrder(fernTestValueOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefund{}
+		var fernTestValueCustomer *papisdkgo.Customer
+
+		// Act
+		obj.SetCustomer(fernTestValueCustomer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIpAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefund{}
+		var fernTestValueIpAddress *papisdkgo.IpAddress
+
+		// Act
+		obj.SetIpAddress(fernTestValueIpAddress)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetRefundMethod_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -549,6 +675,37 @@ func TestSettersMarkExplicitUnreferencedRefund(t *testing.T) {
 
 		// Act
 		obj.SetRefundMethod(fernTestValueRefundMethod)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomFields_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefund{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+
+		// Act
+		obj.SetCustomFields(fernTestValueCustomFields)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1480,6 +1637,72 @@ func TestGettersRefundAdjustmentAdjustmentsItem(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RefundAdjustmentAdjustmentsItem{}
+		var expected *papisdkgo.StatusAdjustment
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RefundAdjustmentAdjustmentsItem{}
+		obj.Status = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStatus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RefundAdjustmentAdjustmentsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+	t.Run("GetCustomer", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RefundAdjustmentAdjustmentsItem{}
+		var expected *papisdkgo.CustomerAdjustment
+		obj.Customer = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCustomer(), "getter should return the property value")
+	})
+
+	t.Run("GetCustomer_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RefundAdjustmentAdjustmentsItem{}
+		obj.Customer = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCustomer(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCustomer_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RefundAdjustmentAdjustmentsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCustomer() // Should return zero value
+	})
+
 }
 
 func TestGettersUnreferencedRefundRefundMethod(t *testing.T) {
@@ -1504,6 +1727,72 @@ func TestGettersUnreferencedRefundRefundMethod(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefundRefundMethod{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefundRefundMethod{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnreferencedRefundRefundMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
+	t.Run("GetSecureToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefundRefundMethod{}
+		var expected *papisdkgo.SecureTokenPayload
+		obj.SecureToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSecureToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSecureToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnreferencedRefundRefundMethod{}
+		obj.SecureToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSecureToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSecureToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnreferencedRefundRefundMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSecureToken() // Should return zero value
 	})
 
 }

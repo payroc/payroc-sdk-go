@@ -3,11 +3,10 @@
 package option
 
 import (
-	http "net/http"
-	url "net/url"
-
 	papisdkgo "github.com/payroc/payroc-sdk-go"
 	core "github.com/payroc/payroc-sdk-go/core"
+	http "net/http"
+	url "net/url"
 )
 
 // RequestOption adapts the behavior of an individual request.
@@ -65,6 +64,15 @@ func WithMaxAttempts(attempts uint) *core.MaxAttemptsOption {
 	}
 }
 
+// WithMaxStreamBufSize configures the maximum buffer size for streaming responses.
+// This controls the maximum size of a single message (in bytes) that the stream
+// can process. By default, this is set to 1MB.
+func WithMaxStreamBufSize(size int) *core.MaxBufSizeOption {
+	return &core.MaxBufSizeOption{
+		MaxBufSize: size,
+	}
+}
+
 // WithEnvironment sets the environment for the client, which determines
 // the base URL for each endpoint.
 func WithEnvironment(environment papisdkgo.Environment) *core.EnvironmentOption {
@@ -73,17 +81,23 @@ func WithEnvironment(environment papisdkgo.Environment) *core.EnvironmentOption 
 	}
 }
 
-// WithApiKey sets the API key for the client.
+// WithApiKey sets the apiKey auth request parameter.
 func WithApiKey(apiKey string) *core.ApiKeyOption {
 	return &core.ApiKeyOption{
 		ApiKey: apiKey,
 	}
 }
 
-// WithToken sets the OAuth token directly, bypassing the client credentials flow.
-// Use this when you already have an access token.
-func WithToken(token string) *core.TokenOption {
-	return &core.TokenOption{
-		Token: token,
+// WithClientId sets the clientId auth request parameter.
+func WithClientId(clientId string) *core.ClientIdOption {
+	return &core.ClientIdOption{
+		ClientId: clientId,
+	}
+}
+
+// WithClientSecret sets the clientSecret auth request parameter.
+func WithClientSecret(clientSecret string) *core.ClientSecretOption {
+	return &core.ClientSecretOption{
+		ClientSecret: clientSecret,
 	}
 }

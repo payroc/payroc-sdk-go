@@ -27,9 +27,11 @@ type RequestOptions struct {
 	BodyProperties  map[string]interface{}
 	QueryParameters url.Values
 	MaxAttempts     uint
+	MaxBufSize      int
 	tokenGetter     TokenGetter
 	ApiKey          string
-	Token           string
+	ClientId        string
+	ClientSecret    string
 }
 
 // NewRequestOptions returns a new *RequestOptions value.
@@ -52,10 +54,7 @@ func NewRequestOptions(opts ...RequestOption) *RequestOptions {
 // for the request(s).
 func (r *RequestOptions) ToHeader() http.Header {
 	header := r.cloneHeader()
-	if r.Token != "" {
-		header.Set("Authorization", "Bearer "+r.Token)
-	}
-	if header.Get("Authorization") == "" && r.tokenGetter != nil {
+	if r.tokenGetter != nil {
 		if token, err := r.tokenGetter(); err == nil && token != "" {
 			header.Set("Authorization", "Bearer "+token)
 		}
@@ -67,7 +66,7 @@ func (r *RequestOptions) cloneHeader() http.Header {
 	headers := r.HTTPHeader.Clone()
 	headers.Set("X-Fern-Language", "Go")
 	headers.Set("X-Fern-SDK-Name", "github.com/payroc/payroc-sdk-go")
-	headers.Set("X-Fern-SDK-Version", "v0.0.3394")
+	headers.Set("X-Fern-SDK-Version", "v0.0.1433")
 	return headers
 }
 
@@ -125,6 +124,15 @@ func (m *MaxAttemptsOption) applyRequestOptions(opts *RequestOptions) {
 	opts.MaxAttempts = m.MaxAttempts
 }
 
+// MaxBufSizeOption implements the RequestOption interface.
+type MaxBufSizeOption struct {
+	MaxBufSize int
+}
+
+func (m *MaxBufSizeOption) applyRequestOptions(opts *RequestOptions) {
+	opts.MaxBufSize = m.MaxBufSize
+}
+
 // EnvironmentOption implements the RequestOption interface.
 type EnvironmentOption struct {
 	Environment interface{}
@@ -139,36 +147,29 @@ type ApiKeyOption struct {
 	ApiKey string
 }
 
-func (c *ApiKeyOption) applyRequestOptions(opts *RequestOptions) {
-	opts.ApiKey = c.ApiKey
+func (a *ApiKeyOption) applyRequestOptions(opts *RequestOptions) {
+	opts.ApiKey = a.ApiKey
 }
 
-// TokenOption implements the RequestOption interface.
-type TokenOption struct {
-	Token string
+// ClientIdOption implements the RequestOption interface.
+type ClientIdOption struct {
+	ClientId string
 }
 
-func (t *TokenOption) applyRequestOptions(opts *RequestOptions) {
-	opts.Token = t.Token
+func (c *ClientIdOption) applyRequestOptions(opts *RequestOptions) {
+	opts.ClientId = c.ClientId
 }
 
-// TokenGetterOption implements the RequestOption interface.
-type TokenGetterOption struct {
-	TokenGetter TokenGetter
+// ClientSecretOption implements the RequestOption interface.
+type ClientSecretOption struct {
+	ClientSecret string
 }
 
-func (t *TokenGetterOption) applyRequestOptions(opts *RequestOptions) {
-	opts.tokenGetter = t.TokenGetter
+func (c *ClientSecretOption) applyRequestOptions(opts *RequestOptions) {
+	opts.ClientSecret = c.ClientSecret
 }
 
-// WithTokenGetter returns a RequestOption that sets the token getter function.
-func WithTokenGetter(getter TokenGetter) *TokenGetterOption {
-	return &TokenGetterOption{
-		TokenGetter: getter,
-	}
-}
-
-// SetTokenGetter sets the token getter function for OAuth.
+// SetTokenGetter sets the token getter function for inferred auth.
 // This is an internal method and should not be called directly.
 func (r *RequestOptions) SetTokenGetter(getter TokenGetter) {
 	r.tokenGetter = getter

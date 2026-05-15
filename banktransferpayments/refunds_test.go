@@ -4,6 +4,7 @@ package banktransferpayments
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -27,11 +28,35 @@ func TestSettersBankTransferUnreferencedRefund(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOrder", func(t *testing.T) {
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueOrder *papisdkgo.BankTransferRefundOrder
+		obj.SetOrder(fernTestValueOrder)
+		assert.Equal(t, fernTestValueOrder, obj.Order)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomer", func(t *testing.T) {
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueCustomer *papisdkgo.BankTransferCustomer
+		obj.SetCustomer(fernTestValueCustomer)
+		assert.Equal(t, fernTestValueCustomer, obj.Customer)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRefundMethod", func(t *testing.T) {
 		obj := &BankTransferUnreferencedRefund{}
 		var fernTestValueRefundMethod *BankTransferUnreferencedRefundRefundMethod
 		obj.SetRefundMethod(fernTestValueRefundMethod)
 		assert.Equal(t, fernTestValueRefundMethod, obj.RefundMethod)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomFields", func(t *testing.T) {
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+		obj.SetCustomFields(fernTestValueCustomFields)
+		assert.Equal(t, fernTestValueCustomFields, obj.CustomFields)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -100,6 +125,68 @@ func TestSettersMarkExplicitBankTransferUnreferencedRefund(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueOrder *papisdkgo.BankTransferRefundOrder
+
+		// Act
+		obj.SetOrder(fernTestValueOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueCustomer *papisdkgo.BankTransferCustomer
+
+		// Act
+		obj.SetCustomer(fernTestValueCustomer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetRefundMethod_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -108,6 +195,37 @@ func TestSettersMarkExplicitBankTransferUnreferencedRefund(t *testing.T) {
 
 		// Act
 		obj.SetRefundMethod(fernTestValueRefundMethod)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomFields_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefund{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+
+		// Act
+		obj.SetCustomFields(fernTestValueCustomFields)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1043,6 +1161,72 @@ func TestGettersBankTransferUnreferencedRefundRefundMethod(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefundRefundMethod{}
+		var expected *papisdkgo.AchPayload
+		obj.Ach = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAch(), "getter should return the property value")
+	})
+
+	t.Run("GetAch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefundRefundMethod{}
+		obj.Ach = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BankTransferUnreferencedRefundRefundMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAch() // Should return zero value
+	})
+
+	t.Run("GetSecureToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefundRefundMethod{}
+		var expected *papisdkgo.SecureTokenPayload
+		obj.SecureToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSecureToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSecureToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankTransferUnreferencedRefundRefundMethod{}
+		obj.SecureToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSecureToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSecureToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BankTransferUnreferencedRefundRefundMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSecureToken() // Should return zero value
 	})
 
 }

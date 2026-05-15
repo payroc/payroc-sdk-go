@@ -4,6 +4,7 @@ package repeatpayments
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -67,6 +68,22 @@ func TestSettersSubscriptionRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSetupOrder", func(t *testing.T) {
+		obj := &SubscriptionRequest{}
+		var fernTestValueSetupOrder *papisdkgo.SubscriptionPaymentOrderRequest
+		obj.SetSetupOrder(fernTestValueSetupOrder)
+		assert.Equal(t, fernTestValueSetupOrder, obj.SetupOrder)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecurringOrder", func(t *testing.T) {
+		obj := &SubscriptionRequest{}
+		var fernTestValueRecurringOrder *papisdkgo.SubscriptionRecurringOrderRequest
+		obj.SetRecurringOrder(fernTestValueRecurringOrder)
+		assert.Equal(t, fernTestValueRecurringOrder, obj.RecurringOrder)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetStartDate", func(t *testing.T) {
 		obj := &SubscriptionRequest{}
 		var fernTestValueStartDate time.Time
@@ -96,6 +113,14 @@ func TestSettersSubscriptionRequest(t *testing.T) {
 		var fernTestValuePauseCollectionFor *int
 		obj.SetPauseCollectionFor(fernTestValuePauseCollectionFor)
 		assert.Equal(t, fernTestValuePauseCollectionFor, obj.PauseCollectionFor)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomFields", func(t *testing.T) {
+		obj := &SubscriptionRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+		obj.SetCustomFields(fernTestValueCustomFields)
+		assert.Equal(t, fernTestValueCustomFields, obj.CustomFields)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -319,6 +344,68 @@ func TestSettersMarkExplicitSubscriptionRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSetupOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionRequest{}
+		var fernTestValueSetupOrder *papisdkgo.SubscriptionPaymentOrderRequest
+
+		// Act
+		obj.SetSetupOrder(fernTestValueSetupOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecurringOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionRequest{}
+		var fernTestValueRecurringOrder *papisdkgo.SubscriptionRecurringOrderRequest
+
+		// Act
+		obj.SetRecurringOrder(fernTestValueRecurringOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetStartDate_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -420,6 +507,37 @@ func TestSettersMarkExplicitSubscriptionRequest(t *testing.T) {
 
 		// Act
 		obj.SetPauseCollectionFor(fernTestValuePauseCollectionFor)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomFields_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+
+		// Act
+		obj.SetCustomFields(fernTestValueCustomFields)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1120,6 +1238,22 @@ func TestSettersSubscriptionPaymentRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOrder", func(t *testing.T) {
+		obj := &SubscriptionPaymentRequest{}
+		var fernTestValueOrder *papisdkgo.SubscriptionPaymentOrder
+		obj.SetOrder(fernTestValueOrder)
+		assert.Equal(t, fernTestValueOrder, obj.Order)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomFields", func(t *testing.T) {
+		obj := &SubscriptionPaymentRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+		obj.SetCustomFields(fernTestValueCustomFields)
+		assert.Equal(t, fernTestValueCustomFields, obj.CustomFields)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitSubscriptionPaymentRequest(t *testing.T) {
@@ -1224,6 +1358,68 @@ func TestSettersMarkExplicitSubscriptionPaymentRequest(t *testing.T) {
 
 		// Act
 		obj.SetOperator(fernTestValueOperator)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOrder_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionPaymentRequest{}
+		var fernTestValueOrder *papisdkgo.SubscriptionPaymentOrder
+
+		// Act
+		obj.SetOrder(fernTestValueOrder)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomFields_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionPaymentRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+
+		// Act
+		obj.SetCustomFields(fernTestValueCustomFields)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1439,6 +1635,39 @@ func TestGettersSubscriptionRequestPaymentMethod(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetSecureToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionRequestPaymentMethod{}
+		var expected *papisdkgo.SecureTokenPayload
+		obj.SecureToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSecureToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSecureToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriptionRequestPaymentMethod{}
+		obj.SecureToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSecureToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSecureToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SubscriptionRequestPaymentMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSecureToken() // Should return zero value
 	})
 
 }

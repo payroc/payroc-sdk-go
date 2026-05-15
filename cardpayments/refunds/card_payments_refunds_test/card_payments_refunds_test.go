@@ -6,14 +6,15 @@ import (
 	bytes "bytes"
 	context "context"
 	json "encoding/json"
+	http "net/http"
+	os "os"
+	testing "testing"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	cardpayments "github.com/payroc/payroc-sdk-go/cardpayments"
 	client "github.com/payroc/payroc-sdk-go/client"
 	option "github.com/payroc/payroc-sdk-go/option"
 	require "github.com/stretchr/testify/require"
-	http "net/http"
-	os "os"
-	testing "testing"
 )
 
 func VerifyRequestCount(
@@ -21,7 +22,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +47,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -150,6 +165,11 @@ func TestCardPaymentsRefundsListWithWireMock(
 			"7062",
 		),
 		Tender: cardpayments.ListRefundsRequestTenderEbt.Ptr(),
+		Status: []*cardpayments.ListRefundsRequestStatusItem{
+			cardpayments.ListRefundsRequestStatusItemAccepted.Ptr(),
+			cardpayments.ListRefundsRequestStatusItemReady.Ptr(),
+			cardpayments.ListRefundsRequestStatusItemComplete.Ptr(),
+		},
 		DateFrom: payroc.Time(
 			payroc.MustParseDateTime(
 				"2024-07-01T15:30:00Z",
@@ -185,7 +205,7 @@ func TestCardPaymentsRefundsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCardPaymentsRefundsListWithWireMock", "GET", "/refunds", map[string]string{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "operator": "Jane", "cardholderName": "Sarah%20Hazel%20Hopper", "first6": "453985", "last4": "7062", "tender": "ebt", "dateFrom": "2024-07-01T15:30:00.000Z", "dateTo": "2024-07-03T15:30:00.000Z", "settlementState": "settled", "settlementDate": "2024-07-02", "before": "2571", "after": "8516", "limit": "1"}, 1)
+	VerifyRequestCount(t, "TestCardPaymentsRefundsListWithWireMock", "GET", "/refunds", map[string]interface{}{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "operator": "Jane", "cardholderName": "Sarah%20Hazel%20Hopper", "first6": "453985", "last4": "7062", "tender": "ebt", "status": []string{"accepted", "ready", "complete"}, "dateFrom": "2024-07-01T15:30:00.000Z", "dateTo": "2024-07-03T15:30:00.000Z", "settlementState": "settled", "settlementDate": "2024-07-02", "before": "2571", "after": "8516", "limit": "1"}, 1)
 }
 
 func TestCardPaymentsRefundsCreateUnreferencedRefundWithWireMock(

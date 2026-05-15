@@ -34,16 +34,13 @@ func TestCreateRefund(t *testing.T) {
 	// Load processing terminal ID from environment
 	processingTerminalId := os.Getenv("TERMINAL_ID_AVS")
 
-	// Prev impl...
-	//payrocClient := client.NewPayrocClient(
-	//	option.WithApiKey(apiKey),
-	//	option.WithBaseURL(payroc.Environments.Uat.Api),
-	//)
+	// Get custom environment or fall back to UAT
+	environment := getCustomEnvironment()
 
-	// Create client configured for UAT environment
+	// Create client configured for custom or UAT environment
 	payrocClient := client.NewPayrocClient(
 		option.WithApiKey(apiKey),
-		option.WithEnvironment(payroc.Environments.Uat),
+		option.WithEnvironment(environment),
 	)
 
 	ctx := context.Background()
@@ -116,6 +113,23 @@ func TestCreateRefund(t *testing.T) {
 
 	t.Logf("Successfully created refund for payment ID: %s", refund.PaymentId)
 	t.Logf("Refund status: %s", refund.TransactionResult.Status)
+}
+
+// getCustomEnvironment returns a custom environment from environment variables or falls back to UAT
+func getCustomEnvironment() payroc.Environment {
+	apiBaseUrl := os.Getenv("PAYROC_API_BASE_URL")
+	identityBaseUrl := os.Getenv("PAYROC_IDENTITY_BASE_URL")
+
+	// If custom URLs are provided, use them
+	if apiBaseUrl != "" && identityBaseUrl != "" {
+		return payroc.Environment{
+			Api:      apiBaseUrl,
+			Identity: identityBaseUrl,
+		}
+	}
+
+	// Otherwise, fall back to UAT
+	return payroc.Environments.Uat
 }
 
 // generateIdempotencyKey generates a unique idempotency key for requests

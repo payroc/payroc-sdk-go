@@ -4,12 +4,13 @@ package subscriptions
 
 import (
 	context "context"
+	http "net/http"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	core "github.com/payroc/payroc-sdk-go/core"
 	internal "github.com/payroc/payroc-sdk-go/internal"
 	option "github.com/payroc/payroc-sdk-go/option"
 	repeatpayments "github.com/payroc/payroc-sdk-go/repeatpayments"
-	http "net/http"
 )
 
 type RawClient struct {

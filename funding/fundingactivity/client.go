@@ -4,6 +4,7 @@ package fundingactivity
 
 import (
 	context "context"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	core "github.com/payroc/payroc-sdk-go/core"
 	funding "github.com/payroc/payroc-sdk-go/funding"

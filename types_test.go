@@ -23687,6 +23687,14 @@ func TestSettersCustomizationOptions(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetClosedLoopOptions", func(t *testing.T) {
+		obj := &CustomizationOptions{}
+		var fernTestValueClosedLoopOptions *CustomizationOptionsClosedLoopOptions
+		obj.SetClosedLoopOptions(fernTestValueClosedLoopOptions)
+		assert.Equal(t, fernTestValueClosedLoopOptions, obj.ClosedLoopOptions)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersCustomizationOptions(t *testing.T) {
@@ -23756,6 +23764,39 @@ func TestGettersCustomizationOptions(t *testing.T) {
 		_ = obj.GetEntryMethod() // Should return zero value
 	})
 
+	t.Run("GetClosedLoopOptions", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptions{}
+		var expected *CustomizationOptionsClosedLoopOptions
+		obj.ClosedLoopOptions = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetClosedLoopOptions(), "getter should return the property value")
+	})
+
+	t.Run("GetClosedLoopOptions_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptions{}
+		obj.ClosedLoopOptions = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetClosedLoopOptions(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetClosedLoopOptions_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CustomizationOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetClosedLoopOptions() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitCustomizationOptions(t *testing.T) {
@@ -23819,6 +23860,96 @@ func TestSettersMarkExplicitCustomizationOptions(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetClosedLoopOptions_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptions{}
+		var fernTestValueClosedLoopOptions *CustomizationOptionsClosedLoopOptions
+
+		// Act
+		obj.SetClosedLoopOptions(fernTestValueClosedLoopOptions)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersCustomizationOptionsClosedLoopOptions(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptionsClosedLoopOptions{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CustomizationOptionsClosedLoopOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetMifare", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptionsClosedLoopOptions{}
+		var expected *ClosedLoopOptionsMiFare
+		obj.Mifare = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMifare(), "getter should return the property value")
+	})
+
+	t.Run("GetMifare_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CustomizationOptionsClosedLoopOptions{}
+		obj.Mifare = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetMifare(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetMifare_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CustomizationOptionsClosedLoopOptions
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMifare() // Should return zero value
 	})
 
 }
@@ -115214,6 +115345,39 @@ func TestJSONMarshalingChoiceRate(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingClosedLoopOptionsMiFare(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ClosedLoopOptionsMiFare{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ClosedLoopOptionsMiFare
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ClosedLoopOptionsMiFare
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ClosedLoopOptionsMiFare
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingCommonFunding(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -126222,6 +126386,22 @@ func TestStringChoiceRate(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ChoiceRate
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringClosedLoopOptionsMiFare(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClosedLoopOptionsMiFare{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClosedLoopOptionsMiFare
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -141656,6 +141836,29 @@ func TestExtraPropertiesChoiceRate(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ChoiceRate
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesClosedLoopOptionsMiFare(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ClosedLoopOptionsMiFare{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ClosedLoopOptionsMiFare
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

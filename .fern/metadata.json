@@ -1,12 +1,14 @@
 {
-  "cliVersion": "4.37.12",
+  "cliVersion": "5.23.3",
   "generatorName": "fernapi/fern-go-sdk",
-  "generatorVersion": "1.30.3",
+  "generatorVersion": "1.41.1",
   "generatorConfig": {
     "packageName": "payroc",
     "customPagerName": "PayrocPager",
     "clientName": "PayrocClient"
   },
-  "originGitCommit": "a0073a688dd10b5b50d5f9df2a5a279b63f9a010",
-  "sdkVersion": "v0.0.556"
+  "originGitCommit": "df8ac07e535641c76c018b6fac1b458437d10339",
+  "originGitCommitIsDirty": false,
+  "invokedBy": "manual",
+  "sdkVersion": "v0.0.1433"
 }

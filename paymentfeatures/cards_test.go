@@ -4,6 +4,7 @@ package paymentfeatures
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -23,6 +24,14 @@ func TestSettersBinLookup(t *testing.T) {
 		var fernTestValueAmount *int64
 		obj.SetAmount(fernTestValueAmount)
 		assert.Equal(t, fernTestValueAmount, obj.Amount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCurrency", func(t *testing.T) {
+		obj := &BinLookup{}
+		var fernTestValueCurrency *papisdkgo.Currency
+		obj.SetCurrency(fernTestValueCurrency)
+		assert.Equal(t, fernTestValueCurrency, obj.Currency)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -76,6 +85,37 @@ func TestSettersMarkExplicitBinLookup(t *testing.T) {
 
 		// Act
 		obj.SetAmount(fernTestValueAmount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCurrency_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookup{}
+		var fernTestValueCurrency *papisdkgo.Currency
+
+		// Act
+		obj.SetCurrency(fernTestValueCurrency)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -162,6 +202,14 @@ func TestSettersFxRateInquiry(t *testing.T) {
 		var fernTestValueBaseAmount int64
 		obj.SetBaseAmount(fernTestValueBaseAmount)
 		assert.Equal(t, fernTestValueBaseAmount, obj.BaseAmount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetBaseCurrency", func(t *testing.T) {
+		obj := &FxRateInquiry{}
+		var fernTestValueBaseCurrency papisdkgo.Currency
+		obj.SetBaseCurrency(fernTestValueBaseCurrency)
+		assert.Equal(t, fernTestValueBaseCurrency, obj.BaseCurrency)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -300,6 +348,37 @@ func TestSettersMarkExplicitFxRateInquiry(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetBaseCurrency_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiry{}
+		var fernTestValueBaseCurrency papisdkgo.Currency
+
+		// Act
+		obj.SetBaseCurrency(fernTestValueBaseCurrency)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPaymentMethod_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -357,6 +436,72 @@ func TestGettersBalanceInquiryCard(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiryCard{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiryCard{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BalanceInquiryCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
+	t.Run("GetSingleUseToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiryCard{}
+		var expected *papisdkgo.SingleUseTokenPayload
+		obj.SingleUseToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSingleUseToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSingleUseToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiryCard{}
+		obj.SingleUseToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSingleUseToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSingleUseToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BalanceInquiryCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSingleUseToken() // Should return zero value
+	})
+
 }
 
 func TestGettersBinLookupCard(t *testing.T) {
@@ -381,6 +526,138 @@ func TestGettersBinLookupCard(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BinLookupCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
+	t.Run("GetCardBin", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		var expected *papisdkgo.CardBinPayload
+		obj.CardBin = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCardBin(), "getter should return the property value")
+	})
+
+	t.Run("GetCardBin_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		obj.CardBin = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCardBin(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCardBin_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BinLookupCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCardBin() // Should return zero value
+	})
+
+	t.Run("GetSecureToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		var expected *papisdkgo.SecureTokenPayload
+		obj.SecureToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSecureToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSecureToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		obj.SecureToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSecureToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSecureToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BinLookupCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSecureToken() // Should return zero value
+	})
+
+	t.Run("GetDigitalWallet", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		var expected *papisdkgo.DigitalWalletPayload
+		obj.DigitalWallet = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDigitalWallet(), "getter should return the property value")
+	})
+
+	t.Run("GetDigitalWallet_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BinLookupCard{}
+		obj.DigitalWallet = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDigitalWallet(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDigitalWallet_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BinLookupCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDigitalWallet() // Should return zero value
 	})
 
 }
@@ -409,6 +686,39 @@ func TestGettersCardVerificationRequestCard(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardVerificationRequestCard{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardVerificationRequestCard{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CardVerificationRequestCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
 }
 
 func TestGettersFxRateInquiryPaymentMethod(t *testing.T) {
@@ -435,6 +745,105 @@ func TestGettersFxRateInquiryPaymentMethod(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FxRateInquiryPaymentMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
+	t.Run("GetSecureToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		var expected *papisdkgo.SecureTokenPayload
+		obj.SecureToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSecureToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSecureToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		obj.SecureToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSecureToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSecureToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FxRateInquiryPaymentMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSecureToken() // Should return zero value
+	})
+
+	t.Run("GetDigitalWallet", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		var expected *papisdkgo.DigitalWalletPayload
+		obj.DigitalWallet = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDigitalWallet(), "getter should return the property value")
+	})
+
+	t.Run("GetDigitalWallet_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FxRateInquiryPaymentMethod{}
+		obj.DigitalWallet = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDigitalWallet(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDigitalWallet_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FxRateInquiryPaymentMethod
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDigitalWallet() // Should return zero value
+	})
+
 }
 
 func TestSettersCardVerificationRequest(t *testing.T) {
@@ -459,6 +868,14 @@ func TestSettersCardVerificationRequest(t *testing.T) {
 		var fernTestValueOperator *string
 		obj.SetOperator(fernTestValueOperator)
 		assert.Equal(t, fernTestValueOperator, obj.Operator)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomer", func(t *testing.T) {
+		obj := &CardVerificationRequest{}
+		var fernTestValueCustomer *papisdkgo.Customer
+		obj.SetCustomer(fernTestValueCustomer)
+		assert.Equal(t, fernTestValueCustomer, obj.Customer)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -566,6 +983,37 @@ func TestSettersMarkExplicitCardVerificationRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCustomer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CardVerificationRequest{}
+		var fernTestValueCustomer *papisdkgo.Customer
+
+		// Act
+		obj.SetCustomer(fernTestValueCustomer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCard_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -613,6 +1061,22 @@ func TestSettersBalanceInquiry(t *testing.T) {
 		var fernTestValueOperator *string
 		obj.SetOperator(fernTestValueOperator)
 		assert.Equal(t, fernTestValueOperator, obj.Operator)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCurrency", func(t *testing.T) {
+		obj := &BalanceInquiry{}
+		var fernTestValueCurrency papisdkgo.Currency
+		obj.SetCurrency(fernTestValueCurrency)
+		assert.Equal(t, fernTestValueCurrency, obj.Currency)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomer", func(t *testing.T) {
+		obj := &BalanceInquiry{}
+		var fernTestValueCustomer *papisdkgo.Customer
+		obj.SetCustomer(fernTestValueCustomer)
+		assert.Equal(t, fernTestValueCustomer, obj.Customer)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -666,6 +1130,68 @@ func TestSettersMarkExplicitBalanceInquiry(t *testing.T) {
 
 		// Act
 		obj.SetOperator(fernTestValueOperator)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCurrency_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiry{}
+		var fernTestValueCurrency papisdkgo.Currency
+
+		// Act
+		obj.SetCurrency(fernTestValueCurrency)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BalanceInquiry{}
+		var fernTestValueCustomer *papisdkgo.Customer
+
+		// Act
+		obj.SetCustomer(fernTestValueCustomer)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
