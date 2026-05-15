@@ -39,7 +39,7 @@ func TestReadmeExample_BasicUsage(t *testing.T) {
 			Description: payroc.String(
 				"Large Pepperoni Pizza",
 			),
-			Amount: 4999,
+			Amount:   4999,
 			Currency: payroc.CurrencyUsd,
 		},
 		Customer: &payroc.Customer{
@@ -95,7 +95,7 @@ func TestReadmeExample_BasicUsage(t *testing.T) {
 			},
 		},
 		CustomFields: []*payroc.CustomField{
-			&payroc.CustomField{
+			{
 				Name:  "yourCustomField",
 				Value: "abc123",
 			},
@@ -257,7 +257,7 @@ func TestReadmeExample_PolymorphicVisitor(t *testing.T) {
 	}
 
 	handler := &CardDetailsHandler{}
-	
+
 	// Note: The visitor pattern example in README is conceptual.
 	// In actual usage, you would implement the CardPayloadCardDetailsVisitor interface
 	// and call cardDetails.Accept(handler) on a real CardPayloadCardDetails instance.

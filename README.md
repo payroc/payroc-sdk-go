@@ -140,7 +140,7 @@ func do() {
             },
         },
         CustomFields: []*payroc.CustomField{
-            &payroc.CustomField{
+            {
                 Name: "yourCustomField",
                 Value: "abc123",
             },

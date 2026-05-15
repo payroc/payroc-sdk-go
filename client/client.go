@@ -13,6 +13,7 @@ import (
 	banktransferpaymentsclient "github.com/payroc/payroc-sdk-go/banktransferpayments/client"
 	boardingclient "github.com/payroc/payroc-sdk-go/boarding/client"
 	cardpaymentsclient "github.com/payroc/payroc-sdk-go/cardpayments/client"
+	closedloopreads "github.com/payroc/payroc-sdk-go/closedloopreads"
 	core "github.com/payroc/payroc-sdk-go/core"
 	fundingclient "github.com/payroc/payroc-sdk-go/funding/client"
 	hostedfields "github.com/payroc/payroc-sdk-go/hostedfields"
@@ -31,6 +32,7 @@ type PayrocClient struct {
 	PaymentLinks         *client.Client
 	HostedFields         *hostedfields.Client
 	ApplePaySessions     *applepaysessions.Client
+	ClosedLoopReads      *closedloopreads.Client
 	Attachments          *attachments.Client
 	Auth                 *auth.Client
 	Funding              *fundingclient.Client
@@ -51,7 +53,9 @@ type PayrocClient struct {
 
 func NewPayrocClient(opts ...option.RequestOption) *PayrocClient {
 	options := core.NewRequestOptions(opts...)
-	inferredAuthProvider := core.NewInferredAuthProvider()
+	inferredAuthProvider := core.NewTokenProvider(
+		core.DefaultExpirySeconds,
+	)
 	authOptions := *options
 	authClient := auth.NewClient(
 		&authOptions,
@@ -59,17 +63,19 @@ func NewPayrocClient(opts ...option.RequestOption) *PayrocClient {
 	options.SetTokenGetter(func() (string, error) {
 		return inferredAuthProvider.GetOrFetch(func() (string, int, error) {
 			response, err := authClient.RetrieveToken(context.Background(), &payroc.RetrieveTokenAuthRequest{
-				ApiKey: options.ApiKey,
+				ApiKey:       options.ApiKey,
+				ClientId:     options.ClientId,
+				ClientSecret: options.ClientSecret,
 			})
 			if err != nil {
 				return "", 0, err
 			}
 			if response.AccessToken == "" {
 				return "", 0, errors.New(
-					"oauth response missing access token",
+					"inferred auth response missing access token",
 				)
 			}
-			expiresIn := 0
+			expiresIn := core.DefaultExpirySeconds
 			if response.ExpiresIn > 0 {
 				expiresIn = response.ExpiresIn
 			}
@@ -80,6 +86,7 @@ func NewPayrocClient(opts ...option.RequestOption) *PayrocClient {
 		PaymentLinks:         client.NewClient(options),
 		HostedFields:         hostedfields.NewClient(options),
 		ApplePaySessions:     applepaysessions.NewClient(options),
+		ClosedLoopReads:      closedloopreads.NewClient(options),
 		Attachments:          attachments.NewClient(options),
 		Auth:                 auth.NewClient(options),
 		Funding:              fundingclient.NewClient(options),

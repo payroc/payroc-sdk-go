@@ -4,6 +4,7 @@ package pricingintents
 
 import (
 	context "context"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	boarding "github.com/payroc/payroc-sdk-go/boarding"
 	core "github.com/payroc/payroc-sdk-go/core"

@@ -4,6 +4,7 @@ package boarding
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -111,11 +112,27 @@ func TestSettersCreateTerminalOrder(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTrainingProvider", func(t *testing.T) {
+		obj := &CreateTerminalOrder{}
+		var fernTestValueTrainingProvider *papisdkgo.TrainingProvider
+		obj.SetTrainingProvider(fernTestValueTrainingProvider)
+		assert.Equal(t, fernTestValueTrainingProvider, obj.TrainingProvider)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShipping", func(t *testing.T) {
 		obj := &CreateTerminalOrder{}
 		var fernTestValueShipping *CreateTerminalOrderShipping
 		obj.SetShipping(fernTestValueShipping)
 		assert.Equal(t, fernTestValueShipping, obj.Shipping)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOrderItems", func(t *testing.T) {
+		obj := &CreateTerminalOrder{}
+		var fernTestValueOrderItems []*papisdkgo.OrderItem
+		obj.SetOrderItems(fernTestValueOrderItems)
+		assert.Equal(t, fernTestValueOrderItems, obj.OrderItems)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -184,6 +201,37 @@ func TestSettersMarkExplicitCreateTerminalOrder(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetTrainingProvider_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateTerminalOrder{}
+		var fernTestValueTrainingProvider *papisdkgo.TrainingProvider
+
+		// Act
+		obj.SetTrainingProvider(fernTestValueTrainingProvider)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetShipping_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -192,6 +240,37 @@ func TestSettersMarkExplicitCreateTerminalOrder(t *testing.T) {
 
 		// Act
 		obj.SetShipping(fernTestValueShipping)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOrderItems_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateTerminalOrder{}
+		var fernTestValueOrderItems []*papisdkgo.OrderItem
+
+		// Act
+		obj.SetOrderItems(fernTestValueOrderItems)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1024,6 +1103,39 @@ func TestGettersCreateReminderProcessingAccountsRequestBody(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetPricingAgreement", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateReminderProcessingAccountsRequestBody{}
+		var expected *papisdkgo.PricingAgreementReminder
+		obj.PricingAgreement = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPricingAgreement(), "getter should return the property value")
+	})
+
+	t.Run("GetPricingAgreement_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateReminderProcessingAccountsRequestBody{}
+		obj.PricingAgreement = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPricingAgreement(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPricingAgreement_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateReminderProcessingAccountsRequestBody
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPricingAgreement() // Should return zero value
+	})
+
 }
 
 func TestGettersCreateReminderProcessingAccountsResponse(t *testing.T) {
@@ -1048,6 +1160,39 @@ func TestGettersCreateReminderProcessingAccountsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetPricingAgreement", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateReminderProcessingAccountsResponse{}
+		var expected *papisdkgo.PricingAgreementReminder
+		obj.PricingAgreement = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPricingAgreement(), "getter should return the property value")
+	})
+
+	t.Run("GetPricingAgreement_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateReminderProcessingAccountsResponse{}
+		obj.PricingAgreement = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPricingAgreement(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPricingAgreement_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateReminderProcessingAccountsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPricingAgreement() // Should return zero value
 	})
 
 }
@@ -1951,6 +2096,75 @@ func TestSettersMarkExplicitCreateTerminalOrderShippingPreferences(t *testing.T)
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersGetProcessingAccountPricingAgreementProcessingAccountsResponse(t *testing.T) {
+	t.Run("GetPricingAgreementUs40", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetProcessingAccountPricingAgreementProcessingAccountsResponse{}
+		var expected *papisdkgo.PricingAgreementUs40
+		obj.PricingAgreementUs40 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPricingAgreementUs40(), "getter should return the property value")
+	})
+
+	t.Run("GetPricingAgreementUs40_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetProcessingAccountPricingAgreementProcessingAccountsResponse{}
+		obj.PricingAgreementUs40 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPricingAgreementUs40(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPricingAgreementUs40_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetProcessingAccountPricingAgreementProcessingAccountsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPricingAgreementUs40() // Should return zero value
+	})
+
+	t.Run("GetPricingAgreementUs50", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetProcessingAccountPricingAgreementProcessingAccountsResponse{}
+		var expected *papisdkgo.PricingAgreementUs50
+		obj.PricingAgreementUs50 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPricingAgreementUs50(), "getter should return the property value")
+	})
+
+	t.Run("GetPricingAgreementUs50_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetProcessingAccountPricingAgreementProcessingAccountsResponse{}
+		obj.PricingAgreementUs50 = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPricingAgreementUs50(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPricingAgreementUs50_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetProcessingAccountPricingAgreementProcessingAccountsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPricingAgreementUs50() // Should return zero value
 	})
 
 }

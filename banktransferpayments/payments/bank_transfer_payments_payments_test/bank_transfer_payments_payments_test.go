@@ -6,14 +6,15 @@ import (
 	bytes "bytes"
 	context "context"
 	json "encoding/json"
+	http "net/http"
+	os "os"
+	testing "testing"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	banktransferpayments "github.com/payroc/payroc-sdk-go/banktransferpayments"
 	client "github.com/payroc/payroc-sdk-go/client"
 	option "github.com/payroc/payroc-sdk-go/option"
 	require "github.com/stretchr/testify/require"
-	http "net/http"
-	os "os"
-	testing "testing"
 )
 
 func VerifyRequestCount(
@@ -21,7 +22,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +47,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -84,6 +99,12 @@ func TestBankTransferPaymentsPaymentsListWithWireMock(
 		Last4: payroc.String(
 			"7890",
 		),
+		Type: []*banktransferpayments.ListPaymentsRequestTypeItem{
+			banktransferpayments.ListPaymentsRequestTypeItemPayment.Ptr(),
+		},
+		Status: []*banktransferpayments.ListPaymentsRequestStatusItem{
+			banktransferpayments.ListPaymentsRequestStatusItemReady.Ptr(),
+		},
 		DateFrom: payroc.Time(
 			payroc.MustParseDateTime(
 				"2024-07-01T00:00:00Z",
@@ -122,7 +143,7 @@ func TestBankTransferPaymentsPaymentsListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestBankTransferPaymentsPaymentsListWithWireMock", "GET", "/bank-transfer-payments", map[string]string{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "nameOnAccount": "Sarah%20Hazel%20Hopper", "last4": "7890", "dateFrom": "2024-07-01T00:00:00.000Z", "dateTo": "2024-07-31T23:59:59.000Z", "settlementState": "settled", "settlementDate": "2024-07-15", "paymentLinkId": "JZURRJBUPS", "before": "2571", "after": "8516", "limit": "1"}, 1)
+	VerifyRequestCount(t, "TestBankTransferPaymentsPaymentsListWithWireMock", "GET", "/bank-transfer-payments", map[string]interface{}{"processingTerminalId": "1234001", "orderId": "OrderRef6543", "nameOnAccount": "Sarah%20Hazel%20Hopper", "last4": "7890", "type": "payment", "status": "ready", "dateFrom": "2024-07-01T00:00:00.000Z", "dateTo": "2024-07-31T23:59:59.000Z", "settlementState": "settled", "settlementDate": "2024-07-15", "paymentLinkId": "JZURRJBUPS", "before": "2571", "after": "8516", "limit": "1"}, 1)
 }
 
 func TestBankTransferPaymentsPaymentsCreateWithWireMock(

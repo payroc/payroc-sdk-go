@@ -25,7 +25,7 @@ type HostedFieldsCreateSessionRequest struct {
 	ProcessingTerminalId string `json:"-" url:"-"`
 	// Version of the Hosted Fields JavaScript library that you are using.
 	//
-	// The current production version is `1.6.0.172441`.
+	// The current production version is `1.7.0.261471`.
 	LibVersion string `json:"libVersion" url:"-"`
 	// Indicates if a merchant wants to take a payment or tokenize a customer's payment details:
 	//

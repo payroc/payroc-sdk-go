@@ -3,7 +3,40 @@
 package reporting
 
 import (
+	payroc "github.com/payroc/payroc-sdk-go"
+	core "github.com/payroc/payroc-sdk-go/core"
 	internal "github.com/payroc/payroc-sdk-go/internal"
 )
 
-var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{}
+var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
+	400: func(apiError *core.APIError) error {
+		return &payroc.BadRequestError{
+			APIError: apiError,
+		}
+	},
+	401: func(apiError *core.APIError) error {
+		return &payroc.UnauthorizedError{
+			APIError: apiError,
+		}
+	},
+	403: func(apiError *core.APIError) error {
+		return &payroc.ForbiddenError{
+			APIError: apiError,
+		}
+	},
+	406: func(apiError *core.APIError) error {
+		return &payroc.NotAcceptableError{
+			APIError: apiError,
+		}
+	},
+	500: func(apiError *core.APIError) error {
+		return &payroc.InternalServerError{
+			APIError: apiError,
+		}
+	},
+	404: func(apiError *core.APIError) error {
+		return &payroc.NotFoundError{
+			APIError: apiError,
+		}
+	},
+}

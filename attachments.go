@@ -16,7 +16,7 @@ var (
 )
 
 type RetrieveAttachmentsRequest struct {
-	// Unique identifier of the attachment
+	// Unique identifier of the attachment.
 	AttachmentId string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

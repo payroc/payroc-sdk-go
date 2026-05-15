@@ -4,6 +4,7 @@ package paymentfeatures
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -31,6 +32,72 @@ func TestGettersBankAccountVerificationRequestBankAccount(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankAccountVerificationRequestBankAccount{}
+		var expected *papisdkgo.AchPayload
+		obj.Ach = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAch(), "getter should return the property value")
+	})
+
+	t.Run("GetAch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankAccountVerificationRequestBankAccount{}
+		obj.Ach = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BankAccountVerificationRequestBankAccount
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAch() // Should return zero value
+	})
+
+	t.Run("GetPad", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankAccountVerificationRequestBankAccount{}
+		var expected *papisdkgo.PadPayload
+		obj.Pad = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPad(), "getter should return the property value")
+	})
+
+	t.Run("GetPad_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BankAccountVerificationRequestBankAccount{}
+		obj.Pad = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPad(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPad_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *BankAccountVerificationRequestBankAccount
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPad() // Should return zero value
 	})
 
 }

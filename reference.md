@@ -632,7 +632,7 @@ client.HostedFields.Create(
 
 Version of the Hosted Fields JavaScript library that you are using.  
 
-The current production version is `1.6.0.172441`.
+The current production version is `1.7.0.261471`.
     
 </dd>
 </dl>
@@ -753,6 +753,74 @@ client.ApplePaySessions.Create(
 </dl>
 </details>
 
+## Closed-loop reads
+<details><summary><code>client.ClosedLoopReads.GetClosedLoop(ClosedLoopReadId) -> *payroc.ClosedLoopResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Use this method to retrieve information that a payment device captured from a closed-loop card.  
+
+A closed-loop card is a type of card that a customer can use only with a specific merchant. Each time a payment device captures information from a closed-loop card, we store the information as a closed-loop read.  
+
+Our gateway returns the following information from a closed-loop read:  
+-	Date that the payment device captured the information.
+-	Unstructured payload from the card.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &payroc.GetClosedLoopRequest{
+        ClosedLoopReadId: "JDN4ILZB0T",
+    }
+client.ClosedLoopReads.GetClosedLoop(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**closedLoopReadId:** `string` — Unique identifier that we assigned to the closed-loop read.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Attachments
 <details><summary><code>client.Attachments.UploadToProcessingAccount(ProcessingAccountId, request) -> *payroc.Attachment</code></summary>
 <dl>
@@ -855,9 +923,9 @@ client.Attachments.UploadToProcessingAccount(
 
 Use this method to retrieve the details of an attachment.  
 
-To retrieve the details of an attachment you need its attachmentId. Our gateway returned the attachmentId in the response of the method that you used to upload the attachment.  
+To retrieve the details of an attachment you need its attachmentId. Our gateway returned the attachmentId in the response of the [Upload Attachment to Processing Account](https://docs.payroc.com/api/schema/boarding/processing-accounts/upload-to-processing-account) method.  
 
-Our gateway returns information about the attachment, including its upload status and the entity that the attachment is linked to. Our gateway doesn't return the file that you uploaded.
+Our gateway returns information about the attachment, including its upload status and the entity that the attachment is linked to. Our gateway doesn't return the file that you uploaded.  
 </dd>
 </dl>
 </dd>
@@ -894,7 +962,7 @@ client.Attachments.Retrieve(
 <dl>
 <dd>
 
-**attachmentId:** `string` — Unique identifier of the attachment
+**attachmentId:** `string` — Unique identifier of the attachment.
     
 </dd>
 </dl>
@@ -1038,6 +1106,12 @@ request := &banktransferpayments.ListPaymentsRequest{
         Last4: payroc.String(
             "7890",
         ),
+        Type: []*banktransferpayments.ListPaymentsRequestTypeItem{
+            banktransferpayments.ListPaymentsRequestTypeItemPayment.Ptr(),
+        },
+        Status: []*banktransferpayments.ListPaymentsRequestStatusItem{
+            banktransferpayments.ListPaymentsRequestStatusItemReady.Ptr(),
+        },
         DateFrom: payroc.Time(
             payroc.MustParseDateTime(
                 "2024-07-01T00:00:00Z",
@@ -1791,6 +1865,12 @@ request := &banktransferpayments.ListRefundsRequest{
         Last4: payroc.String(
             "7062",
         ),
+        Type: []*banktransferpayments.ListRefundsRequestTypeItem{
+            banktransferpayments.ListRefundsRequestTypeItemRefund.Ptr(),
+        },
+        Status: []*banktransferpayments.ListRefundsRequestStatusItem{
+            banktransferpayments.ListRefundsRequestStatusItemReady.Ptr(),
+        },
         DateFrom: payroc.Time(
             payroc.MustParseDateTime(
                 "2024-07-01T00:00:00Z",
@@ -5620,6 +5700,19 @@ request := &cardpayments.ListPaymentsRequest{
             "7062",
         ),
         Tender: cardpayments.ListPaymentsRequestTenderEbt.Ptr(),
+        TipMode: []*cardpayments.ListPaymentsRequestTipModeItem{
+            cardpayments.ListPaymentsRequestTipModeItemNoTip.Ptr(),
+            cardpayments.ListPaymentsRequestTipModeItemPrompted.Ptr(),
+        },
+        Type: []*cardpayments.ListPaymentsRequestTypeItem{
+            cardpayments.ListPaymentsRequestTypeItemSale.Ptr(),
+            cardpayments.ListPaymentsRequestTypeItemPreAuthorization.Ptr(),
+        },
+        Status: []*cardpayments.ListPaymentsRequestStatusItem{
+            cardpayments.ListPaymentsRequestStatusItemAccepted.Ptr(),
+            cardpayments.ListPaymentsRequestStatusItemReady.Ptr(),
+            cardpayments.ListPaymentsRequestStatusItemComplete.Ptr(),
+        },
         DateFrom: payroc.Time(
             payroc.MustParseDateTime(
                 "2024-07-01T15:30:00Z",
@@ -6707,6 +6800,11 @@ request := &cardpayments.ListRefundsRequest{
             "7062",
         ),
         Tender: cardpayments.ListRefundsRequestTenderEbt.Ptr(),
+        Status: []*cardpayments.ListRefundsRequestStatusItem{
+            cardpayments.ListRefundsRequestStatusItemAccepted.Ptr(),
+            cardpayments.ListRefundsRequestStatusItemReady.Ptr(),
+            cardpayments.ListRefundsRequestStatusItemComplete.Ptr(),
+        },
         DateFrom: payroc.Time(
             payroc.MustParseDateTime(
                 "2024-07-01T15:30:00Z",

@@ -6,14 +6,15 @@ import (
 	bytes "bytes"
 	context "context"
 	json "encoding/json"
+	http "net/http"
+	os "os"
+	testing "testing"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	client "github.com/payroc/payroc-sdk-go/client"
 	option "github.com/payroc/payroc-sdk-go/option"
 	tokenization "github.com/payroc/payroc-sdk-go/tokenization"
 	require "github.com/stretchr/testify/require"
-	http "net/http"
-	os "os"
-	testing "testing"
 )
 
 func VerifyRequestCount(
@@ -21,7 +22,7 @@ func VerifyRequestCount(
 	testId string,
 	method string,
 	urlPath string,
-	queryParams map[string]string,
+	queryParams map[string]any,
 	expected int,
 ) {
 	wiremockURL := os.Getenv("WIREMOCK_URL")
@@ -46,9 +47,23 @@ func VerifyRequestCount(
 			}
 			reqBody.WriteString(`"`)
 			reqBody.WriteString(key)
-			reqBody.WriteString(`":{"equalTo":"`)
-			reqBody.WriteString(value)
-			reqBody.WriteString(`"}`)
+			switch v := value.(type) {
+			case string:
+				reqBody.WriteString(`":{"equalTo":"`)
+				reqBody.WriteString(v)
+				reqBody.WriteString(`"}`)
+			case []string:
+				reqBody.WriteString(`":{"hasExactly":[`)
+				for i, item := range v {
+					if i > 0 {
+						reqBody.WriteString(",")
+					}
+					reqBody.WriteString(`{"equalTo":"`)
+					reqBody.WriteString(item)
+					reqBody.WriteString(`"}`)
+				}
+				reqBody.WriteString(`]}`)
+			}
 			first = false
 		}
 		reqBody.WriteString("}")
@@ -115,7 +130,7 @@ func TestTokenizationSecureTokensListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestTokenizationSecureTokensListWithWireMock", "GET", "/processing-terminals/1234001/secure-tokens", map[string]string{"secureTokenId": "MREF_abc1de23-f4a5-6789-bcd0-12e345678901fa", "customerName": "Sarah%20Hazel%20Hopper", "phone": "2025550165", "email": "sarah.hopper@example.com", "token": "296753123456", "first6": "453985", "last4": "7062", "before": "2571", "after": "8516", "limit": "1"}, 1)
+	VerifyRequestCount(t, "TestTokenizationSecureTokensListWithWireMock", "GET", "/processing-terminals/1234001/secure-tokens", map[string]interface{}{"secureTokenId": "MREF_abc1de23-f4a5-6789-bcd0-12e345678901fa", "customerName": "Sarah%20Hazel%20Hopper", "phone": "2025550165", "email": "sarah.hopper@example.com", "token": "296753123456", "first6": "453985", "last4": "7062", "before": "2571", "after": "8516", "limit": "1"}, 1)
 }
 
 func TestTokenizationSecureTokensCreateWithWireMock(

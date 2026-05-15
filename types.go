@@ -9754,6 +9754,71 @@ func (c *ChoiceRate) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+type ClosedLoopOptionsMiFare struct {
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ClosedLoopOptionsMiFare) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ClosedLoopOptionsMiFare) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+func (c *ClosedLoopOptionsMiFare) UnmarshalJSON(data []byte) error {
+	type unmarshaler ClosedLoopOptionsMiFare
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ClosedLoopOptionsMiFare(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ClosedLoopOptionsMiFare) MarshalJSON() ([]byte, error) {
+	type embed ClosedLoopOptionsMiFare
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ClosedLoopOptionsMiFare) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
 var (
 	commonFundingFieldStatus                = big.NewInt(1 << 0)
 	commonFundingFieldFundingSchedule       = big.NewInt(1 << 1)
@@ -12596,8 +12661,9 @@ func (c CustomerNotificationLanguage) Ptr() *CustomerNotificationLanguage {
 
 // Object that contains available options to customize certain aspects of an instruction.
 var (
-	customizationOptionsFieldEbtDetails  = big.NewInt(1 << 0)
-	customizationOptionsFieldEntryMethod = big.NewInt(1 << 1)
+	customizationOptionsFieldEbtDetails        = big.NewInt(1 << 0)
+	customizationOptionsFieldEntryMethod       = big.NewInt(1 << 1)
+	customizationOptionsFieldClosedLoopOptions = big.NewInt(1 << 2)
 )
 
 type CustomizationOptions struct {
@@ -12607,6 +12673,8 @@ type CustomizationOptions struct {
 	// - `manualEntry` - Device prompts the merchant or cardholder to manually enter card details.
 	// - `deviceReadOrManualEntry` - Device prompts the cardholder to tap, swipe, or insert their card. The device also displays an option for the merchant or cardholder to manually enter card details.
 	EntryMethod *CustomizationOptionsEntryMethod `json:"entryMethod,omitempty" url:"entryMethod,omitempty"`
+	// Polymorphic object that indicates the type of closed-loop card that the merchant accepts.
+	ClosedLoopOptions *CustomizationOptionsClosedLoopOptions `json:"closedLoopOptions,omitempty" url:"closedLoopOptions,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -12627,6 +12695,13 @@ func (c *CustomizationOptions) GetEntryMethod() *CustomizationOptionsEntryMethod
 		return nil
 	}
 	return c.EntryMethod
+}
+
+func (c *CustomizationOptions) GetClosedLoopOptions() *CustomizationOptionsClosedLoopOptions {
+	if c == nil {
+		return nil
+	}
+	return c.ClosedLoopOptions
 }
 
 func (c *CustomizationOptions) GetExtraProperties() map[string]interface{} {
@@ -12655,6 +12730,13 @@ func (c *CustomizationOptions) SetEbtDetails(ebtDetails *EbtDetails) {
 func (c *CustomizationOptions) SetEntryMethod(entryMethod *CustomizationOptionsEntryMethod) {
 	c.EntryMethod = entryMethod
 	c.require(customizationOptionsFieldEntryMethod)
+}
+
+// SetClosedLoopOptions sets the ClosedLoopOptions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CustomizationOptions) SetClosedLoopOptions(closedLoopOptions *CustomizationOptionsClosedLoopOptions) {
+	c.ClosedLoopOptions = closedLoopOptions
+	c.require(customizationOptionsFieldClosedLoopOptions)
 }
 
 func (c *CustomizationOptions) UnmarshalJSON(data []byte) error {
@@ -12697,6 +12779,100 @@ func (c *CustomizationOptions) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+// Polymorphic object that indicates the type of closed-loop card that the merchant accepts.
+type CustomizationOptionsClosedLoopOptions struct {
+	Type   string
+	Mifare *ClosedLoopOptionsMiFare
+}
+
+func (c *CustomizationOptionsClosedLoopOptions) GetType() string {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *CustomizationOptionsClosedLoopOptions) GetMifare() *ClosedLoopOptionsMiFare {
+	if c == nil {
+		return nil
+	}
+	return c.Mifare
+}
+
+func (c *CustomizationOptionsClosedLoopOptions) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", c)
+	}
+	switch unmarshaler.Type {
+	case "mifare":
+		value := new(ClosedLoopOptionsMiFare)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Mifare = value
+	}
+	return nil
+}
+
+func (c CustomizationOptionsClosedLoopOptions) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.Mifare != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Mifare, "type", "mifare")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type CustomizationOptionsClosedLoopOptionsVisitor interface {
+	VisitMifare(*ClosedLoopOptionsMiFare) error
+}
+
+func (c *CustomizationOptionsClosedLoopOptions) Accept(visitor CustomizationOptionsClosedLoopOptionsVisitor) error {
+	if c.Mifare != nil {
+		return visitor.VisitMifare(c.Mifare)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *CustomizationOptionsClosedLoopOptions) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.Mifare != nil {
+		fields = append(fields, "mifare")
+	}
+	if len(fields) == 0 {
+		if c.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Type != "" {
+		field := fields[0]
+		if c.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Type,
+				c,
+			)
+		}
+	}
+	return nil
 }
 
 // Indicates how you want the device to capture the card details.
@@ -23762,9 +23938,9 @@ type KeyedCardDetails struct {
 	// Polymorphic object that contains payment card details that the merchant manually entered into the device.
 	//
 	// The value of the dataFormat parameter determines which variant you should use:
-	// -	`fullyEncrypted` - Some payment card details are encrypted.
-	// -	`partiallyEncrypted` - Payment card details are in plain text.
-	// -	`plainText` - All payment card details are encrypted.
+	// -	`fullyEncrypted` - All payment card details are encrypted.
+	// -	`partiallyEncrypted` - Some payment card details are encrypted.
+	// -	`plainText` - Payment card details are in plain text.
 	KeyedData *KeyedCardDetailsKeyedData `json:"keyedData" url:"keyedData"`
 	// Cardholder’s name.
 	CardholderName *string `json:"cardholderName,omitempty" url:"cardholderName,omitempty"`
@@ -23910,9 +24086,9 @@ func (k *KeyedCardDetails) String() string {
 // Polymorphic object that contains payment card details that the merchant manually entered into the device.
 //
 // The value of the dataFormat parameter determines which variant you should use:
-// -	`fullyEncrypted` - Some payment card details are encrypted.
-// -	`partiallyEncrypted` - Payment card details are in plain text.
-// -	`plainText` - All payment card details are encrypted.
+// -	`fullyEncrypted` - All payment card details are encrypted.
+// -	`partiallyEncrypted` - Some payment card details are encrypted.
+// -	`plainText` - Payment card details are in plain text.
 type KeyedCardDetailsKeyedData struct {
 	DataFormat         string
 	FullyEncrypted     *FullyEncryptedKeyedDataFormat

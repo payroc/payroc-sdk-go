@@ -4,6 +4,7 @@ package auth
 
 import (
 	context "context"
+
 	payroc "github.com/payroc/payroc-sdk-go"
 	core "github.com/payroc/payroc-sdk-go/core"
 	internal "github.com/payroc/payroc-sdk-go/internal"

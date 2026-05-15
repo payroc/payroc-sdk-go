@@ -4,6 +4,7 @@ package tokenization
 
 import (
 	json "encoding/json"
+	papisdkgo "github.com/payroc/payroc-sdk-go"
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
@@ -50,6 +51,22 @@ func TestSettersTokenizationRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCustomer", func(t *testing.T) {
+		obj := &TokenizationRequest{}
+		var fernTestValueCustomer *papisdkgo.Customer
+		obj.SetCustomer(fernTestValueCustomer)
+		assert.Equal(t, fernTestValueCustomer, obj.Customer)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIpAddress", func(t *testing.T) {
+		obj := &TokenizationRequest{}
+		var fernTestValueIpAddress *papisdkgo.IpAddress
+		obj.SetIpAddress(fernTestValueIpAddress)
+		assert.Equal(t, fernTestValueIpAddress, obj.IpAddress)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSource", func(t *testing.T) {
 		obj := &TokenizationRequest{}
 		var fernTestValueSource *TokenizationRequestSource
@@ -63,6 +80,14 @@ func TestSettersTokenizationRequest(t *testing.T) {
 		var fernTestValueThreeDSecure *TokenizationRequestThreeDSecure
 		obj.SetThreeDSecure(fernTestValueThreeDSecure)
 		assert.Equal(t, fernTestValueThreeDSecure, obj.ThreeDSecure)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCustomFields", func(t *testing.T) {
+		obj := &TokenizationRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+		obj.SetCustomFields(fernTestValueCustomFields)
+		assert.Equal(t, fernTestValueCustomFields, obj.CustomFields)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -224,6 +249,68 @@ func TestSettersMarkExplicitTokenizationRequest(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCustomer_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequest{}
+		var fernTestValueCustomer *papisdkgo.Customer
+
+		// Act
+		obj.SetCustomer(fernTestValueCustomer)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIpAddress_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequest{}
+		var fernTestValueIpAddress *papisdkgo.IpAddress
+
+		// Act
+		obj.SetIpAddress(fernTestValueIpAddress)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSource_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -263,6 +350,37 @@ func TestSettersMarkExplicitTokenizationRequest(t *testing.T) {
 
 		// Act
 		obj.SetThreeDSecure(fernTestValueThreeDSecure)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCustomFields_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequest{}
+		var fernTestValueCustomFields []*papisdkgo.CustomField
+
+		// Act
+		obj.SetCustomFields(fernTestValueCustomFields)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1038,6 +1156,138 @@ func TestGettersTokenizationRequestSource(t *testing.T) {
 		_ = obj.GetType() // Should return zero value
 	})
 
+	t.Run("GetAch", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		var expected *papisdkgo.AchPayload
+		obj.Ach = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAch(), "getter should return the property value")
+	})
+
+	t.Run("GetAch_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		obj.Ach = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAch(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAch_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAch() // Should return zero value
+	})
+
+	t.Run("GetPad", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		var expected *papisdkgo.PadPayload
+		obj.Pad = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPad(), "getter should return the property value")
+	})
+
+	t.Run("GetPad_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		obj.Pad = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPad(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPad_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPad() // Should return zero value
+	})
+
+	t.Run("GetCard", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		var expected *papisdkgo.CardPayload
+		obj.Card = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCard(), "getter should return the property value")
+	})
+
+	t.Run("GetCard_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		obj.Card = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCard(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCard_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCard() // Should return zero value
+	})
+
+	t.Run("GetSingleUseToken", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		var expected *papisdkgo.SingleUseTokenPayload
+		obj.SingleUseToken = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSingleUseToken(), "getter should return the property value")
+	})
+
+	t.Run("GetSingleUseToken_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestSource{}
+		obj.SingleUseToken = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSingleUseToken(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSingleUseToken_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestSource
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSingleUseToken() // Should return zero value
+	})
+
 }
 
 func TestGettersTokenizationRequestThreeDSecure(t *testing.T) {
@@ -1062,6 +1312,72 @@ func TestGettersTokenizationRequestThreeDSecure(t *testing.T) {
 			}
 		}()
 		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetGatewayThreeDSecure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestThreeDSecure{}
+		var expected *papisdkgo.GatewayThreeDSecure
+		obj.GatewayThreeDSecure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetGatewayThreeDSecure(), "getter should return the property value")
+	})
+
+	t.Run("GetGatewayThreeDSecure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestThreeDSecure{}
+		obj.GatewayThreeDSecure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetGatewayThreeDSecure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetGatewayThreeDSecure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestThreeDSecure
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetGatewayThreeDSecure() // Should return zero value
+	})
+
+	t.Run("GetThirdPartyThreeDSecure", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestThreeDSecure{}
+		var expected *papisdkgo.ThirdPartyThreeDSecure
+		obj.ThirdPartyThreeDSecure = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetThirdPartyThreeDSecure(), "getter should return the property value")
+	})
+
+	t.Run("GetThirdPartyThreeDSecure_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &TokenizationRequestThreeDSecure{}
+		obj.ThirdPartyThreeDSecure = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetThirdPartyThreeDSecure(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetThirdPartyThreeDSecure_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *TokenizationRequestThreeDSecure
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetThirdPartyThreeDSecure() // Should return zero value
 	})
 
 }
